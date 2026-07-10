@@ -19,12 +19,21 @@
 <meta property="og:url" content="https://www.vnsec.com.vn/">
 <meta property="og:image" content="https://www.vnsec.com.vn/01-hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@vietsafevn">
+<meta name="twitter:title" content="VIETSAFE E&C — Tư vấn & Thiết kế An toàn Cháy nổ">
+<meta name="twitter:description" content="Công ty Cổ Phần VIETSAFE E&C — tư vấn, thiết kế PCCC, chiến lược An toàn Sinh mạng (FLS), áp dụng tiêu chuẩn NFPA/QCVN. Kế thừa năng lực thiết kế của VIETSAFE.">
+<meta name="twitter:image" content="https://www.vnsec.com.vn/01-hero.jpg">
 
 <!-- ANALYTICS: dán mã Google Analytics hoặc Vercel Analytics vào đây sau khi go-live -->
 
+<!-- Preload hero image for LCP -->
+<link rel="preload" as="image" href="01-hero.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Non-blocking Google Fonts load -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
 <style>
   :root{
     --red:#C8102E;
@@ -59,6 +68,7 @@
   .vi{display:block}
   .en{display:block}
   .en-sub{
+    display:block;
     font-family:'IBM Plex Mono',monospace;
     font-weight:400;
     color:var(--caption);
@@ -101,37 +111,20 @@
   .topbar.scrolled{box-shadow:0 6px 26px rgba(0,0,0,.08)}
   .topbar .accent{height:var(--bar);background:var(--red)}
   .nav{
-    display:flex;align-items:center;justify-content:space-between;
+    display:flex;align-items:center;
     height:74px;
   }
-  .brand{display:flex;align-items:center;gap:13px}
-  .brand .mark{
-    width:42px;height:42px;flex:none;position:relative;
-    background:var(--red);border-radius:3px;
-    display:grid;place-items:center;
-  }
-  .brand .mark span{
-    color:#fff;font-weight:900;font-size:20px;line-height:1;
-    font-family:'Montserrat',sans-serif;
-  }
-  .brand .mark::after{
-    content:"";position:absolute;right:-1px;bottom:-1px;
-    width:13px;height:13px;background:var(--ink-strong);
-    clip-path:polygon(100% 0,100% 100%,0 100%);
-  }
-  .brand .txt b{
-    display:block;font-weight:800;font-size:18px;color:var(--ink-strong);
-    letter-spacing:.02em;line-height:1;
-  }
-  .brand .txt b em{color:var(--red);font-style:normal}
-  .brand .txt small{
-    display:block;font-family:'IBM Plex Mono',monospace;
-    font-size:9.5px;letter-spacing:.16em;color:var(--caption);
-    text-transform:uppercase;margin-top:4px;
-  }
-  .menu{display:flex;align-items:center;gap:30px;list-style:none}
+  .brand{display:flex;align-items:center;gap:10px;flex:none;}
+  .brand .v-mark{width:40px;height:40px;flex:none;background:var(--red);border-radius:3px;display:grid;place-items:center;position:relative;}
+  .brand .v-mark span{color:#fff;font-weight:900;font-size:20px;font-family:'Montserrat',sans-serif;line-height:1;}
+  .brand .v-mark::after{content:"";position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;background:var(--ink-strong);clip-path:polygon(100% 0,100% 100%,0 100%);}
+  .brand .logo-img{height:34px;width:auto;display:block;}
+  .brand .txt{display:none;}
+  .nav>nav{margin-left:46px;flex:1;}
+  .nav-right{margin-left:auto;flex:none;}
+  .menu{display:flex;align-items:center;gap:20px;list-style:none;flex-wrap:nowrap;white-space:nowrap;}
   .menu a{
-    font-weight:600;font-size:13.5px;letter-spacing:.04em;
+    font-weight:600;font-size:11.5px;letter-spacing:.03em;
     text-transform:uppercase;color:var(--ink-strong);
     position:relative;padding:6px 0;transition:color .2s;
   }
@@ -151,7 +144,7 @@
     transition:.2s;
   }
   .lang button.on{background:var(--red);color:#fff}
-  .cta-btn{
+  .lang-link{display:inline-block;border:1px solid var(--grey-line);border-radius:3px;padding:5px 11px;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--caption);text-decoration:none;transition:.2s;}.lang-link:hover{border-color:var(--red);color:var(--red)}.cta-btn{
     background:var(--red);color:#fff;font-weight:700;font-size:13px;
     text-transform:uppercase;letter-spacing:.04em;
     padding:11px 20px;border-radius:3px;border:0;cursor:pointer;
@@ -590,19 +583,27 @@
       }
     })();
   </script>
+<!-- Google Analytics GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6KWXGHR56C"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6KWXGHR56C');
+</script>
 </head>
 <body>
 
 <!-- ===================== TOP BAR ===================== -->
-<header class="topbar" id="top">
+<header class="topbar" id="top" role="banner">
   <div class="accent"></div>
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="Vietsafe E&C">
-      <span class="mark"><span>V</span></span>
-      <span class="txt">
-        <b>VIETSAFE <em>E&amp;C</em></b>
-        <small>Fire Safety Engineering &amp; Consulting</small>
-      </span>
+    <a class="brand" href="#top" aria-label="Vietsafe E&C – Fire Safety Engineering & Construction">
+      <div class="v-mark"><span>V</span></div>
+      <picture>
+        <source srcset="/vnsec_logo.webp" type="image/webp">
+        <img class="logo-img" src="/vnsec_logo.png" alt="VIETSAFE E&C">
+      </picture>
     </a>
 
     <nav>
@@ -618,21 +619,18 @@
       </ul>
     </nav>
 
-    <div class="nav-right">
-      <div class="lang" role="group" aria-label="Language">
-        <button class="on" data-lang="vi">VI</button>
-        <button data-lang="en">EN</button>
-      </div>
-      <button class="cta-btn" onclick="document.getElementById('contact').scrollIntoView()" data-vi="Yêu cầu tư vấn" data-en="Get a quote">Yêu cầu tư vấn</button>
+    <div class="nav-right"><a href="/en/" class="lang-link">EN</a>
+      <button class="cta-btn" onclick="document.getElementById('contact').scrollIntoView()" data-vi="Yêu cầu tư vấn" data-en="Request a consultation">Yêu cầu tư vấn</button>
       <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
 
+<main id="main-content">
 <!-- ===================== HERO ===================== -->
 <section class="hero" style="padding-bottom:0">
   <div class="wrap">
-    <span class="hero-tag" data-vi="Thành lập 2025 · Kế thừa năng lực thiết kế VIETSAFE" data-en="Established 2025 · Inheriting VIETSAFE design legacy">
+    <span class="hero-tag" data-vi="Thành lập 2025 · Kế thừa năng lực thiết kế VIETSAFE" data-en="Established 2025 · Carrying forward VIETSAFE's 17-year design heritage">
       <b>Est. 2025</b> Kế thừa năng lực thiết kế VIETSAFE
     </span>
     <h1 data-vi-html='Tư vấn, thiết kế <span class="accent">an toàn PCCC</span>'
@@ -644,7 +642,7 @@
       Công ty Cổ Phần VIETSAFE E&amp;C — tư vấn, thiết kế hệ thống PCCC,tư vấn thiết kế công trình công nghiệp; tư vấn chiến lược An toàn Sinh mạng (FLS), áp dụng tiêu chuẩn API/NFPA/QCVN và tư vấn cho chủ đầu tư tự nghiệm thu dự án.
     </p>
     <div class="hero-cta">
-      <button class="cta-btn" onclick="document.getElementById('projects').scrollIntoView()" data-vi="Xem năng lực dự án" data-en="View project record">Xem năng lực dự án</button>
+      <button class="cta-btn" onclick="document.getElementById('projects').scrollIntoView()" data-vi="Xem năng lực dự án" data-en="View our project portfolio">Xem năng lực dự án</button>
       <button class="btn-ghost" onclick="document.getElementById('services').scrollIntoView()" data-vi="Dịch vụ kỹ thuật" data-en="Engineering services">Dịch vụ kỹ thuật</button>
     </div>
 
@@ -652,10 +650,10 @@
       <div class="cell">
         <div class="k" data-vi="Kinh nghiệm thiết kế" data-en="Design experience">Kinh nghiệm thiết kế</div>
         <div class="v">17<small>+</small></div>
-        <div class="d" data-vi="năm kinh nghiệm kế thừa" data-en="years of inherited expertise">năm kinh nghiệm kế thừa</div>
+        <div class="d" data-vi="năm kinh nghiệm kế thừa" data-en="years of inherited engineering experience">năm kinh nghiệm kế thừa</div>
       </div>
       <div class="cell">
-        <div class="k" data-vi="Dự án tư vấn – thiết kế" data-en="Consulted / designed">Dự án tư vấn – thiết kế</div>
+        <div class="k" data-vi="Dự án tư vấn – thiết kế" data-en="Projects delivered">Dự án tư vấn – thiết kế</div>
         <div class="v">80<small>+</small></div>
         <div class="d" data-vi="công trình PCCC" data-en="fire protection projects">công trình PCCC</div>
       </div>
@@ -722,7 +720,7 @@
         </div>
         <div class="step">
           <span class="yr">2025</span>
-          <div><div class="t" style="color:#fff" data-vi="Vietsafe E&C ra đời" data-en="Vietsafe E&C is born">Vietsafe E&amp;C ra đời</div>
+          <div><div class="t" style="color:#fff" data-vi="Vietsafe E&C ra đời" data-en="Vietsafe E&C incorporated">Vietsafe E&amp;C ra đời</div>
           <div class="s" data-vi="Pháp nhân E&C chuyên trách tư vấn – thiết kế PCCC." data-en="A dedicated E&C entity for fire protection consulting & design.">Pháp nhân E&amp;C chuyên trách tư vấn – thiết kế PCCC.</div></div>
         </div>
       </div>
@@ -744,7 +742,7 @@
       <article class="svc">
         <span class="no">S-01</span>
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M5 8l7-5 7 5M5 8v8l7 5 7-5V8"/></svg></span>
-        <h3 data-vi="Tư vấn lập báo cáo Chiến lược an toàn sinh mạng và PCCC" data-en="Fire & Life Safety (FLS) & fire protection strategy report consulting">Tư vấn lập báo cáo Chiến lược an toàn sinh mạng và PCCC</h3>
+        <h3 data-vi="Tư vấn lập báo cáo Chiến lược an toàn sinh mạng và PCCC" data-en="Fire &amp; Life Safety (FLS) Strategy Consulting">Tư vấn lập báo cáo Chiến lược an toàn sinh mạng và PCCC</h3>
         <span class="en-sub">Fire & Life Safety (FLS) strategy</span>
         <p data-vi="Báo cáo chiến lược FLS cho nhà siêu cao tầng & công trình đặc thù (sân bay, metro, dầu khí…): thoát nạn, ngăn cháy, chống tụ khói, an toàn kết cấu khi cháy." data-en="FLS strategy reports for super high-rise & special facilities (airports, metro, oil & gas…): egress, compartmentation, smoke management, structural fire safety.">Báo cáo chiến lược FLS cho nhà siêu cao tầng & công trình đặc thù (sân bay, metro, dầu khí…): thoát nạn, ngăn cháy, chống tụ khói, an toàn kết cấu khi cháy.</p>
       </article>
@@ -753,7 +751,7 @@
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span>
         <h3 data-vi="Thiết kế hệ thống PCCC" data-en="Fire protection design">Thiết kế hệ thống PCCC</h3>
         <span class="en-sub">Fire protection system design</span>
-        <p data-vi="Thiết kế cơ sở & kỹ thuật hệ thống báo cháy, chữa cháy nước/khí/bọt, hút khói, cấp nước chữa cháy theo QCVN 06 và TCVN." data-en="Basic & detailed design of detection, water/gas/foam suppression, smoke control and fire-water supply per QCVN 06 and TCVN.">Thiết kế cơ sở & kỹ thuật hệ thống báo cháy, chữa cháy nước/khí/bọt, hút khói, cấp nước chữa cháy theo QCVN 06 và TCVN.</p>
+        <p data-vi="Thiết kế cơ sở & kỹ thuật hệ thống báo cháy, chữa cháy nước/khí/bọt, hút khói, cấp nước chữa cháy theo QCVN 06 và TCVN." data-en="Conceptual and detailed engineering of fire alarm, suppression (water/gas/foam), smoke control, and fire-water supply systems per QCVN 06 and TCVN.">Thiết kế cơ sở & kỹ thuật hệ thống báo cháy, chữa cháy nước/khí/bọt, hút khói, cấp nước chữa cháy theo QCVN 06 và TCVN.</p>
       </article>
 
       <article class="svc">
@@ -768,9 +766,9 @@
       <article class="svc">
         <span class="no">S-04</span>
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg></span>
-        <h3 data-vi="Tư vấn Áp dụng tiêu chuẩn nước ngoài" data-en="Foreign standard application consulting">Tư vấn Áp dụng tiêu chuẩn nước ngoài</h3>
+        <h3 data-vi="Tư vấn Áp dụng tiêu chuẩn nước ngoài" data-en="Alternative Solution &amp; Foreign Code Application">Tư vấn Áp dụng tiêu chuẩn nước ngoài</h3>
         <span class="en-sub">NFPA standard substitution</span>
-        <p data-vi="Lập hồ sơ so sánh tiêu chuẩn (NFPA – QCVN), thuyết minh và xin chấp thuận áp dụng tiêu chuẩn nước ngoài về PCCC." data-en="Standard comparison dossiers (NFPA vs QCVN), justification and approval for applying foreign fire codes.">Lập hồ sơ so sánh tiêu chuẩn (NFPA – QCVN), thuyết minh và xin chấp thuận áp dụng tiêu chuẩn nước ngoài về PCCC.</p>
+        <p data-vi="Lập hồ sơ so sánh tiêu chuẩn (NFPA – QCVN), thuyết minh và xin chấp thuận áp dụng tiêu chuẩn nước ngoài về PCCC." data-en="Preparing code-equivalency matrices (NFPA vs QCVN), technical justifications, and authority approvals for the application of foreign fire codes.">Lập hồ sơ so sánh tiêu chuẩn (NFPA – QCVN), thuyết minh và xin chấp thuận áp dụng tiêu chuẩn nước ngoài về PCCC.</p>
       </article>
 
       <article class="svc">
@@ -785,7 +783,7 @@
       <article class="svc">
         <span class="no">S-06</span>
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6l2 4-3 2a14 14 0 0 0 6 6l2-3 4 2v6a2 2 0 0 1-2 2A18 18 0 0 1 2 5a2 2 0 0 1 0-2z"/></svg></span>
-        <h3 data-vi="Tư vấn lập Phương án PCCC & CNCH" data-en="Emergency planning consulting">Tư vấn lập Phương án PCCC & CNCH</h3>
+        <h3 data-vi="Tư vấn lập Phương án PCCC & CNCH" data-en="Fire Emergency &amp; Rescue Plan Consulting">Tư vấn lập Phương án PCCC & CNCH</h3>
         <span class="en-sub">Fire & rescue contingency plans</span>
         <p data-vi="Lập phương án chữa cháy, cứu nạn cứu hộ và phương án ứng cứu khẩn cấp cho nhà máy, kho, hạ tầng công nghiệp." data-en="Firefighting, search-and-rescue and emergency response plans for plants, depots and industrial infrastructure.">Lập phương án chữa cháy, cứu nạn cứu hộ và phương án ứng cứu khẩn cấp cho nhà máy, kho, hạ tầng công nghiệp.</p>
       </article>
@@ -819,13 +817,13 @@
       <div class="sector"><div class="bg" style="background-image:url('03-sector-metro.jpg')"></div>
         <span class="tag">METRO</span><h4 data-vi="Đường sắt đô thị" data-en="Urban metro & railway">Đường sắt đô thị</h4><span class="en-sub">Urban metro & railway</span>
         <div class="scope-txt" data-vi-html="<span class='svc-lab'>Sản phẩm dịch vụ</span><ul class='svc-list'><li>Thiết kế hệ báo cháy toàn tuyến</li><li>Tư vấn PCCC ga ngầm, ga trên cao & depot</li><li>Hệ chữa cháy khí phòng điện – kỹ thuật</li><li>Mô phỏng thoát nạn theo NFPA 130</li></ul>" data-en-html="<span class='svc-lab'>Service deliverables</span><ul class='svc-list'><li>Line-wide fire alarm system design</li><li>Fire consulting for stations & depots</li><li>Gas suppression for electrical/technical rooms</li><li>Egress modelling per NFPA 130</li></ul>"><span class='svc-lab'>Sản phẩm dịch vụ</span><ul class='svc-list'><li>Thiết kế hệ báo cháy toàn tuyến</li><li>Tư vấn PCCC ga ngầm, ga trên cao & depot</li><li>Hệ chữa cháy khí phòng điện – kỹ thuật</li><li>Mô phỏng thoát nạn theo NFPA 130</li></ul></div></div>
-      <div class="sector"><div class="bg" style="background-image:url('04-sector-lng.jpg')"></div>
+      <div class="sector"><div class="bg" style="background-image:url('04-sector-lng.webp')"></div>
         <span class="tag">LNG POWER</span><h4 data-vi="Nhiệt điện LNG" data-en="LNG thermal power">Nhiệt điện LNG</h4><span class="en-sub">LNG thermal power</span>
         <div class="scope-txt" data-vi-html="<span class='svc-lab'>Sản phẩm dịch vụ</span><ul class='svc-list'><li>Thiết kế – cung cấp – thi công (EPC) báo cháy, FM200, CO₂</li><li>Phân vùng nguy hiểm khí (Zone 0/1/2)</li><li>Chữa cháy foam & đầu dò lửa khu turbine, kho LNG</li><li>Áp dụng NFPA 850 / 59A, EN 1473</li></ul>" data-en-html="<span class='svc-lab'>Service deliverables</span><ul class='svc-list'><li>Fire alarm, FM200 & CO₂ design–supply–install (EPC)</li><li>Hazardous-area zoning (Zone 0/1/2)</li><li>Foam & flame detection for turbine hall, LNG store</li><li>NFPA 850/59A, EN 1473 application</li></ul>"><span class='svc-lab'>Sản phẩm dịch vụ</span><ul class='svc-list'><li>Thiết kế – cung cấp – thi công (EPC) báo cháy, FM200, CO₂</li><li>Phân vùng nguy hiểm khí (Zone 0/1/2)</li><li>Chữa cháy foam & đầu dò lửa khu turbine, kho LNG</li><li>Áp dụng NFPA 850 / 59A, EN 1473</li></ul></div></div>
       <div class="sector"><div class="bg" style="background-image:url('05-sector-aviation.jpg')"></div>
         <span class="tag">AVIATION</span><h4 data-vi="Cảng hàng không" data-en="Airports">Cảng hàng không</h4><span class="en-sub">Airports</span>
         <div class="scope-txt" data-vi-html="<span class='svc-lab'>Sản phẩm dịch vụ</span><ul class='svc-list'><li>Tư vấn thiết kế & rà soát hồ sơ PCCC nhà ga</li><li>Hệ hút khói không gian lớn & atrium</li><li>Chữa cháy foam khu cấp nhiên liệu</li><li>Hồ sơ xin áp dụng tiêu chuẩn nước ngoài</li></ul>" data-en-html="<span class='svc-lab'>Service deliverables</span><ul class='svc-list'><li>Terminal fire design & design review</li><li>Large-volume & atrium smoke control</li><li>Foam protection for fuelling areas</li><li>Foreign-standard application dossier</li></ul>"><span class='svc-lab'>Sản phẩm dịch vụ</span><ul class='svc-list'><li>Tư vấn thiết kế & rà soát hồ sơ PCCC nhà ga</li><li>Hệ hút khói không gian lớn & atrium</li><li>Chữa cháy foam khu cấp nhiên liệu</li><li>Hồ sơ xin áp dụng tiêu chuẩn nước ngoài</li></ul></div></div>
-      <div class="sector"><div class="bg" style="background-image:url('06-sector-industrial.jpg')"></div>
+      <div class="sector"><div class="bg" style="background-image:url('06-sector-industrial.webp')"></div>
         <span class="tag">INDUSTRIAL</span><h4 data-vi="Nhà máy công nghiệp & năng lượng" data-en="Industrial & energy">Nhà máy công nghiệp & năng lượng</h4><span class="en-sub">Industrial & energy</span>
         <div class="scope-txt" data-vi-html="<span class='svc-lab'>Sản phẩm dịch vụ</span><ul class='svc-list'><li>Thiết kế PCCC nhà xưởng, kho, dây chuyền sản xuất</li><li>Hệ chữa cháy khí FM200/CO₂ phòng điện – server</li><li>PCCC điện mặt trời & hệ lưu trữ pin (BESS)</li><li>Phân khoang cháy, sprinkler theo NFPA 13/855</li></ul>" data-en-html="<span class='svc-lab'>Service deliverables</span><ul class='svc-list'><li>Fire design for workshops, warehouses & lines</li><li>FM200/CO₂ for electrical & server rooms</li><li>Solar PV & battery storage (BESS) protection</li><li>Compartmentation & sprinkler per NFPA 13/855</li></ul>"><span class='svc-lab'>Sản phẩm dịch vụ</span><ul class='svc-list'><li>Thiết kế PCCC nhà xưởng, kho, dây chuyền sản xuất</li><li>Hệ chữa cháy khí FM200/CO₂ phòng điện – server</li><li>PCCC điện mặt trời & hệ lưu trữ pin (BESS)</li><li>Phân khoang cháy, sprinkler theo NFPA 13/855</li></ul></div></div>
       <div class="sector"><div class="bg" style="background-image:url('07-sector-oil-gas.jpg')"></div>
@@ -852,11 +850,11 @@
         <div class="meta">ĐỒNG NAI · GÓI 5.2 / 7.1</div>
         <p class="scope-txt" data-vi="Phạm vi: tư vấn PCCC và rà soát hồ sơ thiết kế kỹ thuật nhà ga hành khách & công trình phụ trợ; xin áp dụng tiêu chuẩn nước ngoài về PCCC." data-en="Scope: fire safety consulting and design review for the passenger terminal & ancillary works; foreign fire-standard application.">Phạm vi: tư vấn PCCC và rà soát hồ sơ thiết kế kỹ thuật nhà ga hành khách & công trình phụ trợ; xin áp dụng tiêu chuẩn nước ngoài về PCCC.</p></article>
 
-      <article class="proj" tabindex="0"><div class="bg" style="background-image:url('09-project-t3-tsn.jpg')"></div>
+      <article class="proj" tabindex="0"><div class="bg" style="background-image:url('09-project-t3-tsn.webp')"></div>
         <span class="scope" data-vi="Tư vấn thiết kế PCCC" data-en="Fire protection design">Tư vấn thiết kế PCCC</span>
         <h4 data-vi="Nhà ga T3 – Tân Sơn Nhất" data-en="T3 Terminal – Tan Son Nhat">Nhà ga T3 – Tân Sơn Nhất</h4>
         <div class="meta">TP.HCM · AVIATION</div>
-        <p class="scope-txt" data-vi="Phạm vi: tư vấn thiết kế hệ thống PCCC cho nhà ga; giải pháp không gian lớn, hút khói và thoát nạn hành khách." data-en="Scope: fire protection design for the terminal; large-volume solutions, smoke control and passenger egress.">Phạm vi: tư vấn thiết kế hệ thống PCCC cho nhà ga; giải pháp không gian lớn, hút khói và thoát nạn hành khách.</p></article>
+        <p class="scope-txt" data-vi="Phạm vi: tư vấn thiết kế hệ thống PCCC cho nhà ga; giải pháp không gian lớn, hút khói và thoát nạn hành khách." data-en="Scope: fire protection design for the terminal building; large-volume smoke control, pressurisation, and passenger egress analysis.">Phạm vi: tư vấn thiết kế hệ thống PCCC cho nhà ga; giải pháp không gian lớn, hút khói và thoát nạn hành khách.</p></article>
 
       <article class="proj" tabindex="0"><div class="bg" style="background-image:url('10-project-lsp.jpg')"></div>
         <span class="scope" data-vi="TKCS · TKKT" data-en="Basic & detailed design">TKCS · TKKT</span>
@@ -870,13 +868,13 @@
         <div class="meta">HÀ NỘI · METRO</div>
         <p class="scope-txt" data-vi="Phạm vi: thiết kế, cung cấp & lắp đặt hệ thống báo cháy toàn tuyến; tư vấn PCCC cho các ga." data-en="Scope: design, supply & installation of the line-wide fire alarm system; fire safety consulting for stations.">Phạm vi: thiết kế, cung cấp & lắp đặt hệ thống báo cháy toàn tuyến; tư vấn PCCC cho các ga.</p></article>
 
-      <article class="proj" tabindex="0"><div class="bg" style="background-image:url('12-project-nghi-son.jpg')"></div>
+      <article class="proj" tabindex="0"><div class="bg" style="background-image:url('12-project-nghi-son.webp')"></div>
         <span class="scope" data-vi="Thiết kế & nghiệm thu" data-en="Design & acceptance">Thiết kế & nghiệm thu</span>
         <h4 data-vi="Nhà máy Lọc hóa dầu Nghi Sơn" data-en="Nghi Son Refinery">Nhà máy Lọc hóa dầu Nghi Sơn</h4>
         <div class="meta">THANH HÓA · FM200 / FOAM</div>
         <p class="scope-txt" data-vi="Phạm vi: lập hồ sơ thiết kế, phương án PCCC & CNCH; cung cấp foam, hệ khí FM200; hỗ trợ nghiệm thu về PCCC." data-en="Scope: design dossier, fire & rescue plans; foam and FM200 supply; support through fire acceptance.">Phạm vi: lập hồ sơ thiết kế, phương án PCCC & CNCH; cung cấp foam, hệ khí FM200; hỗ trợ nghiệm thu về PCCC.</p></article>
 
-      <article class="proj" tabindex="0"><div class="bg" style="background-image:url('13-project-vinfast.jpg')"></div>
+      <article class="proj" tabindex="0"><div class="bg" style="background-image:url('13-project-vinfast.webp')"></div>
         <span class="scope" data-vi="Tư vấn thiết kế PCCC" data-en="Fire protection design">Tư vấn thiết kế PCCC</span>
         <h4 data-vi="Tổ hợp sản xuất ô tô VinFast" data-en="VinFast Automotive Complex">Tổ hợp sản xuất ô tô VinFast</h4>
         <div class="meta">HẢI PHÒNG · INDUSTRIAL</div>
@@ -901,7 +899,7 @@
 
     <div class="std-grid reveal">
       <div class="std"><div class="code">NFPA</div><div class="nm" data-vi="Tiêu chuẩn quốc tế" data-en="International codes">Tiêu chuẩn quốc tế</div><div class="ds" data-vi="13, 14, 20, 72, 92, 101, 855, 59A…" data-en="13, 14, 20, 72, 92, 101, 855, 59A…">13, 14, 20, 72, 92, 101, 855, 59A…</div></div>
-      <div class="std"><div class="code">QCVN</div><div class="nm" data-vi="Quy chuẩn Việt Nam" data-en="National regulations">Quy chuẩn Việt Nam</div><div class="ds" data-vi="06:2022/BXD · 10:2025/BCA…" data-en="06:2022/BXD · 10:2025/BCA…">06:2022/BXD · 10:2025/BCA…</div></div>
+      <div class="std"><div class="code">QCVN</div><div class="nm" data-vi="Quy chuẩn Việt Nam" data-en="National technical regulations">Quy chuẩn Việt Nam</div><div class="ds" data-vi="06:2022/BXD · 10:2025/BCA…" data-en="06:2022/BXD · 10:2025/BCA…">06:2022/BXD · 10:2025/BCA…</div></div>
       <div class="std"><div class="code">TCVN</div><div class="nm" data-vi="Tiêu chuẩn Việt Nam" data-en="Vietnamese standards">Tiêu chuẩn Việt Nam</div><div class="ds" data-vi="3890 · 5738 · 7336 · 14504…" data-en="3890 · 5738 · 7336 · 14504…">3890 · 5738 · 7336 · 14504…</div></div>
       <div class="std"><div class="code">EN</div><div class="nm" data-vi="Tiêu chuẩn châu Âu" data-en="European standards">Tiêu chuẩn châu Âu</div><div class="ds" data-vi="EN 12845 · EN 1473 (LNG)…" data-en="EN 12845 · EN 1473 (LNG)…">EN 12845 · EN 1473 (LNG)…</div></div>
     </div>
@@ -921,7 +919,7 @@
 <section class="ctaband">
   <div class="wrap inner">
     <div>
-      <h3 data-vi="Bạn có dự án cần tư vấn?" data-en="Have a project that needs consulting?">Bạn có dự án cần tư vấn?</h3>
+      <h3 data-vi="Bạn có dự án cần tư vấn?" data-en="Have a project that requires specialist consulting?">Bạn có dự án cần tư vấn?</h3>
       <div class="en-sub" data-vi="Đội ngũ kỹ sư thiết kế của Vietsafe E&C sẵn sàng đồng hành từ ý tưởng đến nghiệm thu." data-en="Our design engineers are ready to partner with you from concept through to acceptance.">Đội ngũ kỹ sư thiết kế của Vietsafe E&amp;C sẵn sàng đồng hành từ ý tưởng đến nghiệm thu.</div>
     </div>
     <button class="btn-white" onclick="document.getElementById('contact').scrollIntoView()" data-vi="Liên hệ tư vấn ngay" data-en="Talk to our engineers">Liên hệ tư vấn ngay</button>
@@ -1018,11 +1016,11 @@
 
     <div class="contact-grid">
               <form class="reveal" id="contactForm">
-        <div class="field"><label data-vi="Họ và tên / Tên công ty" data-en="Name / Company">Họ và tên / Tên công ty</label><input type="text" placeholder=""></div>
-        <div class="field"><label>Email</label><input type="email" placeholder=""><span class="err-msg" id="errEmail" style="display:none;color:#C8102E;font-size:12px;margin-top:5px">Email không hợp lệ</span></div>
-        <div class="field"><label data-vi="Điện thoại" data-en="Phone">Điện thoại</label><span style="display:flex;align-items:center;border:1px solid #e2e2e2;border-radius:4px;overflow:hidden"><span style="padding:0 12px;background:#f0f0f0;color:#333;font-family:'IBM Plex Mono',monospace;white-space:nowrap">+84</span><input type="tel" id="cfPhone" style="border:none;border-radius:0;flex:1;min-width:0" placeholder="912 345 678"></span><span class="err-msg" id="errPhone" style="display:none;color:#C8102E;font-size:12px;margin-top:5px">Số điện thoại không hợp lệ (9 số sau +84)</span></div>
-        <div class="field"><label data-vi="Nội dung dự án" data-en="Project details">Nội dung dự án</label><textarea placeholder=""></textarea></div>
-        <button class="cta-btn" type="submit" data-vi="Gửi yêu cầu tư vấn" data-en="Send request">Gửi yêu cầu tư vấn</button>
+        <div class="field"><label for="cfName" data-vi="Họ và tên / Tên công ty" data-en="Name / Company">Họ và tên / Tên công ty</label><input id="cfName" type="text" placeholder="" aria-label="Họ và tên hoặc tên công ty"></div>
+        <div class="field"><label for="cfEmail">Email</label><input id="cfEmail" type="email" placeholder="" aria-label="Địa chỉ email"><span class="err-msg" id="errEmail" style="display:none;color:#C8102E;font-size:12px;margin-top:5px">Email không hợp lệ</span></div>
+        <div class="field"><label for="cfPhone" data-vi="Điện thoại" data-en="Phone">Điện thoại</label><span style="display:flex;align-items:center;border:1px solid #e2e2e2;border-radius:4px;overflow:hidden"><span style="padding:0 12px;background:#f0f0f0;color:#333;font-family:'IBM Plex Mono',monospace;white-space:nowrap">+84</span><input type="tel" id="cfPhone" style="border:none;border-radius:0;flex:1;min-width:0" placeholder="912 345 678" aria-label="Số điện thoại"></span><span class="err-msg" id="errPhone" style="display:none;color:#C8102E;font-size:12px;margin-top:5px">Số điện thoại không hợp lệ (9 số sau +84)</span></div>
+        <div class="field"><label for="cfMessage" data-vi="Nội dung dự án" data-en="Project details">Nội dung dự án</label><textarea id="cfMessage" placeholder="" aria-label="Mô tả nội dung dự án"></textarea></div>
+        <button class="cta-btn" type="submit" data-vi="Gửi yêu cầu tư vấn" data-en="Submit enquiry">Gửi yêu cầu tư vấn</button>
       </form>
 
       <div class="reveal">
@@ -1046,8 +1044,9 @@
   </div>
 </section>
 
+</main>
 <!-- ===================== FOOTER ===================== -->
-<footer>
+<footer role="contentinfo">
   <div class="wrap foot-top">
     <div class="foot-brand">
       <a class="brand" href="#top">
@@ -1055,10 +1054,10 @@
         <span class="txt"><b>VIETSAFE <em>E&amp;C</em></b><small>Fire Safety Engineering &amp; Consulting</small></span>
       </a>
       <p data-vi="Công ty Cổ Phần VIETSAFE E&C — pháp nhân kỹ thuật chuyên trách tư vấn & thiết kế PCCC, kế thừa năng lực thiết kế của Công ty Cổ Phần Công Nghệ An Toàn Việt Nam (VIETSAFE., JSC)."
-         data-en="Vietsafe E&C JSC — a dedicated engineering entity for fire protection consulting & design, inheriting the design capability of Vietnam Safety Technology JSC (VIETSAFE., JSC).">
+         data-en="Vietsafe E&C JSC — a specialist fire protection engineering and consulting firm, carrying forward the design heritage of Vietnam Safety Technology JSC (VIETSAFE., JSC).">
          Công ty Cổ Phần VIETSAFE E&amp;C — pháp nhân kỹ thuật chuyên trách tư vấn & thiết kế PCCC, kế thừa năng lực thiết kế của Công ty Cổ Phần Công Nghệ An Toàn Việt Nam (VIETSAFE., JSC).
       </p>
-      <div class="foot-slogan">YOUR SAFETY – OUR SUCCESS</div>
+      <div class="foot-slogan">FIRE SAFETY ENGINEERING &amp; CONSTRUCTION</div>
     </div>
 
     <div class="foot-col">
@@ -1066,7 +1065,7 @@
       <ul>
         <li><a href="#services" data-vi="Thiết kế hệ thống PCCC" data-en="Fire protection design">Thiết kế hệ thống PCCC</a></li>
         <li><a href="#services" data-vi="Chiến lược FLS" data-en="FLS strategy">Chiến lược FLS</a></li>
-        <li><a href="#services" data-vi="Áp dụng tiêu chuẩn NFPA" data-en="NFPA standards">Áp dụng tiêu chuẩn NFPA</a></li>
+        <li><a href="#services" data-vi="Áp dụng tiêu chuẩn NFPA" data-en="NFPA code application">Áp dụng tiêu chuẩn NFPA</a></li>
         <li><a href="#services" data-vi="Thẩm định & nghiệm thu" data-en="Design review & acceptance">Thẩm định & nghiệm thu</a></li>
     <li><a href="/pbd.html">Thiết kế theo hiệu năng PBD</a>
       </ul>
