@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phân cấp công trình xây dựng — TT 34/2026/TT-BXD (Rev.02) | VIETSAFE E&C</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800&display=swap');
+
+  :root{
+    --do:#C8102E; --do-nhat:#D9636F; --den:#1A1A1A; --xam-dam:#333333;
+    --xam:#999999; --xam-nhat:#F0F0F0; --xam-nhat2:#CFCFCF; --ghichu:#666666; --trang:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-family:'Montserrat',Arial,sans-serif;color:var(--xam-dam);background:#e6e6e6;line-height:1.5;padding:24px 12px}
+  .page{max-width:1000px;margin:0 auto;background:var(--trang);box-shadow:0 8px 40px rgba(0,0,0,.14)}
+
+  /* HEADER */
+  .top-bar{height:10px;background:var(--do)}
+  .header{display:flex;align-items:center;justify-content:space-between;padding:26px 40px 22px;border-bottom:1px solid var(--xam-nhat)}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo-mark{width:46px;height:46px;border-radius:8px;background:var(--do);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .logo-mark svg{width:28px;height:28px}
+  .brand-txt .name{font-weight:800;font-size:18px;letter-spacing:.5px;color:var(--den)}
+  .brand-txt .name span{color:var(--do)}
+  .brand-txt .sub{font-size:9.5px;font-weight:500;letter-spacing:1.6px;color:var(--ghichu);text-transform:uppercase}
+  .doc-tag{text-align:right}
+  .doc-tag .big{font-weight:700;font-size:13px;color:var(--do);letter-spacing:.4px}
+  .doc-tag .small{font-size:10px;color:var(--ghichu);font-weight:400}
+
+  /* TITLE */
+  .title-block{padding:30px 40px 6px}
+  .eyebrow-row{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+  .eyebrow{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:2.4px;text-transform:uppercase;color:var(--trang);background:var(--do);padding:5px 12px}
+  .rev-chip{font-size:9.5px;font-weight:700;letter-spacing:1px;color:var(--do);border:1.4px solid var(--do);padding:4px 9px;border-radius:20px;text-transform:uppercase}
+  h1{font-size:30px;font-weight:800;text-transform:uppercase;color:var(--den);letter-spacing:.3px;line-height:1.15}
+  h1 .accent{color:var(--do)}
+  .title-block .lede{margin-top:12px;font-size:13px;color:var(--xam-dam);max-width:760px;font-weight:400}
+  .meta-row{display:flex;gap:26px;margin-top:16px;flex-wrap:wrap}
+  .meta-item{display:flex;flex-direction:column;border-left:3px solid var(--do);padding-left:11px}
+  .meta-item .k{font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:var(--ghichu);font-weight:600}
+  .meta-item .v{font-size:13px;font-weight:700;color:var(--den)}
+
+  /* NGUYÊN TẮC */
+  .principle{margin:26px 40px 8px;background:var(--xam-nhat);border-radius:10px;padding:20px 24px;display:flex;gap:22px;align-items:stretch;flex-wrap:wrap}
+  .principle .lead{flex:0 0 auto;display:flex;align-items:center}
+  .principle .lead .eq{font-weight:800;font-size:15px;color:var(--do);text-transform:uppercase;letter-spacing:.5px;max-width:150px;line-height:1.3}
+  .principle .arrow{align-self:center;color:var(--do);font-size:22px;font-weight:700}
+  .p-cards{display:flex;gap:12px;flex:1 1 420px;flex-wrap:wrap}
+  .p-card{flex:1 1 130px;background:var(--trang);border-radius:8px;padding:12px 14px;border-top:3px solid var(--do)}
+  .p-card .pc-t{font-weight:700;font-size:12px;color:var(--den);margin-bottom:3px}
+  .p-card .pc-d{font-size:10.5px;color:var(--xam-dam);line-height:1.4}
+  .principle .rule{flex:1 1 100%;font-size:11px;color:var(--ghichu);border-top:1px dashed #d0d0d0;padding-top:10px;margin-top:2px}
+  .principle .rule b{color:var(--do)}
+
+  /* LEGEND */
+  .legend{margin:16px 40px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:10px;color:var(--ghichu)}
+  .legend .lg-label{font-weight:600;letter-spacing:1px;text-transform:uppercase}
+  .legend .chip{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:var(--xam-dam)}
+  .legend .sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+  .sw-db{background:var(--den)} .sw-1{background:var(--do)} .sw-2{background:var(--do-nhat)}
+  .sw-3{background:var(--xam)} .sw-4{background:var(--xam-nhat2)} .sw-na{background:var(--xam-nhat);border:1px solid #ddd}
+
+  /* SECTORS */
+  .sectors{padding:20px 40px 6px}
+  .sector{border:1px solid #e9e9e9;border-radius:12px;overflow:hidden;margin-bottom:22px;break-inside:avoid;page-break-inside:avoid}
+  .sec-head{display:flex;align-items:center;gap:15px;padding:15px 20px;background:var(--den)}
+  .sec-ico{width:42px;height:42px;border-radius:9px;background:var(--do);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  .sec-ico svg{width:26px;height:26px;fill:none;stroke:var(--trang);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .sec-titles{flex:1}
+  .sec-num{font-size:9px;font-weight:700;letter-spacing:2px;color:var(--do);text-transform:uppercase}
+  .sec-name{font-size:17px;font-weight:800;color:var(--trang);text-transform:uppercase;letter-spacing:.4px;line-height:1.1}
+  .sec-ref{font-size:9.5px;color:#cfcfcf;background:rgba(255,255,255,.1);padding:5px 10px;border-radius:20px;font-weight:600;white-space:nowrap}
+  .sec-body{padding:16px 20px 18px}
+
+  .obj-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;flex-wrap:wrap;gap:4px}
+  .obj-name{font-weight:700;font-size:12.5px;color:var(--den)}
+  .obj-name .new{font-size:8px;font-weight:700;color:var(--trang);background:var(--do);padding:2px 6px;border-radius:10px;margin-left:6px;letter-spacing:.5px;vertical-align:middle}
+  .obj-crit{font-size:10.5px;color:var(--ghichu);font-weight:500}
+  .obj-crit b{color:var(--do)}
+
+  /* Ladder */
+  .ladder{display:flex;gap:4px;margin:6px 0 14px}
+  .rung{flex:1;border-radius:5px;padding:9px 6px 8px;text-align:center;color:var(--trang);min-width:0}
+  .rung.db{background:var(--den)} .rung.c1{background:var(--do)}
+  .rung.c2{background:var(--do-nhat)} .rung.c3{background:var(--xam)}
+  .rung.c4{background:var(--xam-nhat2);color:var(--xam-dam)}
+  .rung.na{background:var(--xam-nhat);color:#b5b5b5}
+  .rung .r-lv{font-size:9px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;opacity:.9;display:block}
+  .rung .r-val{font-size:12px;font-weight:800;margin-top:2px;line-height:1.15;word-break:break-word}
+
+  .fixed-badge{display:flex;align-items:center;gap:12px;margin:4px 0 12px;background:var(--xam-nhat);border-radius:8px;padding:10px 14px}
+  .fixed-badge .fb-lv{font-size:12px;font-weight:800;color:var(--trang);background:var(--den);padding:6px 12px;border-radius:6px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+  .fixed-badge .fb-lv.red{background:var(--do)}
+  .fixed-badge .fb-txt{font-size:11.5px;color:var(--xam-dam);line-height:1.4}
+  .fixed-badge .fb-txt b{color:var(--den)}
+
+  .divider-lite{height:1px;background:#eee;margin:12px 0}
+  .note-line{font-size:10.5px;color:var(--ghichu);line-height:1.5;padding-left:14px;position:relative;margin-top:6px}
+  .note-line::before{content:"";position:absolute;left:0;top:6px;width:6px;height:6px;background:var(--do);border-radius:1px}
+  .note-line b{color:var(--do)}
+  .fix-tag{font-size:8px;font-weight:700;color:var(--trang);background:var(--den);padding:2px 6px;border-radius:10px;letter-spacing:.5px;margin-left:6px;vertical-align:middle}
+
+  /* ÁP DỤNG */
+  .apply{margin:6px 40px 0;background:var(--den);border-radius:12px;padding:22px 26px;color:var(--trang)}
+  .apply h2{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--trang);margin-bottom:4px}
+  .apply h2 span{color:var(--do)}
+  .apply .a-sub{font-size:10.5px;color:#bdbdbd;margin-bottom:16px}
+  .a-grid{display:flex;gap:12px;flex-wrap:wrap}
+  .a-item{flex:1 1 150px;background:rgba(255,255,255,.06);border-radius:8px;padding:13px 14px;border-left:3px solid var(--do)}
+  .a-item .ai-lv{font-size:11px;font-weight:800;color:var(--do);text-transform:uppercase;letter-spacing:.5px}
+  .a-item .ai-ex{font-size:11px;color:#e8e8e8;margin-top:3px;line-height:1.4}
+  .a-item .ai-ex b{color:var(--trang)}
+  .apply .a-foot{font-size:9.5px;color:#9a9a9a;margin-top:12px;line-height:1.5}
+
+  /* FOOTER */
+  .footer{margin-top:26px;border-top:2px solid var(--do);padding:16px 40px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .footer .f-left{font-size:10px;color:var(--ghichu)}
+  .footer .f-left .pg{font-weight:700;color:var(--do)}
+  .footer .f-center{font-size:9.5px;color:var(--ghichu);text-align:center;flex:1;min-width:200px}
+  .footer .f-center .slogan{font-weight:700;color:var(--den);letter-spacing:.5px;font-size:10px}
+  .footer .f-right{display:flex;align-items:center;gap:10px}
+  .footer .f-right .fr-txt{text-align:right}
+  .footer .f-right .fr-name{font-weight:800;font-size:13px;color:var(--den)}
+  .footer .f-right .fr-name span{color:var(--do)}
+  .footer .f-right .fr-web{font-size:9px;color:var(--ghichu)}
+  .footer .f-logo{width:34px;height:34px;border-radius:7px;background:var(--do);display:flex;align-items:center;justify-content:center}
+  .footer .f-logo svg{width:20px;height:20px}
+  .disclaimer{padding:0 40px 26px;font-size:9px;color:#9a9a9a;line-height:1.5;font-weight:300}
+
+  @media print{body{background:#fff;padding:0}.page{box-shadow:none;max-width:100%}.sector,.apply,.principle{break-inside:avoid;page-break-inside:avoid}}
+  @media (max-width:640px){
+    .header,.title-block,.legend,.sectors,.apply,.footer,.disclaimer{padding-left:18px;padding-right:18px}
+    .principle{margin-left:18px;margin-right:18px}.apply,.legend{margin-left:18px;margin-right:18px}
+    h1{font-size:23px}.rung .r-val{font-size:9.5px}.rung .r-lv{font-size:8px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top-bar"></div>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="brand">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-4z"/><path d="M12 8v4l2.5 1.5"/>
+        </svg>
+      </div>
+      <div class="brand-txt">
+        <div class="name">VIETSAFE <span>E&amp;C</span></div>
+        <div class="sub">Fire &amp; Life Safety Engineering</div>
+      </div>
+    </div>
+    <div class="doc-tag">
+      <div class="big">THÔNG TƯ 34/2026/TT-BXD</div>
+      <div class="small">Hiệu lực 01/7/2026 · Thay thế TT 06/2021/TT-BXD (sửa đổi bởi TT 02/2025/TT-BXD)</div>
+    </div>
+  </div>
+
+  <!-- TITLE -->
+  <div class="title-block">
+    <div class="eyebrow-row">
+      <span class="eyebrow">Tóm lược quy định · Tra cứu nhanh</span>
+      <span class="rev-chip">Rev.02 · Đã hiệu chỉnh</span>
+    </div>
+    <h1>Phân cấp công trình xây dựng<br><span class="accent">theo 5 lĩnh vực trọng điểm</span></h1>
+    <p class="lede">
+      Tổng hợp ngưỡng phân cấp công trình (Đặc biệt → Cấp IV) theo Thông tư số 34/2026/TT-BXD của Bộ Xây dựng,
+      áp dụng cho: Nhiệt điện · LNG/Khí hóa lỏng · Nhà cao tầng · Sân bay · Đường sắt đô thị.
+    </p>
+    <div class="meta-row">
+      <div class="meta-item"><span class="k">Ban hành</span><span class="v">25/6/2026</span></div>
+      <div class="meta-item"><span class="k">Hiệu lực</span><span class="v">01/7/2026</span></div>
+   
+      <div class="meta-item"><span class="k">Cấu trúc</span><span class="v">Phụ lục I · II · III</span></div>
+    </div>
+  </div>
+
+  <!-- NGUYÊN TẮC CHUNG -->
+  <div class="principle">
+    <div class="lead"><div class="eq">Nguyên tắc xác định cấp</div></div>
+    <div class="arrow">→</div>
+    <div class="p-cards">
+      <div class="p-card">
+        <div class="pc-t">Phụ lục I</div>
+        <div class="pc-d">Mức độ quan trọng / Quy mô công suất (Bảng 1.1 – 1.5)</div>
+      </div>
+      <div class="p-card">
+        <div class="pc-t">Phụ lục II</div>
+        <div class="pc-d">Quy mô kết cấu — Bảng 2 (nhà, bể chứa, tháp, hầm, cầu…)</div>
+      </div>
+      <div class="p-card">
+        <div class="pc-t">Phụ lục III</div>
+        <div class="pc-d">16 ví dụ minh họa xác định &amp; áp dụng cấp công trình</div>
+      </div>
+    </div>
+    <div class="rule">
+      Cấp của một công trình độc lập = <b>cấp CAO NHẤT</b> xác định được theo Phụ lục I và Phụ lục II.
+      Tổ hợp công trình / dây chuyền công nghệ lấy theo cấp của công trình chính có cấp cao nhất.
+    </div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <span class="lg-label">Thang cấp:</span>
+    <span class="chip"><span class="sw sw-db"></span>Đặc biệt</span>
+    <span class="chip"><span class="sw sw-1"></span>Cấp I</span>
+    <span class="chip"><span class="sw sw-2"></span>Cấp II</span>
+    <span class="chip"><span class="sw sw-3"></span>Cấp III</span>
+    <span class="chip"><span class="sw sw-4"></span>Cấp IV</span>
+    <span class="chip"><span class="sw sw-na"></span>Không áp dụng cấp này</span>
+  </div>
+
+  <!-- SECTORS -->
+  <div class="sectors">
+
+    <!-- 1. NHIỆT ĐIỆN -->
+    <div class="sector">
+      <div class="sec-head">
+        <div class="sec-ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 13h6l-1 9 9-11h-6l1-9z"/></svg></div>
+        <div class="sec-titles"><div class="sec-num">Lĩnh vực 01</div><div class="sec-name">Nhiệt điện</div></div>
+        <div class="sec-ref">Mục 1.2.5.1 · Bảng 1.2 · PL I</div>
+      </div>
+      <div class="sec-body">
+        <div class="obj-row"><span class="obj-name">Nhiệt điện đốt than</span><span class="obj-crit">Tiêu chí: <b>Công suất tổ máy (MW)</b></span></div>
+        <div class="ladder">
+          <div class="rung db"><span class="r-lv">Đặc biệt</span><span class="r-val">≥ 600</span></div>
+          <div class="rung c1"><span class="r-lv">Cấp I</span><span class="r-val">300 – &lt;600</span></div>
+          <div class="rung c2"><span class="r-lv">Cấp II</span><span class="r-val">50 – &lt;300</span></div>
+          <div class="rung c3"><span class="r-lv">Cấp III</span><span class="r-val">&lt; 50</span></div>
+        </div>
+        <div class="obj-row"><span class="obj-name">Nhiệt điện đốt khí</span><span class="obj-crit">Tiêu chí: <b>Công suất tổ máy (MW)</b></span></div>
+        <div class="ladder">
+          <div class="rung db"><span class="r-lv">Đặc biệt</span><span class="r-val">≥ 750</span></div>
+          <div class="rung c1"><span class="r-lv">Cấp I</span><span class="r-val">450 – &lt;750</span></div>
+          <div class="rung c2"><span class="r-lv">Cấp II</span><span class="r-val">50 – &lt;450</span></div>
+          <div class="rung c3"><span class="r-lv">Cấp III</span><span class="r-val">&lt; 50</span></div>
+        </div>
+        <div class="note-line"><b>Lưu ý:</b> Nhà máy điện hạt nhân (1.2.5.2) — Cấp đặc biệt với mọi quy mô. Ngưỡng xét theo công suất từng <b>tổ máy</b>, không phải tổng công suất nhà máy.</div>
+      </div>
+    </div>
+
+    <!-- 2. KHÍ HÓA LỎNG -->
+    <div class="sector">
+      <div class="sec-head">
+        <div class="sec-ico"><svg viewBox="0 0 24 24"><path d="M6 9h12v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9z"/><path d="M6 9V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/><path d="M12 13c1.5 1 1.5 3 0 4-1.5-1-1.5-3 0-4z"/></svg></div>
+        <div class="sec-titles"><div class="sec-num">Lĩnh vực 02</div><div class="sec-name">· Khí hóa lỏng · Xăng dầu</div></div>
+        <div class="sec-ref">Mục 1.2.4 · PL I &amp; Mục 2.4 · PL II</div>
+      </div>
+      <div class="sec-body">
+        <div class="obj-row"><span class="obj-name">Kho chứa khí hóa lỏng · trạm chiết nạp</span><span class="obj-crit">Mục 1.2.4.6 — <b>Tổng dung tích chứa (nghìn m³)</b></span></div>
+        <div class="ladder">
+          <div class="rung db"><span class="r-lv">Đặc biệt</span><span class="r-val">&gt; 100</span></div>
+          <div class="rung c1"><span class="r-lv">Cấp I</span><span class="r-val">5 – 100</span></div>
+          <div class="rung c2"><span class="r-lv">Cấp II</span><span class="r-val">&lt; 5</span></div>
+          <div class="rung na"><span class="r-lv">Cấp III</span><span class="r-val">—</span></div>
+          <div class="rung na"><span class="r-lv">Cấp IV</span><span class="r-val">—</span></div>
+        </div>
+
+        <div class="obj-row"><span class="obj-name">Kho xăng dầu <span class="new">Bổ sung</span></span><span class="obj-crit">Mục 1.2.4.5 — <b>Tổng dung tích chứa (nghìn m³)</b></span></div>
+        <div class="ladder">
+          <div class="rung db"><span class="r-lv">Đặc biệt</span><span class="r-val">&gt; 100</span></div>
+          <div class="rung c1"><span class="r-lv">Cấp I</span><span class="r-val">5 – 100</span></div>
+          <div class="rung c2"><span class="r-lv">Cấp II</span><span class="r-val">0,21 – &lt;5</span></div>
+          <div class="rung c3"><span class="r-lv">Cấp III</span><span class="r-val">&lt; 0,21</span></div>
+          <div class="rung na"><span class="r-lv">Cấp IV</span><span class="r-val">—</span></div>
+        </div>
+
+        <div class="obj-row"><span class="obj-name">Công trình chế biến khí</span><span class="obj-crit">Mục 1.2.4.3 — <b>TCS (triệu m³ khí/ngày)</b></span></div>
+        <div class="ladder">
+          <div class="rung db"><span class="r-lv">Đặc biệt</span><span class="r-val">≥ 10</span></div>
+          <div class="rung c1"><span class="r-lv">Cấp I</span><span class="r-val">&lt; 10</span></div>
+          <div class="rung na"><span class="r-lv">Cấp II</span><span class="r-val">—</span></div>
+          <div class="rung na"><span class="r-lv">Cấp III</span><span class="r-val">—</span></div>
+          <div class="rung na"><span class="r-lv">Cấp IV</span><span class="r-val">—</span></div>
+        </div>
+
+        <div class="obj-row"><span class="obj-name">Kết cấu bồn/bể chứa · si lô — Dung tích <span class="fix-tag">Đã sửa</span></span><span class="obj-crit">Mục 2.4 PL II — <b>Dung tích chứa (nghìn m³)</b></span></div>
+        <div class="ladder">
+          <div class="rung na"><span class="r-lv">Đặc biệt</span><span class="r-val">—</span></div>
+          <div class="rung c1"><span class="r-lv">Cấp I</span><span class="r-val">&gt; 15</span></div>
+          <div class="rung c2"><span class="r-lv">Cấp II</span><span class="r-val">5 – 15</span></div>
+          <div class="rung c3"><span class="r-lv">Cấp III</span><span class="r-val">1 – &lt;5</span></div>
+          <div class="rung c4"><span class="r-lv">Cấp IV</span><span class="r-val">&lt; 1</span></div>
+        </div>
+
+        <div class="obj-row"><span class="obj-name">Kết cấu bồn/bể chứa · si lô — Chiều cao <span class="new">Bổ sung</span></span><span class="obj-crit">Mục 2.4 PL II — <b>Chiều cao kết cấu chứa (m)</b></span></div>
+        <div class="ladder">
+          <div class="rung na"><span class="r-lv">Đặc biệt</span><span class="r-val">—</span></div>
+          <div class="rung c1"><span class="r-lv">Cấp I</span><span class="r-val">≥ 75</span></div>
+          <div class="rung c2"><span class="r-lv">Cấp II</span><span class="r-val">&gt;28 – &lt;75</span></div>
+          <div class="rung c3"><span class="r-lv">Cấp III</span><span class="r-val">6 – 28</span></div>
+          <div class="rung c4"><span class="r-lv">Cấp IV</span><span class="r-val">&lt; 6</span></div>
+        </div>
+
+        <div class="note-line"><b>Chất nguy hiểm:</b> Bồn/bể chứa hóa chất nguy hiểm, chất độc → sau khi xác định theo Mục 2.4 thì <b>tăng 1 cấp</b>, tối thiểu Cấp II và không có Cấp đặc biệt.</div>
+        <div class="note-line"><b>Thuật ngữ (NĐ 87/2018/NĐ-CP):</b> LPG = khí dầu mỏ hóa lỏng; LNG = khí thiên nhiên hóa lỏng — đều thuộc "khí hóa lỏng". Kho/terminal LNG lấy <b>cấp cao nhất</b> giữa quy mô công suất (Mục 1.2.4.6) và kết cấu bồn chứa (Mục 2.4).</div>
+      </div>
+    </div>
+
+    <!-- 3. NHÀ CAO TẦNG -->
+    <div class="sector">
+      <div class="sec-head">
+        <div class="sec-ico"><svg viewBox="0 0 24 24"><path d="M6 21V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v16"/><path d="M14 21V10h3a1 1 0 0 1 1 1v10"/><path d="M4 21h16"/><path d="M9 8h1M9 11h1M9 14h1"/></svg></div>
+        <div class="sec-titles"><div class="sec-num">Lĩnh vực 03</div><div class="sec-name">Nhà cao tầng</div></div>
+        <div class="sec-ref">Mục 2.1.1 · Bảng 2 · PL II</div>
+      </div>
+      <div class="sec-body">
+        <div class="obj-row"><span class="obj-name">Nhà, kết cấu dạng nhà</span><span class="obj-crit">Lấy <b>cấp cao nhất</b> trong tất cả tiêu chí bên dưới</span></div>
+
+        <div class="obj-row" style="margin-top:8px"><span class="obj-crit"><b>Chiều cao công trình (m)</b></span></div>
+        <div class="ladder">
+          <div class="rung db"><span class="r-lv">Đặc biệt</span><span class="r-val">&gt; H*</span></div>
+          <div class="rung c1"><span class="r-lv">Cấp I</span><span class="r-val">&gt;75 – H*</span></div>
+          <div class="rung c2"><span class="r-lv">Cấp II</span><span class="r-val">&gt;28 – 75</span></div>
+          <div class="rung c3"><span class="r-lv">Cấp III</span><span class="r-val">&gt;6 – 28</span></div>
+          <div class="rung c4"><span class="r-lv">Cấp IV</span><span class="r-val">≤ 6</span></div>
+        </div>
+
+        <div class="obj-row"><span class="obj-crit"><b>Số tầng cao</b></span></div>
+        <div class="ladder">
+          <div class="rung db"><span class="r-lv">Đặc biệt</span><span class="r-val">&gt; 50</span></div>
+          <div class="rung c1"><span class="r-lv">Cấp I</span><span class="r-val">25 – 50</span></div>
+          <div class="rung c2"><span class="r-lv">Cấp II</span><span class="r-val">8 – 24</span></div>
+          <div class="rung c3"><span class="r-lv">Cấp III</span><span class="r-val">2 – 7</span></div>
+          <div class="rung c4"><span class="r-lv">Cấp IV</span><span class="r-val">1</span></div>
+        </div>
+
+        <div class="obj-row"><span class="obj-crit"><b>Tổng diện tích sàn (nghìn m²)</b> <span class="fix-tag">Đã sửa</span></span></div>
+        <div class="ladder">
+          <div class="rung na"><span class="r-lv">Đặc biệt</span><span class="r-val">—</span></div>
+          <div class="rung c1"><span class="r-lv">Cấp I</span><span class="r-val">&gt; 30</span></div>
+          <div class="rung c2"><span class="r-lv">Cấp II</span><span class="r-val">&gt;10 – 30</span></div>
+          <div class="rung c3"><span class="r-lv">Cấp III</span><span class="r-val">1 – 10</span></div>
+          <div class="rung c4"><span class="r-lv">Cấp IV</span><span class="r-val">&lt; 1</span></div>
+        </div>
+
+        <div class="obj-row"><span class="obj-crit"><b>Độ sâu ngầm (m)</b> · <b>Số tầng ngầm</b></span></div>
+        <div class="ladder">
+          <div class="rung na"><span class="r-lv">Đặc biệt</span><span class="r-val">—</span></div>
+          <div class="rung c1"><span class="r-lv">Cấp I</span><span class="r-val">&gt;18 · ≥5</span></div>
+          <div class="rung c2"><span class="r-lv">Cấp II</span><span class="r-val">6–18 · 2–4</span></div>
+          <div class="rung c3"><span class="r-lv">Cấp III</span><span class="r-val">&lt;6 · 1</span></div>
+          <div class="rung na"><span class="r-lv">Cấp IV</span><span class="r-val">—</span></div>
+        </div>
+
+        <div class="note-line"><b>Ngưỡng H*:</b> Nhà nhóm nguy hiểm cháy F1.2, F1.3, F4.2, F4.3 &amp; nhà hỗn hợp (mục 1.1.3 QCVN 06:2022/BXD) → <b>H* = 150 m</b> (H* là chiều cao PCCC theo QCVN 06:2022). Các trường hợp khác → <b>H* = 200 m</b>.</div>
+      </div>
+    </div>
+
+    <!-- 4. SÂN BAY -->
+    <div class="sector">
+      <div class="sec-head">
+        <div class="sec-ico"><svg viewBox="0 0 24 24"><path d="M2 12l8-1 4-8 2 1-2 7 6 1 2-2 2 1-3 4 3 4-2 1-6-4-2 7-2 1-2-8-8-1z"/></svg></div>
+        <div class="sec-titles"><div class="sec-num">Lĩnh vực 04</div><div class="sec-name">Sân bay · Hàng không</div></div>
+        <div class="sec-ref">Mục 1.4.6 · Bảng 1.4 · PL I</div>
+      </div>
+      <div class="sec-body">
+        <div class="obj-row"><span class="obj-name">Nhà ga hàng không (nhà ga chính) <span class="fix-tag">Đã sửa</span></span><span class="obj-crit">Mục 1.4.6.1 — <b>Lượt HK (triệu khách/năm)</b></span></div>
+        <div class="ladder">
+          <div class="rung db"><span class="r-lv">Đặc biệt</span><span class="r-val">≥ 10</span></div>
+          <div class="rung c1"><span class="r-lv">Cấp I</span><span class="r-val">&lt; 10</span></div>
+          <div class="rung na"><span class="r-lv">Cấp II</span><span class="r-val">—</span></div>
+          <div class="rung na"><span class="r-lv">Cấp III</span><span class="r-val">—</span></div>
+          <div class="rung na"><span class="r-lv">Cấp IV</span><span class="r-val">—</span></div>
+        </div>
+
+        <div class="obj-row"><span class="obj-name">Đường CHC · đường lăn · sân đỗ</span><span class="obj-crit">Mục 1.4.6.2 — <b>Cấp sân bay theo ICAO</b></span></div>
+        <div class="ladder">
+          <div class="rung db"><span class="r-lv">Đặc biệt</span><span class="r-val">≥ 4E</span></div>
+          <div class="rung c1"><span class="r-lv">Cấp I</span><span class="r-val">&lt; 4E</span></div>
+          <div class="rung na"><span class="r-lv">Cấp II</span><span class="r-val">—</span></div>
+          <div class="rung na"><span class="r-lv">Cấp III</span><span class="r-val">—</span></div>
+          <div class="rung na"><span class="r-lv">Cấp IV</span><span class="r-val">—</span></div>
+        </div>
+
+        <div class="divider-lite"></div>
+        <div class="fixed-badge">
+          <span class="fb-lv red">Cấp I</span>
+          <span class="fb-txt"><b>Mọi quy mô:</b> Trung tâm kiểm soát không lưu / kiểm soát đường dài (1.4.6.3a) &amp; Hăng-ga máy bay (1.4.6.4).</span>
+        </div>
+        <div class="note-line"><b>Đài kiểm soát không lưu</b> (1.4.6.3b): Cấp I nếu thuộc cảng HK quốc tế · Cấp II nếu cảng HK/sân bay nội địa.</div>
+      </div>
+    </div>
+
+    <!-- 5. ĐƯỜNG SẮT ĐÔ THỊ -->
+    <div class="sector">
+      <div class="sec-head">
+        <div class="sec-ico"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="2"/><path d="M5 11h14"/><path d="M9 17l-2 4M15 17l2 4"/><circle cx="9" cy="14" r=".6" fill="#fff"/><circle cx="15" cy="14" r=".6" fill="#fff"/></svg></div>
+        <div class="sec-titles"><div class="sec-num">Lĩnh vực 05</div><div class="sec-name">Đường sắt đô thị</div></div>
+        <div class="sec-ref">Mục 1.4.2.1 · Bảng 1.4 · PL I</div>
+      </div>
+      <div class="sec-body">
+        <div class="fixed-badge">
+          <span class="fb-lv">Đặc biệt</span>
+          <span class="fb-txt"><b>Đường tàu điện ngầm (metro ngầm) — 1.4.2.1(a):</b> Cấp đặc biệt với <b>mọi quy mô</b>.</span>
+        </div>
+        <div class="fixed-badge">
+          <span class="fb-lv red">Cấp I</span>
+          <span class="fb-txt"><b>Tàu điện mặt đất · trên cao · monorail · xe điện bánh sắt — 1.4.2.1(b):</b> Cấp I với <b>mọi quy mô</b>.</span>
+        </div>
+        <div class="note-line">Phân biệt theo hình thức tuyến, không theo tốc độ/lưu lượng: tuyến metro đi ngầm → mặc định Cấp đặc biệt. Đường sắt quốc gia/địa phương (không thuộc ĐSĐT) phân cấp riêng theo tốc độ thiết kế tại mục 1.4.2.2 – 1.4.2.3.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ÁP DỤNG THỰC TẾ -->
+  <div class="apply">
+    <h2>Cấp công trình dùng để làm gì? <span>(Điều 3)</span></h2>
+    <div class="a-sub">Cấp công trình là căn cứ pháp lý cốt lõi trong suốt vòng đời dự án:</div>
+    <div class="a-grid">
+      <div class="a-item"><div class="ai-lv">Thẩm quyền</div><div class="ai-ex">Thẩm định BCNCKT · <b>cấp phép xây dựng</b> · kiểm tra công tác nghiệm thu</div></div>
+      <div class="a-item"><div class="ai-lv">Năng lực</div><div class="ai-ex">Điều kiện <b>chứng chỉ hành nghề</b> khảo sát, thiết kế, giám sát, chỉ huy trưởng</div></div>
+      <div class="a-item"><div class="ai-lv">An toàn</div><div class="ai-ex">Công trình ảnh hưởng lớn đến <b>an toàn cộng đồng</b> · bảo hiểm TN nghề nghiệp</div></div>
+      <div class="a-item"><div class="ai-lv">Kỹ thuật số</div><div class="ai-ex">Yêu cầu áp dụng <b>BIM</b> · chỉ dẫn kỹ thuật riêng · đánh giá an toàn định kỳ</div></div>
+      <div class="a-item"><div class="ai-lv">PCCC</div><div class="ai-ex">Căn cứ quy mô/cấp để xác định <b>thẩm quyền thẩm định thiết kế PCCC của cơ quan Công an</b></div></div>
+    </div>
+    <div class="a-foot">* Thẩm quyền thẩm định thiết kế về PCCC của cơ quan Công an được xác định theo pháp luật PCCC, sử dụng quy mô/cấp công trình làm căn cứ phân định (không thuộc danh mục a–p Điều 3 TT 34/2026/TT-BXD).</div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="f-left">Trang <span class="pg">01</span> / 01 · Rev.02</div>
+    <div class="f-center">
+      <div class="slogan">YOUR SAFETY – OUR SUCCESS</div>
+      Thành công của chúng tôi đồng hành với sự an toàn của bạn
+    </div>
+    <div class="f-right">
+      <div class="f-right-txt fr-txt">
+        <div class="fr-name">VIETSAFE <span>E&amp;C</span></div>
+        <div class="fr-web">www.vnsec.com.vn · info@vnsec.com.vn</div>
+      </div>
+      <div class="f-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-4z"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    Tài liệu tóm lược do Công ty Cổ Phần VIETSAFE E&amp;C biên soạn phục vụ tra cứu nội bộ, trên cơ sở Thông tư số 34/2026/TT-BXD ngày 25/6/2026 của Bộ Xây dựng (hiệu lực 01/7/2026; thay thế TT 06/2021/TT-BXD được sửa đổi bởi TT 02/2025/TT-BXD; bãi bỏ Điều 10 TT 09/2025/TT-BXD). Bản Rev.02 đã hiệu chỉnh căn cột phân cấp theo quy mô kết cấu (Tổng DT sàn, bồn/bể chứa) và nhà ga hàng không, đối chiếu với 16 ví dụ tại Phụ lục III. Khi xác định cấp chính thức cần đối chiếu toàn văn Phụ lục I, II, III của Thông tư và các ghi chú kèm theo. Đơn vị: MW = Mega Watt; TCS = Tổng công suất; LPG/LNG theo NĐ 87/2018/NĐ-CP; ICAO = Tổ chức Hàng không dân dụng quốc tế.
+  </div>
+
+</div>
+</body>
+</html>
