@@ -69,6 +69,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/fm200-hfc227ea-chua-chay-khi-sach.html"/>
     <changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.vnsec.com.vn/kien-thuc/phan-cap-cong-trinh-tt34-2026.html</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/phan-cap-cong-trinh-tt34-2026.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/phan-cap-cong-trinh-tt34-2026.html"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vnsec.com.vn/kien-thuc/bo-kiem-tra-nghiem-thu-pccc-nghi-quyet-66-18.html</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/bo-kiem-tra-nghiem-thu-pccc-nghi-quyet-66-18.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/bo-kiem-tra-nghiem-thu-pccc-nghi-quyet-66-18.html"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vnsec.com.vn/kien-thuc/chuan-hoa-giao-dien-lien-thong-dsdt-trung-quoc.html</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/chuan-hoa-giao-dien-lien-thong-dsdt-trung-quoc.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/chuan-hoa-giao-dien-lien-thong-dsdt-trung-quoc.html"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
 
   <!-- English pages -->
   <url>
@@ -135,6 +153,24 @@
     <loc>https://www.vnsec.com.vn/en/kien-thuc/fm200-hfc227ea-chua-chay-khi-sach.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/fm200-hfc227ea-chua-chay-khi-sach.html"/>
     <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/fm200-hfc227ea-chua-chay-khi-sach.html"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vnsec.com.vn/en/kien-thuc/phan-cap-cong-trinh-tt34-2026.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/phan-cap-cong-trinh-tt34-2026.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/phan-cap-cong-trinh-tt34-2026.html"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vnsec.com.vn/en/kien-thuc/bo-kiem-tra-nghiem-thu-pccc-nghi-quyet-66-18.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/bo-kiem-tra-nghiem-thu-pccc-nghi-quyet-66-18.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/bo-kiem-tra-nghiem-thu-pccc-nghi-quyet-66-18.html"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vnsec.com.vn/en/kien-thuc/chuan-hoa-giao-dien-lien-thong-dsdt-trung-quoc.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/chuan-hoa-giao-dien-lien-thong-dsdt-trung-quoc.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/chuan-hoa-giao-dien-lien-thong-dsdt-trung-quoc.html"/>
     <changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
 
