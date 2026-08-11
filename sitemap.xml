@@ -70,6 +70,12 @@
     <changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.vnsec.com.vn/kien-thuc/trinh-tu-thu-tuc-dau-tu-xay-dung-2026.html</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/trinh-tu-thu-tuc-dau-tu-xay-dung-2026.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/trinh-tu-thu-tuc-dau-tu-xay-dung-2026.html"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.vnsec.com.vn/kien-thuc/nghi-dinh-207-2026-phan-dinh-trach-nhiem.html</loc>
     <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/nghi-dinh-207-2026-phan-dinh-trach-nhiem.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/nghi-dinh-207-2026-phan-dinh-trach-nhiem.html"/>
@@ -159,6 +165,12 @@
     <loc>https://www.vnsec.com.vn/en/kien-thuc/fm200-hfc227ea-chua-chay-khi-sach.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/fm200-hfc227ea-chua-chay-khi-sach.html"/>
     <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/fm200-hfc227ea-chua-chay-khi-sach.html"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vnsec.com.vn/en/kien-thuc/trinh-tu-thu-tuc-dau-tu-xay-dung-2026.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/trinh-tu-thu-tuc-dau-tu-xay-dung-2026.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/trinh-tu-thu-tuc-dau-tu-xay-dung-2026.html"/>
     <changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
   <url>
