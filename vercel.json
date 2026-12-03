@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "mail.vnsec.com.vn" }],
+      "destination": "https://outlook.office.com/owa/vnsec.com.vn",
+      "permanent": true
+    }
+  ]
+}
