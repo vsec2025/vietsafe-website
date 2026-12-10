@@ -314,9 +314,10 @@ function calc(){
   var Gv=nv>0?40.3*Math.sqrt(Av*dP)*nv:0;  // 7.4b (1), kg/h
   var Gtk=Gd*k_ro+Gv, Ltk=Gtk/rho_k;
   if(!(nimb>-0.3&&nimb<0.3)) throw new Error('Imbalance factor n must be within (−0.3; 0.3) — G.10');
-  var nInlet=Math.ceil(Az/DEF.A_cua);
+  var nInletMin=Math.ceil(Az/DEF.A_cua);                 // 7.6, 7.8c
+  var nInlet=Math.max(2,Math.ceil(nInletMin/2)*2);        // selected: rounded up to even, symmetric layout
   var rho_a=353/(273+t_out), Ga=Gd/(1-nimb), La=Gd/rho_a;   // (G.10), (G.11) as printed
-  return {B:B,H:H,nZone:nZone,Az:Az,Pf:Pf,Y:Y,Ks:Ks,G:G,tSmoke:fu.t,gamma:fu.g,fuelK:fuelK,fuelName:fu.name,L:L,Ltk:Ltk,nInlet:nInlet,Ga:Ga,La:La,k_ro:k_ro,g1:g1,Gd:Gd,gov:(g1&&g1.G1>G)?'G1':'G',rho_k:rho_k,rho_a:rho_a,Gv:Gv,nv:nv,Av:Av,dP:dP,Gtk:Gtk,nimb:nimb,fuelRef:fu.ref,t_out:t_out,sprinkler:sprinkler,curtain:curtain};
+  return {B:B,H:H,nZone:nZone,Az:Az,Pf:Pf,Y:Y,Ks:Ks,G:G,tSmoke:fu.t,gamma:fu.g,fuelK:fuelK,fuelName:fu.name,L:L,Ltk:Ltk,nInlet:nInlet,nInletMin:nInletMin,Ga:Ga,La:La,k_ro:k_ro,g1:g1,Gd:Gd,gov:(g1&&g1.G1>G)?'G1':'G',rho_k:rho_k,rho_a:rho_a,Gv:Gv,nv:nv,Av:Av,dP:dP,Gtk:Gtk,nimb:nimb,fuelRef:fu.ref,t_out:t_out,sprinkler:sprinkler,curtain:curtain};
 }
 function tagHTML(ok,t){var c=ok===null?'na':(ok?'ok':'bad');return '<span class="tag '+c+'">'+t+'</span>';}
 function chartMake(id,cfg){if(!window.Chart)return;if(charts[id])charts[id].destroy();Chart.defaults.font.family='Montserrat, Arial';Chart.defaults.color='#333';charts[id]=new Chart($(id),cfg);}
@@ -337,7 +338,7 @@ function run(){
     ['Fan design flow L_TK',f0(r.Ltk)+' m³/h','k_ro = '+f0(r.k_ro,2)+(r.Gv>0?' + G_v '+f0(r.Gv)+' kg/h':'')],
     ['Make-up air L_a',f0(r.La)+' m³/h','G.10–G.11 (n = '+f0(r.nimb,2)+')'],
     ['Smoke zones',r.nZone+' × '+f0(r.Az)+' m²','≤ 3,000 m²/zone'],
-    ['Smoke inlets','≥ '+r.nInlet+' / zone','≤ 1,000 m²/inlet']
+    ['Smoke inlets selected',r.nInlet+' per zone','minimum '+r.nInletMin+' · rounded to even · '+f0(r.Ltk/r.nInlet)+' m³/h each']
   ].map(function(a){return '<div class="kpi"><span>'+a[0]+'</span><b>'+a[1]+'</b><span>'+a[2]+'</span></div>';}).join('');
 
   var rows=[
@@ -351,7 +352,8 @@ function run(){
     ['Smoke volume flow','L = G_tk/ρ_k, ρ_k = γ/g','conversion',f0(r.L)+' m³/h'],
     ['Closed-damper leakage','G_v = 40.3·(A_v·ΔP)^0.5·n','7.4b (1)',r.nv>0?f0(r.Gv)+' kg/h':'not considered (n = 0)'],
     ['Fan design flow','L_TK = (k_ro·G_tk + G_v)/ρ_k','7.4',f0(r.Ltk)+' m³/h'],
-    ['Smoke inlets/zone','n ≥ A_z/1,000','7.6; 7.8c','≥ '+r.nInlet],
+    ['Smoke inlets/zone','n ≥ A_z/1,000; even number, symmetric layout','7.6; 7.8c','minimum '+r.nInletMin+' → selected '+r.nInlet],
+    ['Flow per inlet','L_TK / n','—',f0(r.Ltk/r.nInlet)+' m³/h'],
     ['Make-up air mass','G_a = G_tk/(1−n)','G.7.4 (G.10)',f0(r.Ga)+' kg/h'],
     ['Make-up air volume','L_a = G_sm/ρ_a (G_sm = G_tk)','G.11',f0(r.La)+' m³/h']
   ];
@@ -401,75 +403,87 @@ function run(){
 function svgEl(w,h,inner){return inner;}
 var NS='http://www.w3.org/2000/svg';
 function T(x,y,t,o){o=o||{};return '<text x="'+x+'" y="'+y+'" font-size="'+(o.s||11)+'" font-weight="'+(o.w||500)+'" fill="'+(o.c||'#333')+'" text-anchor="'+(o.a||'start')+'" font-family="Montserrat,Arial">'+t+'</text>';}
+function TB(x,y,t,o){o=o||{};var fs=o.s||11,wd=String(t).length*fs*0.56,xx=o.a==='middle'?x-wd/2:(o.a==='end'?x-wd:x);
+  return '<rect x="'+(xx-4)+'" y="'+(y-fs+1)+'" width="'+(wd+8)+'" height="'+(fs+5)+'" rx="2" fill="#fff" opacity="0.9"/>'+T(x,y,t,o);}
 function Ln(x1,y1,x2,y2,c,w,d){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(c||'#333')+'" stroke-width="'+(w||1)+'"'+(d?' stroke-dasharray="'+d+'"':'')+'/>';}
 function Ar(x1,y1,x2,y2,c){var a=Math.atan2(y2-y1,x2-x1),h=7;return Ln(x1,y1,x2,y2,c,2)+'<polygon points="'+x2+','+y2+' '+(x2-h*Math.cos(a-0.4))+','+(y2-h*Math.sin(a-0.4))+' '+(x2-h*Math.cos(a+0.4))+','+(y2-h*Math.sin(a+0.4))+'" fill="'+c+'"/>';}
+function inletGrid(n,a,b){var best=null;for(var c=1;c<=n;c++){if(n%c)continue;var rr=n/c,e=Math.abs(Math.log((a/c)/(b/rr)));if(!best||e<best.e)best={cols:c,rows:rr,e:e};}return best;}
 function drawPlan(r,ratio){
   var Lr=Math.sqrt(r.B*ratio),W=r.B/Lr,zl=Lr/r.nZone;
-  var s=Math.min(660/Lr,250/W),x0=50,y0=70,pw=Lr*s,ph=W*s,o='';
-  o+=T(380,24,'PLAN — '+f0(Lr,1)+' m × '+f0(W,1)+' m = '+f0(r.B)+' m²',{a:'middle',w:800,s:13,c:'#1a1a1a'});
+  var s=Math.min(620/Lr,215/W),pw=Lr*s,ph=W*s,x0=(760-pw-50)/2,y0=72,o='';
+  o+=T(380,24,'PLAN — '+f0(Lr,1)+' m × '+f0(W,1)+' m = '+f0(r.B)+' m²'+(r.nZone>1?' · '+r.nZone+' zones × '+f0(r.Az)+' m²':''),{a:'middle',w:800,s:13,c:'#1a1a1a'});
   var fz=Math.floor(r.nZone/2);
   // zones
   for(var z=0;z<r.nZone;z++){
     var zx=x0+z*zl*s;
     o+='<rect x="'+zx+'" y="'+y0+'" width="'+(zl*s)+'" height="'+ph+'" fill="'+(z===fz?'rgba(200,16,46,0.08)':'#fafafa')+'" stroke="none"/>';
     // inlets
-    var n=r.nInlet,cols=Math.max(1,Math.round(Math.sqrt(n*zl/W))),rows=Math.ceil(n/cols),k=0;
-    for(var i=0;i<rows;i++)for(var j=0;j<cols;j++){if(k>=n)break;k++;
+    var n=r.nInlet,gr=inletGrid(n,zl,W),cols=gr.cols,rows=gr.rows;
+    for(var i=0;i<rows;i++)for(var j=0;j<cols;j++){
       var cx=zx+(j+0.5)*zl*s/cols,cy=y0+(i+0.5)*ph/rows;
       o+='<rect x="'+(cx-9)+'" y="'+(cy-9)+'" width="18" height="18" fill="'+(z===fz?'#1a1a1a':'#bbb')+'"/>'+Ln(cx-9,cy-9,cx+9,cy+9,'#fff',1)+Ln(cx+9,cy-9,cx-9,cy+9,'#fff',1);
     }
     if(z>0) o+=Ln(zx,y0-8,zx,y0+ph+8,RED,2,'7 4');
-    o+=T(zx+zl*s/2,y0+ph+18,'Zone '+(z+1)+' · '+f0(r.Az)+' m²',{a:'middle',s:10,c:z===fz?RED:'#777',w:z===fz?700:500});
+    var zw=zl*s,zt=zw>150?('Zone '+(z+1)+' · '+f0(r.Az)+' m²'):('Z'+(z+1));
+    o+=T(zx+zw/2,y0+13,zt,{a:'middle',s:9.5,c:z===fz?RED:'#777',w:z===fz?700:500});
   }
   o+='<rect x="'+x0+'" y="'+y0+'" width="'+pw+'" height="'+ph+'" fill="none" stroke="#1a1a1a" stroke-width="3"/>';
   // fire
   var fx=x0+(fz+0.5)*zl*s,fy=y0+ph/2,D=r.Pf/Math.PI,fr=Math.max(7,D*s/2);
-  o+='<circle cx="'+fx+'" cy="'+fy+'" r="'+fr+'" fill="rgba(200,16,46,0.35)" stroke="'+RED+'" stroke-width="2"/>'+T(fx,fy+4,'🔥',{a:'middle',s:13})+
-     T(fx,fy+fr+14,'P_t = '+f0(r.Pf,1)+' m (D ≈ '+f0(D,1)+' m)',{a:'middle',s:10,c:RED,w:700});
+  o+='<circle cx="'+fx+'" cy="'+fy+'" r="'+fr+'" fill="rgba(200,16,46,0.35)" stroke="'+RED+'" stroke-width="2"/>'+T(fx,fy+4,'🔥',{a:'middle',s:13});
   // make-up air doors on bottom wall of fire zone
   var dx1=x0+(fz+0.25)*zl*s,dx2=x0+(fz+0.75)*zl*s,dy=y0+ph;
   [dx1,dx2].forEach(function(dx){o+='<rect x="'+(dx-16)+'" y="'+(dy-3)+'" width="32" height="6" fill="#fff" stroke="#1a1a1a"/>'+Ar(dx,dy+34,dx,dy+6,GREY);});
-  o+=T((dx1+dx2)/2,dy+48,'Low make-up air: 2 openings × '+f0(r.La/2)+' m³/h',{a:'middle',s:10,c:'#666'});
+  o+=T((dx1+dx2)/2,dy+46,'Low make-up air: 2 openings × '+f0(r.La/2)+' m³/h',{a:'middle',s:10,c:'#666'});
   // dim lines
   o+=Ln(x0,y0-18,x0+pw,y0-18,'#333',1)+T(x0+pw/2,y0-24,f0(Lr,1)+' m',{a:'middle',s:10});
   o+=Ln(x0+pw+18,y0,x0+pw+18,y0+ph,'#333',1)+'<text transform="translate('+(x0+pw+32)+','+(y0+ph/2)+') rotate(90)" font-size="10" text-anchor="middle" font-family="Montserrat,Arial">'+f0(W,1)+' m</text>';
   // legend
-  var ly=382;
-  o+='<rect x="50" y="'+(ly-9)+'" width="12" height="12" fill="#1a1a1a"/>'+T(68,ly+1,'Smoke inlets: '+r.nInlet+'/zone · '+f0(r.Ltk/r.nInlet)+' m³/h each',{s:10})+
-     Ln(330,ly-3,356,ly-3,RED,2,'7 4')+T(362,ly+1,'Smoke zone boundary (screen)',{s:10})+
-     '<rect x="560" y="'+(ly-9)+'" width="12" height="12" fill="rgba(200,16,46,0.15)" stroke="'+RED+'"/>'+T(578,ly+1,'Design fire zone',{s:10});
+  var ly1=370,ly2=390;
+  o+='<rect x="50" y="'+(ly1-9)+'" width="12" height="12" fill="#1a1a1a"/>'+T(68,ly1+1,'Smoke inlets: '+r.nInlet+'/zone · '+f0(r.Ltk/r.nInlet)+' m³/h each',{s:10})+
+     Ln(400,ly1-3,426,ly1-3,RED,2,'7 4')+T(432,ly1+1,'Smoke zone boundary (screen)',{s:10});
+  o+='<circle cx="56" cy="'+(ly2-3)+'" r="6" fill="rgba(200,16,46,0.35)" stroke="'+RED+'" stroke-width="1.5"/>'+T(68,ly2+1,'Design fire: P_t = '+f0(r.Pf,1)+' m (D ≈ '+f0(r.Pf/Math.PI,1)+' m)',{s:10,c:RED,w:700})+
+     '<rect x="400" y="'+(ly2-9)+'" width="12" height="12" fill="rgba(200,16,46,0.15)" stroke="'+RED+'"/>'+T(418,ly2+1,'Design fire zone',{s:10});
   $('svgPlan').innerHTML=o;
 }
 function drawSection(r,ratio){
   var Lr=Math.sqrt(r.B*ratio),zl=Lr/r.nZone;
-  var Hm=r.H!=null&&r.H>r.Y?r.H:r.Y+1.5,Hinput=(r.H!=null&&r.H>r.Y);
-  var sh=620/zl,sv=Math.min(sh*6,270/Hm),ex=sv/sh;
-  var x0=70,fl=340,top=fl-Hm*sv,w=zl*sh,o='';
-  o+=T(380,24,'SECTION THROUGH FIRE ZONE'+(ex>1.05?' — vertical exaggeration ×'+f0(ex,1):''),{a:'middle',w:800,s:13,c:'#1a1a1a'});
+  var Hinput=(r.H!=null&&r.H>r.Y),Hm=Hinput?r.H:r.Y+1.5;
+  // margins: left 125, right 170, top 100, bottom 50
+  var x0=125,xR=590,fl=345,topMin=100;
+  var w=xR-x0,sh=w/zl,sv=Math.min(sh*6,(fl-topMin)/Hm),ex=sv/sh;
+  var top=fl-Hm*sv,o='';
+  o+=T(380,22,'SECTION THROUGH FIRE ZONE'+(ex>1.05?' — vertical exaggeration ×'+f0(ex,1):''),{a:'middle',w:800,s:13,c:'#1a1a1a'});
   var yY=fl-r.Y*sv,bad=(r.Y>DEF.Y_max)||(Hinput&&r.H-r.Y<DEF.dk_min);
-  // smoke layer
   o+='<rect x="'+x0+'" y="'+top+'" width="'+w+'" height="'+(yY-top)+'" fill="rgba(110,110,110,0.35)"/>';
   o+=Ln(x0,yY,x0+w,yY,bad?RED:'#333',2,'8 4');
-  // walls, floor, ceiling
   o+=Ln(x0,fl,x0+w,fl,'#1a1a1a',3)+Ln(x0,top,x0+w,top,Hinput?'#1a1a1a':RED,3,Hinput?'':'9 5')+Ln(x0,top,x0,fl,'#1a1a1a',3)+Ln(x0+w,top,x0+w,fl,'#1a1a1a',3);
-  // curtain
-  if(r.curtain===1){[x0+4,x0+w-4].forEach(function(cx){o+='<rect x="'+(cx-3)+'" y="'+top+'" width="6" height="'+(yY-top)+'" fill="'+RED+'" opacity="0.85"/>';});o+=T(x0+14,top+(yY-top)/2,'Smoke screen',{s:10,c:RED,w:700});}
+  var midS=top+(yY-top)/2+4;
+  if(r.curtain===1){[x0+4,x0+w-4].forEach(function(cx){o+='<rect x="'+(cx-3)+'" y="'+top+'" width="6" height="'+(yY-top)+'" fill="'+RED+'" opacity="0.85"/>';});o+=T(x0+14,midS,'Smoke screen',{s:10,c:RED,w:700});}
+  if(Hinput) o+=T(x0+w-14,midS,'Smoke layer d = H − Y = '+f0(r.H-r.Y,2)+' m',{a:'end',s:10,w:700,c:(r.H-r.Y<DEF.dk_min)?RED:'#222'});
+  var noteH=Hinput?'':TB(x0+14,yY+16,'H not entered — ceiling drawn at Y + 1.5 m (illustrative)',{s:10,c:RED,w:700});
   // fire + plume
-  var cx=x0+w/2,fw=Math.max(14,(r.Pf/Math.PI)*sh);
+  var cx=x0+w/2,fw=Math.min(w*0.3,Math.max(14,(r.Pf/Math.PI)*sh));
   o+='<polygon points="'+(cx-fw/2)+','+fl+' '+(cx+fw/2)+','+fl+' '+(cx+fw/2+20)+','+yY+' '+(cx-fw/2-20)+','+yY+'" fill="rgba(200,16,46,0.28)"/><ellipse cx="'+cx+'" cy="'+(fl-6)+'" rx="'+(fw/2)+'" ry="9" fill="'+RED+'"/>';
   o+=T(cx,fl+16,'Fire (P_t = '+f0(r.Pf,1)+' m)',{a:'middle',s:10,c:RED,w:700});
-  // fan at ceiling + arrow
-  var fx=x0+w*0.78;
-  o+='<rect x="'+(fx-22)+'" y="'+(top-4)+'" width="44" height="12" fill="#1a1a1a"/>'+Ar(fx,top-6,fx,top-40,'#1a1a1a')+T(fx,top-46,'Extract '+f0(r.Ltk)+' m³/h',{a:'middle',s:10,w:700});
-  // makeup low
-  o+='<rect x="'+(x0-3)+'" y="'+(fl-34)+'" width="6" height="34" fill="#fff" stroke="#1a1a1a"/>'+Ar(x0-48,fl-17,x0+2,fl-17,GREY)+T(x0-52,fl-24,'Make-up air '+f0(r.La)+' m³/h',{a:'end',s:10,c:'#666'});
-  // dims
-  var dxr=x0+w+28;
-  o+=Ln(dxr,top,dxr,fl,'#333',1)+T(dxr+6,(top+fl)/2,'H = '+(Hinput?f0(r.H,1)+' m':'not entered'),{s:10,c:Hinput?'#333':RED,w:700});
-  o+=Ln(dxr+80,yY,dxr+80,fl,bad&&r.Y>DEF.Y_max?RED:'#333',1)+T(dxr+86,(yY+fl)/2,'Y = '+f0(r.Y,2)+' m'+(r.Y>DEF.Y_max?' (>4 m)':''),{s:10,c:r.Y>DEF.Y_max?RED:'#333',w:700});
-  if(Hinput){o+=T(x0+10,(top+yY)/2+4,'Smoke layer d = H − Y = '+f0(r.H-r.Y,2)+' m',{s:10,w:700,c:(r.H-r.Y<DEF.dk_min)?RED:'#222'});}
-  else o+=T(x0+10,top-8,'H not entered — drawn at Y + 1.5 m (illustrative)',{s:10,c:RED,w:700});
-  o+=T(x0+w/2,fl+34,'Smoke zone: '+f0(zl,1)+' m × '+f0(r.Az/zl,1)+' m',{a:'middle',s:10,c:'#666'});
+  o+=T(cx,fl+32,'Smoke zone: '+f0(zl,1)+' m × '+f0(r.Az/zl,1)+' m',{a:'middle',s:10,c:'#666'});
+  // symmetric extract inlets + label
+  var Wd=r.Az/zl,gs=inletGrid(r.nInlet,zl,Wd);
+  for(var j=0;j<gs.cols;j++){var fx=x0+(j+0.5)*w/gs.cols;
+    o+='<rect x="'+(fx-14)+'" y="'+(top-4)+'" width="28" height="10" fill="#1a1a1a"/>'+Ar(fx,top-6,fx,top-28,'#1a1a1a');}
+  o+=T(x0+w/2,top-36,'Extract '+f0(r.Ltk)+' m³/h',{a:'middle',s:10.5,w:700});
+  o+=T(x0+w/2,top-50,r.nInlet+' inlets ('+gs.rows+' rows × '+gs.cols+' cols) · '+f0(r.Ltk/r.nInlet)+' m³/h each',{a:'middle',s:10,c:'#555'});
+  // make-up air (low, left)
+  o+='<rect x="'+(x0-3)+'" y="'+(fl-34)+'" width="6" height="34" fill="#fff" stroke="#1a1a1a"/>'+Ar(x0-60,fl-17,x0+2,fl-17,GREY);
+  o+=T(x0-8,fl-46,'Make-up air',{a:'end',s:10,c:'#555',w:700})+T(x0-8,fl-32,f0(r.La)+' m³/h',{a:'end',s:10,c:'#555'});
+  // dimensions (right margin)
+  var d1=x0+w+22,d2=d1+82;
+  var tick=function(x,y){return Ln(x-5,y,x+5,y,'#333',1);};
+  o+=Ln(d1,top,d1,fl,'#333',1)+tick(d1,top)+tick(d1,fl)+T(d1+6,(top+fl)/2,'H = '+(Hinput?f0(r.H,1)+' m':'?'),{s:10,c:Hinput?'#333':RED,w:700});
+  var yc=r.Y>DEF.Y_max?RED:'#333';
+  o+=Ln(d2,yY,d2,fl,yc,1)+tick(d2,yY)+tick(d2,fl)+T(d2+6,(yY+fl)/2,'Y = '+f0(r.Y,2)+' m',{s:10,c:yc,w:700});
+  if(r.Y>DEF.Y_max) o+=T(d2+6,(yY+fl)/2+13,'> 4 m → H.3',{s:9.5,c:RED,w:700});
+  o+=noteH;
   $('svgSec').innerHTML=o;
 }
 function report(r){
@@ -507,7 +521,8 @@ function report(r){
    K('\\rho_a = \\frac{353}{273 + '+n(r.t_out)+'} = '+n(r.rho_a,3)+'\\ \\mathrm{kg/m^3};\\qquad L_a = \\frac{G_{sm}}{\\rho_a} = \\frac{'+n(r.Gd)+'}{'+n(r.rho_a,3)+'} = '+n(r.La)+'\\ \\mathrm{m^3/h}')+K('L_{sm} = L_a\\,\\frac{T_a}{T_{sm}} = '+n(r.La)+'\\times\\frac{'+n(r.t_out+273)+'}{'+n(r.tSmoke+273)+'} = '+n(r.La*(r.t_out+273)/(r.tSmoke+273))+'\\ \\mathrm{m^3/h}\\quad\\text{(G.12, cross-check)}')+
    '<p class="cap">G<sub>sm</sub> is the mass of combustion products extracted (here = G<sub>tk</sub>). G.10 gives the supply air mass G<sub>a</sub> with imbalance factor n; G.11 and G.12 are taken as printed. Make-up air is supplied low, below the smoke layer.</p>'+
    '<h3>7. Zoning and smoke inlets (7.6, 7.8c)</h3>'+
-   K('A_z = \\frac{B}{\\lceil B/3000\\rceil} = '+n(r.Az)+'\\ \\mathrm{m^2};\\qquad n_{cua} \\ge \\frac{A_z}{1000} \\Rightarrow '+r.nInlet)+
+   K('A_z = \\frac{B}{\\lceil B/3000\\rceil} = '+n(r.Az)+'\\ \\mathrm{m^2};\\qquad n_{cua} \\ge \\frac{A_z}{1000} = '+n(r.Az/1000,2)+' \\Rightarrow n_{min} = '+r.nInletMin+';\\quad n = '+r.nInlet+';\\quad L_{cua} = \\frac{L_{TK}}{n} = '+n(r.Ltk/r.nInlet)+'\\ \\mathrm{m^3/h}')+
+   '<p class="cap">The selected number of inlets is rounded up to an even number (minimum 2) and laid out symmetrically in a rows × columns grid, with flow shared equally.</p>'+
    '';
 }
 
