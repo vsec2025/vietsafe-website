@@ -134,13 +134,27 @@ h3{font-size:13.5px;font-weight:800;text-transform:uppercase;color:var(--dark);m
     <div class="row"><label>Fuel type<small>Annex H.3</small></label><select id="fuel"><option value="R">Solids — 450 °C, γ = 5</option><option value="L">Gas/liquid — 600 °C, γ = 4</option><option value="S">Fibrous; corridor/lobby smoke — 300 °C, γ = 6</option><option value="T">Library, book/paper store (7.7) — 220 °C, γ = 7</option></select></div>
     <div class="row"><label>Extract system</label><select id="system"><option value="CK">Mechanical — K_s = 1.0</option><option value="TN">Natural — K_s = 1.2</option></select></div>
     <div class="row"><label>Duct leakage factor k_ro<small>7.4a — Table 1 (estimate)</small></label><input id="k_ro" type="number" step="0.01" value="1.10"></div>
-    <div class="row"><label>Outdoor temp.<small>°C — make-up air</small></label><input id="t_out" type="number" step="1" value="35"></div>
+    <div class="row"><label>Outdoor temp. t<sub>n</sub><small>°C — cold season (7.14a); for make-up air and G₁</small></label><input id="t_out" type="number" step="1" value="35"></div>
   </fieldset>
   <fieldset><legend>Damper leakage &amp; make-up air</legend>
     <div class="row"><label>Closed smoke dampers n<small>7.4b — formula (1)</small></label><input id="nv" type="number" step="1" min="0" value="0"></div>
     <div class="row"><label>Damper area A<sub>v</sub><small>m² each</small></label><input id="Av" type="number" step="0.01" value="0.36"></div>
     <div class="row"><label>Pressure difference ΔP<small>Pa</small></label><input id="dP" type="number" step="10" value="300"></div>
     <div class="row"><label>Imbalance factor n<small>G.10: −0.3 &lt; n &lt; 0.3</small></label><input id="nimb" type="number" step="0.05" value="-0.15"></div>
+  </fieldset>
+  <fieldset><legend>Escape-door protection G₁ (H.3)</legend>
+    <div class="row"><label>Calculate G₁<small>7.5b — formula H.5</small></label><select id="g1on"><option value="1">Yes</option><option value="0">No</option></select></div>
+    <div class="g1rows">
+    <div class="row"><label>Tallest door height H<sub>max</sub><small>m — h₀ = 0.5H<sub>max</sub> + 0.2</small></label><input id="Hmax" type="number" step="0.1" value="2.1"></div>
+    <div class="row"><label>Wind speed v<small>m/s; ≤ 1 → 0; max 5</small></label><input id="vw" type="number" step="0.1" value="0"></div>
+    <div class="row"><label>ΣA₁ single doors to outside<small>m²</small></label><input id="A1" type="number" step="0.1" value="2.5"></div>
+    <div class="row"><label>ΣA₂ first doors<small>m² — followed by 1 more door</small></label><input id="A2" type="number" step="0.1" value="0"></div>
+    <div class="row"><label>ΣA′₂ second doors<small>m²</small></label><input id="A2p" type="number" step="0.1" value="0"></div>
+    <div class="row"><label>ΣA₃ first doors<small>m² — followed by 2 more doors</small></label><input id="A3" type="number" step="0.1" value="0"></div>
+    <div class="row"><label>ΣA′₃ / ΣA″₃<small>m² — second / third doors</small></label><div style="display:flex;gap:4px"><input id="A3p" type="number" step="0.1" value="0"><input id="A3pp" type="number" step="0.1" value="0"></div></div>
+    <div class="row"><label>Door type (K₃)</label><select id="dtype"><option value="1">Single door — 0.03N (H.12)</option><option value="2">Double door via lobby — 0.05N (H.13)</option></select></div>
+    <div class="row"><label>Evacuees N<small>persons per door (average)</small></label><input id="Np" type="number" step="1" value="30"></div>
+    </div>
   </fieldset>
   <p class="cap">Inputs are saved in your browser. See the "Formulas" tab.</p>
 </aside>
@@ -160,7 +174,7 @@ h3{font-size:13.5px;font-weight:800;text-transform:uppercase;color:var(--dark);m
   </nav>
 
   <section id="p-quytrinh">
-    <div class="note">Smoke mass G from the initial fire perimeter P<sub>t</sub> (Annex H.2 — informative, per 7.3 and 7.5a). Applies to <b>rooms under 1,600 m²</b>, or to <b>each smoke reservoir</b> of larger rooms. If P<sub>t</sub> &gt; 12 m or Y &gt; 4 m, the smoke quantity must be determined per H.3. Clause 7.5b also requires G<sub>1</sub> for protecting escape doors (H.3, formula H.5) — <b>this calculator does not compute G<sub>1</sub></b>.</div>
+    <div class="note">Smoke mass G from the initial fire perimeter P<sub>t</sub> (Annex H.2 — informative, per 7.3 and 7.5a). Applies to <b>rooms under 1,600 m²</b>, or to <b>each smoke reservoir</b> of larger rooms. If P<sub>t</sub> &gt; 12 m or Y &gt; 4 m, the smoke quantity must be determined per H.3. Clause 7.5b also requires G<sub>1</sub> for protecting escape doors (H.3, formula H.5) — the calculator computes both G and G<sub>1</sub> and uses the <b>larger</b> as the design smoke mass.</div>
     <div class="scroll"><table id="tproc"></table></div>
     <h3>Condition checks</h3>
     <div class="scroll"><table id="tcheck"></table></div>
@@ -200,7 +214,7 @@ h3{font-size:13.5px;font-weight:800;text-transform:uppercase;color:var(--dark);m
         <tr><td>Duct leakage</td><td>Through ducts, shafts, equipment — per Table 1</td><td>7.4a</td></tr>
         <tr><td>Closed-damper leakage</td><td>G<sub>v</sub> = 40.3·(A<sub>v</sub>·ΔP)<sup>0.5</sup>·n (upper limit; use manufacturer data)</td><td>7.4b (1)</td></tr>
         <tr><td>Make-up air</td><td>G<sub>a</sub> = G<sub>sm</sub>/(1 − n), −0.3 &lt; n &lt; 0.3; supplied low, below the smoke layer</td><td>G.7.4 (G.10)</td></tr>
-        <tr><td>Escape-door protection</td><td>G<sub>1</sub> per H.5 (A<sub>d</sub>, h<sub>0</sub>, wind) — not computed here</td><td>7.5b; H.3</td></tr>
+        <tr><td>Escape-door protection</td><td>G<sub>1</sub> per H.5; A<sub>d</sub> per H.6–H.13; h<sub>0</sub> = 0.5H<sub>max</sub> + 0.2; wind v ≤ 1 m/s taken as 0, max 5 m/s; cold season, re-check hot season if its wind is stronger</td><td>7.5b; H.3</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -259,8 +273,8 @@ var DEF={g:9.81,C:678.8,Pf_spr:12,k_Pf:0.38,Pf_min:4,Pf_max:12,Y0:2.5,Y_max:4,Ks
   fuel:{L:{t:600,g:4,name:'Gas/liquid',ref:'H.3'},R:{t:450,g:5,name:'Solids',ref:'H.3'},S:{t:300,g:6,name:'Fibrous / corridor',ref:'H.3'},T:{t:220,g:7,name:'Library, paper store',ref:'7.7'}}};
 var tx=function(v){return String(v).replace(/,/g,'{,}');};
 var f0=function(x,d){d=d||0;return (x==null||!isFinite(x))?'—':Number(x).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});};
-var IDS=['B','ratio','H','curtain','Yc','sprinkler','fuel','system','k_ro','t_out','nv','Av','dP','nimb'];
-var KEY='vs-tcvn5687-tool-en-v3';
+var IDS=['B','ratio','H','curtain','Yc','sprinkler','fuel','system','k_ro','t_out','nv','Av','dP','nimb','g1on','Hmax','vw','A1','A2','A2p','A3','A3p','A3pp','dtype','Np'];
+var KEY='vs-tcvn5687-tool-en-v4';
 var charts={};
 function basePf(Az,sprinkler){return sprinkler===1?DEF.Pf_spr:Math.min(DEF.Pf_max,Math.max(DEF.Pf_min,DEF.k_Pf*Math.sqrt(Az)));}
 function calc(){
@@ -276,18 +290,39 @@ function calc(){
   var Ks=(system==='TN'&&sprinkler===1)?DEF.Ks_TN:1;
   var G=DEF.C*Pf*Math.pow(Y,1.5)*Ks;
   var rho_k=fu.g/DEF.g;                 // ρ = γ/g (kg/m³)
-  var L=G/rho_k;
+  // ---- G1 escape-door protection (H.3, H.5–H.13) ----
+  var g1=null;
+  if($('g1on').value==='1'){
+    var num=function(id){var v=+$(id).value;return isFinite(v)&&v>0?v:0;};
+    var Hmax=num('Hmax'),vw=num('vw'),A1=num('A1'),A2=num('A2'),A2p=num('A2p'),A3=num('A3'),A3p=num('A3p'),A3pp=num('A3pp'),Np=num('Np'),dtype=$('dtype').value;
+    if(!(Hmax>0)) throw new Error('Enter door height H_max > 0 to calculate G₁');
+    var veff=vw<=1?0:Math.min(vw,5);
+    var h0=0.5*Hmax+0.2;
+    var rho_v=353/(273+t_out), gam_v=rho_v*DEF.g;
+    var c=A2>0?A2p/A2:0, K1=(A2>0&&c>0)?Math.pow(1+1/(c*c),-0.5):0;
+    var c1=A3>0?A3p/A3:0, c2=A3>0?A3pp/A3:0, K2=(A3>0&&c1>0&&c2>0)?Math.pow(1+1/(c1*c1)+1/(c2*c2),-0.5):0;
+    var K3=Math.min(1,(dtype==='2'?0.05:0.03)*Np);
+    var Ad=(A1+K1*A2+K2*A3)*K3;
+    if(!(Ad>0)) throw new Error('Equivalent area A_d = 0 — check door areas and number of evacuees N');
+    var term=h0*(gam_v-fu.g)*rho_v+0.7*veff*veff*rho_v*rho_v;
+    if(!(term>0)) throw new Error('Term under the root in H.5 ≤ 0 (γ_v ≤ γ) — check outdoor temperature');
+    var G1=3564*Ad*Math.sqrt(term)*Ks;
+    g1={G1:G1,Hmax:Hmax,h0:h0,vw:vw,veff:veff,rho_v:rho_v,gam_v:gam_v,A1:A1,A2:A2,A2p:A2p,A3:A3,A3p:A3p,A3pp:A3pp,c:c,c1:c1,c2:c2,K1:K1,K2:K2,K3:K3,Np:Np,dtype:dtype,Ad:Ad,term:term};
+  }
+  var Gd=g1?Math.max(G,g1.G1):G;
+  var L=Gd/rho_k;
   var Gv=nv>0?40.3*Math.sqrt(Av*dP)*nv:0;  // 7.4b (1), kg/h
-  var Gtk=G*k_ro+Gv, Ltk=Gtk/rho_k;
+  var Gtk=Gd*k_ro+Gv, Ltk=Gtk/rho_k;
   if(!(nimb>-0.3&&nimb<0.3)) throw new Error('Imbalance factor n must be within (−0.3; 0.3) — G.10');
   var nInlet=Math.ceil(Az/DEF.A_cua);
-  var rho_a=353/(273+t_out), Ga=G/(1-nimb), La=Ga/rho_a;
-  return {B:B,H:H,nZone:nZone,Az:Az,Pf:Pf,Y:Y,Ks:Ks,G:G,tSmoke:fu.t,gamma:fu.g,fuelK:fuelK,fuelName:fu.name,L:L,Ltk:Ltk,nInlet:nInlet,Ga:Ga,La:La,k_ro:k_ro,rho_k:rho_k,rho_a:rho_a,Gv:Gv,nv:nv,Av:Av,dP:dP,Gtk:Gtk,nimb:nimb,fuelRef:fu.ref,t_out:t_out,sprinkler:sprinkler,curtain:curtain};
+  var rho_a=353/(273+t_out), Ga=Gd/(1-nimb), La=Ga/rho_a;
+  return {B:B,H:H,nZone:nZone,Az:Az,Pf:Pf,Y:Y,Ks:Ks,G:G,tSmoke:fu.t,gamma:fu.g,fuelK:fuelK,fuelName:fu.name,L:L,Ltk:Ltk,nInlet:nInlet,Ga:Ga,La:La,k_ro:k_ro,g1:g1,Gd:Gd,gov:(g1&&g1.G1>G)?'G1':'G',rho_k:rho_k,rho_a:rho_a,Gv:Gv,nv:nv,Av:Av,dP:dP,Gtk:Gtk,nimb:nimb,fuelRef:fu.ref,t_out:t_out,sprinkler:sprinkler,curtain:curtain};
 }
 function tagHTML(ok,t){var c=ok===null?'na':(ok?'ok':'bad');return '<span class="tag '+c+'">'+t+'</span>';}
 function chartMake(id,cfg){if(!window.Chart)return;if(charts[id])charts[id].destroy();Chart.defaults.font.family='Montserrat, Arial';Chart.defaults.color='#333';charts[id]=new Chart($(id),cfg);}
 function run(){
   $('rowYc').classList.toggle('hide',$('curtain').value!=='1');
+  document.querySelectorAll('.g1rows').forEach(function(e){e.classList.toggle('hide',$('g1on').value!=='1');});
   var r;
   try{ r=calc(); $('err').classList.add('hide'); }
   catch(e){ $('err').textContent='Input error: '+e.message; $('err').classList.remove('hide'); return; }
@@ -295,7 +330,9 @@ function run(){
 
   $('subt').textContent='B = '+f0(r.B)+' m² · '+r.nZone+' zones × '+f0(r.Az)+' m² · P_t = '+f0(r.Pf,2)+' m · Y = '+f0(r.Y,2)+' m · '+r.fuelName+' ('+r.tSmoke+' °C)';
   $('kpis').innerHTML=[
-    ['Smoke mass flow G',f0(r.G)+' kg/h','K_s = '+r.Ks],
+    ['Smoke mass G (H.3)',f0(r.G)+' kg/h','fire perimeter method · K_s = '+r.Ks],
+    ['G₁ escape-door protection (H.5)',r.g1?f0(r.g1.G1)+' kg/h':'not calculated',r.g1?'A_d = '+f0(r.g1.Ad,2)+' m² · h₀ = '+f0(r.g1.h0,2)+' m':'enable in left panel'],
+    ['Design G = max(G; G₁)',f0(r.Gd)+' kg/h','governing: '+(r.gov==='G1'?'G₁ (escape doors)':'G (fire perimeter)')],
     ['Volumetric flow L',f0(r.L)+' m³/h','ρ_k = γ/g = '+f0(r.rho_k,3)+' kg/m³'],
     ['Fan design flow L_TK',f0(r.Ltk)+' m³/h','k_ro = '+f0(r.k_ro,2)+(r.Gv>0?' + G_v '+f0(r.Gv)+' kg/h':'')],
     ['Make-up air L_a',f0(r.La)+' m³/h','G.10–G.11 (n = '+f0(r.nimb,2)+')'],
@@ -308,12 +345,14 @@ function run(){
     ['Fire perimeter P_t',r.sprinkler===1?'Sprinklered → 12 m':'4 ≤ 0.38·A^0.5 ≤ 12','H.2; (H.4)',f0(r.Pf,2)+' m'],
     ['Distance Y',r.curtain===1?'Bottom of reservoir downstand':'Room: 2.5 m','H.2',f0(r.Y,2)+' m'],
     ['Smoke mass flow','G = 678.8·P_t·Y^1.5·K_s','(H.3)',f0(r.G)+' kg/h'],
+    ['Escape-door protection G₁','G₁ = 3564·A_d·[h₀(γ_v−γ)ρ_v + 0.7v²ρ_v²]^0.5·K_s','7.5b; (H.5)',r.g1?f0(r.g1.G1)+' kg/h':'not calculated'],
+    ['Design smoke mass','G_tk = max(G; G₁)','7.5',f0(r.Gd)+' kg/h'],
     ['Smoke specific weight',r.fuelName,r.fuelRef,'γ = '+r.gamma+' N/m³ · '+r.tSmoke+' °C'],
-    ['Smoke volume flow','L = G/ρ_k, ρ_k = γ/g','conversion',f0(r.L)+' m³/h'],
+    ['Smoke volume flow','L = G_tk/ρ_k, ρ_k = γ/g','conversion',f0(r.L)+' m³/h'],
     ['Closed-damper leakage','G_v = 40.3·(A_v·ΔP)^0.5·n','7.4b (1)',r.nv>0?f0(r.Gv)+' kg/h':'not considered (n = 0)'],
-    ['Fan design flow','L_TK = (k_ro·G + G_v)/ρ_k','7.4',f0(r.Ltk)+' m³/h'],
+    ['Fan design flow','L_TK = (k_ro·G_tk + G_v)/ρ_k','7.4',f0(r.Ltk)+' m³/h'],
     ['Smoke inlets/zone','n ≥ A_z/1,000','7.6; 7.8c','≥ '+r.nInlet],
-    ['Make-up air mass','G_a = G/(1−n)','G.7.4 (G.10)',f0(r.Ga)+' kg/h'],
+    ['Make-up air mass','G_a = G_tk/(1−n)','G.7.4 (G.10)',f0(r.Ga)+' kg/h'],
     ['Make-up air volume','L_a = G_a/ρ_a','G.11',f0(r.La)+' m³/h']
   ];
   $('tproc').innerHTML='<thead><tr><th>#</th><th>Step</th><th>Description</th><th>Reference</th><th>Value</th></tr></thead><tbody>'+
@@ -329,7 +368,8 @@ function run(){
     ['Imbalance −0.3 &lt; n &lt; 0.3 (G.10)',true,f0(r.nimb,2)],
     ['Ceiling above smoke-layer bottom: H &gt; Y',hasRes,r.H==null?'H not entered':(f0(r.H,2)+' m')],
     ['H − Y ≥ '+tx(DEF.dk_min)+' m — engineering recommendation, not in TCVN',dYok,r.H==null?'H not entered':(f0(r.H-r.Y,2)+' m')],
-    ['G<sub>1</sub> escape-door protection (7.5b, H.5)',null,'calculate separately']
+    ['G<sub>1</sub> escape-door protection considered (7.5b, H.5)',r.g1?true:null,r.g1?('G₁ = '+f0(r.g1.G1)+' kg/h; '+(r.gov==='G1'?'G₁ governs':'G governs')):'not calculated'],
+    ['Wind speed v ≤ 5 m/s (H.3, 7.14a)',r.g1?r.g1.vw<=5:null,r.g1?f0(r.g1.vw,1)+' m/s':'—']
   ];
   $('tcheck').innerHTML='<thead><tr><th>Condition</th><th>Value</th><th>Result</th></tr></thead><tbody>'+
     checks.map(function(c){return '<tr><td>'+c[0]+'</td><td class="n">'+c[2]+'</td><td>'+tagHTML(c[1],c[1]===null?'TO CHECK':(c[1]?'PASS':'FAIL'))+'</td></tr>';}).join('')+'</tbody>';
@@ -344,7 +384,7 @@ function run(){
       scales:{x:{type:'linear',title:{display:true,text:'Y (m)'},min:1.5,max:8},y:{beginAtZero:true,title:{display:true,text:'m³/h'}}}}});
   var fuels=['L','R','S','T'];
   chartMake('cFuel',{type:'bar',data:{labels:fuels.map(function(k){return DEF.fuel[k].name+' ('+DEF.fuel[k].t+'°C)';}),
-    datasets:[{label:'L (m³/h)',data:fuels.map(function(k){return r.G*DEF.g/DEF.fuel[k].g;}),
+    datasets:[{label:'L (m³/h)',data:fuels.map(function(k){return r.Gd*DEF.g/DEF.fuel[k].g;}),
       backgroundColor:fuels.map(function(k){return k===r.fuelK?RED:GREY;})}]},
     options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},
       scales:{y:{beginAtZero:true,title:{display:true,text:'m³/h'}}}}});
@@ -442,21 +482,33 @@ function report(r){
    K(r.sprinkler===1?'P_t = 12\\ \\mathrm{m}\\quad\\text{(sprinklered room)}':'4 \\le P_t = 0.38\\,A^{0.5} \\le 12 \;\\Rightarrow\; P_t = 0.38\\times'+n(r.Az)+'^{0.5} = '+n(r.Pf,2)+'\\ \\mathrm{m}')+
    '<h3>2. Smoke mass flow (formula H.3)</h3>'+
    K('G = 678.8\\,P_t\\,Y^{1.5}K_s = 678.8\\times'+n(r.Pf,2)+'\\times'+n(r.Y,2)+'^{1.5}\\times'+n(r.Ks,1)+' = '+n(r.G)+'\\ \\mathrm{kg/h}')+
-   '<h3>3. Conversion to smoke volume flow</h3>'+
+   '<h3>3. Smoke mass for escape-door protection G<sub>1</sub> (H.3)</h3>'+
+   (r.g1?(function(g){
+     return K('h_0 = 0.5H_{max} + 0.2 = 0{,}5\\times'+n(g.Hmax,2)+' + 0{,}2 = '+n(g.h0,2)+'\\ \\mathrm{m}')+
+     K('\\rho_v = \\frac{353}{273+'+n(r.t_out)+'} = '+n(g.rho_v,3)+'\\ \\mathrm{kg/m^3};\\quad \\gamma_v = \\rho_v\\,g = '+n(g.gam_v,2)+'\\ \\mathrm{N/m^3};\\quad v = '+n(g.veff,1)+'\\ \\mathrm{m/s}')+
+     (g.A2>0?K('c = \\frac{\\Sigma A\'_2}{\\Sigma A_2} = '+n(g.c,3)+';\\quad K_1 = \\left(1+\\frac{1}{c^2}\\right)^{-0.5} = '+n(g.K1,3)):'')+
+     (g.A3>0?K('c_1 = '+n(g.c1,3)+',\\ c_2 = '+n(g.c2,3)+';\\quad K_2 = \\left(1+\\frac{1}{c_1^2}+\\frac{1}{c_2^2}\\right)^{-0.5} = '+n(g.K2,3)):'')+
+     K('K_3 = '+(g.dtype==='2'?'0.05':'0.03')+'N = '+(g.dtype==='2'?'0.05':'0.03')+'\\times'+n(g.Np)+' \\le 1 \\Rightarrow K_3 = '+n(g.K3,2))+
+     K('A_d = (\\Sigma A_1 + K_1\\Sigma A_2 + K_2\\Sigma A_3)\\,K_3 = ('+n(g.A1,2)+' + '+n(g.K1,3)+'\\times'+n(g.A2,2)+' + '+n(g.K2,3)+'\\times'+n(g.A3,2)+')\\times'+n(g.K3,2)+' = '+n(g.Ad,3)+'\\ \\mathrm{m^2}')+
+     K('G_1 = 3564\\,A_d\\left[h_0(\\gamma_v-\\gamma)\\rho_v + 0.7v^2\\rho_v^2\\right]^{0.5}K_s = 3564\\times'+n(g.Ad,3)+'\\times'+n(g.term,3)+'^{0.5}\\times'+n(r.Ks,1)+' = '+n(g.G1)+'\\ \\mathrm{kg/h}')+
+     '<p class="cap">QC note: the reference text prints the first term as h<sub>0</sub>(γ<sub>v</sub> − γ)ρ<sub>v</sub><sup>2</sup>; by dimensions (root of Pa·kg/m³ = kg/(m²·s)) and the source formula SP 7.13130, the correct term is h<sub>0</sub>(γ<sub>v</sub> − γ)ρ<sub>v</sub>. Verify against the official print. TCVN requires the cold-season case, re-checked for the hot season if its wind is stronger (H.3, 7.14a).</p>'+
+     K('G_{tk} = \\max(G;\\,G_1) = \\max('+n(r.G)+';\\,'+n(g.G1)+') = '+n(r.Gd)+'\\ \\mathrm{kg/h}');
+   })(r.g1):'<p class="cap">G<sub>1</sub> not enabled. Per 7.5b, the extract mass must also consider escape-door protection.</p>')+
+   '<h3>4. Conversion to smoke volume flow</h3>'+
    '<p class="cap">TCVN 5687:2024 gives G as mass flow (kg/h). For fan selection it is converted to m³/h using the smoke density derived from the specific weight γ (values in '+r.fuelRef+': '+r.fuelName.toLowerCase()+', t = '+r.tSmoke+' °C).</p>'+
    K('\\rho_k = \\frac{\\gamma}{g} = \\frac{'+r.gamma+'}{9.81} = '+n(r.rho_k,3)+'\\ \\mathrm{kg/m^3}\\qquad (t = '+r.tSmoke+deg+')')+
-   K('L = \\frac{G}{\\rho_k} = \\frac{'+n(r.G)+'}{'+n(r.rho_k,3)+'} = '+n(r.L)+'\\ \\mathrm{m^3/h}')+
-   '<h3>4. Leakage and fan design flow (clause 7.4)</h3>'+
+   K('L = \\frac{G_{tk}}{\\rho_k} = \\frac{'+n(r.Gd)+'}{'+n(r.rho_k,3)+'} = '+n(r.L)+'\\ \\mathrm{m^3/h}')+
+   '<h3>5. Leakage and fan design flow (clause 7.4)</h3>'+
    (r.nv>0?K('G_v = 40.3\\,(A_v\\,\\Delta P)^{0.5}\\,n = 40.3\\times('+n(r.Av,2)+'\\times'+n(r.dP)+')^{0.5}\\times'+r.nv+' = '+n(r.Gv)+'\\ \\mathrm{kg/h}'):'<p class="cap">No closed dampers entered → G<sub>v</sub> not included (7.4b).</p>')+
-   K('L_{TK} = \\frac{k_{ro}\\,G + G_v}{\\rho_k} = \\frac{'+n(r.k_ro,2)+'\\times'+n(r.G)+' + '+n(r.Gv)+'}{'+n(r.rho_k,3)+'} = '+n(r.Ltk)+'\\ \\mathrm{m^3/h}')+
+   K('L_{TK} = \\frac{k_{ro}\\,G_{tk} + G_v}{\\rho_k} = \\frac{'+n(r.k_ro,2)+'\\times'+n(r.Gd)+' + '+n(r.Gv)+'}{'+n(r.rho_k,3)+'} = '+n(r.Ltk)+'\\ \\mathrm{m^3/h}')+
    '<p class="cap">k<sub>ro</sub> is an estimate for leakage through ducts, shafts and equipment per Table 1 (7.4a); detailed design must use actual duct lengths/types.</p>'+
-   '<h3>5. Make-up air (Annex G.7.4)</h3>'+
-   K('G_a = \\frac{G}{1-n} = \\frac{'+n(r.G)+'}{1-('+n(r.nimb,2)+')} = '+n(r.Ga)+'\\ \\mathrm{kg/h},\\qquad -0.3 < n < 0.3')+
+   '<h3>6. Make-up air (Annex G.7.4)</h3>'+
+   K('G_a = \\frac{G_{tk}}{1-n} = \\frac{'+n(r.Gd)+'}{1-('+n(r.nimb,2)+')} = '+n(r.Ga)+'\\ \\mathrm{kg/h},\\qquad -0.3 < n < 0.3')+
    K('\\rho_a = \\frac{353}{273 + '+n(r.t_out)+'} = '+n(r.rho_a,3)+'\\ \\mathrm{kg/m^3};\\qquad L_a = \\frac{G_a}{\\rho_a} = '+n(r.La)+'\\ \\mathrm{m^3/h}')+
    '<p class="cap">TCVN formula G.11 is printed as L<sub>a</sub> = G<sub>sm</sub>/ρ<sub>a</sub>; the calculator uses G<sub>a</sub> (after the G.10 imbalance correction) for consistency. Make-up air is supplied low, below the smoke layer.</p>'+
-   '<h3>6. Zoning and smoke inlets (7.6, 7.8c)</h3>'+
+   '<h3>7. Zoning and smoke inlets (7.6, 7.8c)</h3>'+
    K('A_z = \\frac{B}{\\lceil B/3000\\rceil} = '+n(r.Az)+'\\ \\mathrm{m^2};\\qquad n_{cua} \\ge \\frac{A_z}{1000} \\Rightarrow '+r.nInlet)+
-   '<p class="cap">G<sub>1</sub> for escape-door protection (7.5b, H.3 formula H.5) is not computed. The design flow must compare G with G<sub>1</sub>.</p>';
+   '';
 }
 
 function show(id){
