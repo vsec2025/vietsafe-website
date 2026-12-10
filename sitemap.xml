@@ -28,6 +28,12 @@
     <changefreq>weekly</changefreq><priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.vnsec.com.vn/kien-thuc/tinh-toan-hut-khoi-tcvn-5687-2024.html</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/tinh-toan-hut-khoi-tcvn-5687-2024.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/tinh-toan-hut-khoi-tcvn-5687-2024.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.vnsec.com.vn/kien-thuc/xe-dien-khu-sac-doi-pin-qcvn04-2026.html</loc>
     <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/xe-dien-khu-sac-doi-pin-qcvn04-2026.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/xe-dien-khu-sac-doi-pin-qcvn04-2026.html"/>
@@ -124,6 +130,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/hoat-dong/"/>
     <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/hoat-dong/"/>
     <changefreq>weekly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.vnsec.com.vn/en/kien-thuc/tinh-toan-hut-khoi-tcvn-5687-2024.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/tinh-toan-hut-khoi-tcvn-5687-2024.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/tinh-toan-hut-khoi-tcvn-5687-2024.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.vnsec.com.vn/en/kien-thuc/xe-dien-khu-sac-doi-pin-qcvn04-2026.html</loc>
