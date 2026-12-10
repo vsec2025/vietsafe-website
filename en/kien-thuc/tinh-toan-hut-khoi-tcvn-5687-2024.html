@@ -304,7 +304,7 @@ function calc(){
     var K3=Math.min(1,(dtype==='2'?0.05:0.03)*Np);
     var Ad=(A1+K1*A2+K2*A3)*K3;
     if(!(Ad>0)) throw new Error('Equivalent area A_d = 0 — check door areas and number of evacuees N');
-    var term=h0*(gam_v-fu.g)*rho_v+0.7*veff*veff*rho_v*rho_v;
+    var term=h0*(gam_v-fu.g)*rho_v*rho_v+0.7*veff*veff*rho_v*rho_v;   // (H.5) as printed
     if(!(term>0)) throw new Error('Term under the root in H.5 ≤ 0 (γ_v ≤ γ) — check outdoor temperature');
     var G1=3564*Ad*Math.sqrt(term)*Ks;
     g1={G1:G1,Hmax:Hmax,h0:h0,vw:vw,veff:veff,rho_v:rho_v,gam_v:gam_v,A1:A1,A2:A2,A2p:A2p,A3:A3,A3p:A3p,A3pp:A3pp,c:c,c1:c1,c2:c2,K1:K1,K2:K2,K3:K3,Np:Np,dtype:dtype,Ad:Ad,term:term};
@@ -315,7 +315,7 @@ function calc(){
   var Gtk=Gd*k_ro+Gv, Ltk=Gtk/rho_k;
   if(!(nimb>-0.3&&nimb<0.3)) throw new Error('Imbalance factor n must be within (−0.3; 0.3) — G.10');
   var nInlet=Math.ceil(Az/DEF.A_cua);
-  var rho_a=353/(273+t_out), Ga=Gd/(1-nimb), La=Ga/rho_a;
+  var rho_a=353/(273+t_out), Ga=Gd/(1-nimb), La=Gd/rho_a;   // (G.10), (G.11) as printed
   return {B:B,H:H,nZone:nZone,Az:Az,Pf:Pf,Y:Y,Ks:Ks,G:G,tSmoke:fu.t,gamma:fu.g,fuelK:fuelK,fuelName:fu.name,L:L,Ltk:Ltk,nInlet:nInlet,Ga:Ga,La:La,k_ro:k_ro,g1:g1,Gd:Gd,gov:(g1&&g1.G1>G)?'G1':'G',rho_k:rho_k,rho_a:rho_a,Gv:Gv,nv:nv,Av:Av,dP:dP,Gtk:Gtk,nimb:nimb,fuelRef:fu.ref,t_out:t_out,sprinkler:sprinkler,curtain:curtain};
 }
 function tagHTML(ok,t){var c=ok===null?'na':(ok?'ok':'bad');return '<span class="tag '+c+'">'+t+'</span>';}
@@ -345,7 +345,7 @@ function run(){
     ['Fire perimeter P_t',r.sprinkler===1?'Sprinklered → 12 m':'4 ≤ 0.38·A^0.5 ≤ 12','H.2; (H.4)',f0(r.Pf,2)+' m'],
     ['Distance Y',r.curtain===1?'Bottom of reservoir downstand':'Room: 2.5 m','H.2',f0(r.Y,2)+' m'],
     ['Smoke mass flow','G = 678.8·P_t·Y^1.5·K_s','(H.3)',f0(r.G)+' kg/h'],
-    ['Escape-door protection G₁','G₁ = 3564·A_d·[h₀(γ_v−γ)ρ_v + 0.7v²ρ_v²]^0.5·K_s','7.5b; (H.5)',r.g1?f0(r.g1.G1)+' kg/h':'not calculated'],
+    ['Escape-door protection G₁','G₁ = 3564·A_d·[h₀(γ_v−γ)ρ_v² + 0.7v²ρ_v²]^0.5·K_s','7.5b; (H.5)',r.g1?f0(r.g1.G1)+' kg/h':'not calculated'],
     ['Design smoke mass','G_tk = max(G; G₁)','7.5',f0(r.Gd)+' kg/h'],
     ['Smoke specific weight',r.fuelName,r.fuelRef,'γ = '+r.gamma+' N/m³ · '+r.tSmoke+' °C'],
     ['Smoke volume flow','L = G_tk/ρ_k, ρ_k = γ/g','conversion',f0(r.L)+' m³/h'],
@@ -353,7 +353,7 @@ function run(){
     ['Fan design flow','L_TK = (k_ro·G_tk + G_v)/ρ_k','7.4',f0(r.Ltk)+' m³/h'],
     ['Smoke inlets/zone','n ≥ A_z/1,000','7.6; 7.8c','≥ '+r.nInlet],
     ['Make-up air mass','G_a = G_tk/(1−n)','G.7.4 (G.10)',f0(r.Ga)+' kg/h'],
-    ['Make-up air volume','L_a = G_a/ρ_a','G.11',f0(r.La)+' m³/h']
+    ['Make-up air volume','L_a = G_sm/ρ_a (G_sm = G_tk)','G.11',f0(r.La)+' m³/h']
   ];
   $('tproc').innerHTML='<thead><tr><th>#</th><th>Step</th><th>Description</th><th>Reference</th><th>Value</th></tr></thead><tbody>'+
     rows.map(function(x,i){return '<tr><td class="n">'+(i+1)+'</td><td><b>'+x[0]+'</b></td><td>'+x[1]+'</td><td class="cap">'+x[2]+'</td><td class="n">'+x[3]+'</td></tr>';}).join('')+'</tbody>';
@@ -490,8 +490,8 @@ function report(r){
      (g.A3>0?K('c_1 = '+n(g.c1,3)+',\\ c_2 = '+n(g.c2,3)+';\\quad K_2 = \\left(1+\\frac{1}{c_1^2}+\\frac{1}{c_2^2}\\right)^{-0.5} = '+n(g.K2,3)):'')+
      K('K_3 = '+(g.dtype==='2'?'0.05':'0.03')+'N = '+(g.dtype==='2'?'0.05':'0.03')+'\\times'+n(g.Np)+' \\le 1 \\Rightarrow K_3 = '+n(g.K3,2))+
      K('A_d = (\\Sigma A_1 + K_1\\Sigma A_2 + K_2\\Sigma A_3)\\,K_3 = ('+n(g.A1,2)+' + '+n(g.K1,3)+'\\times'+n(g.A2,2)+' + '+n(g.K2,3)+'\\times'+n(g.A3,2)+')\\times'+n(g.K3,2)+' = '+n(g.Ad,3)+'\\ \\mathrm{m^2}')+
-     K('G_1 = 3564\\,A_d\\left[h_0(\\gamma_v-\\gamma)\\rho_v + 0.7v^2\\rho_v^2\\right]^{0.5}K_s = 3564\\times'+n(g.Ad,3)+'\\times'+n(g.term,3)+'^{0.5}\\times'+n(r.Ks,1)+' = '+n(g.G1)+'\\ \\mathrm{kg/h}')+
-     '<p class="cap">QC note: the reference text prints the first term as h<sub>0</sub>(γ<sub>v</sub> − γ)ρ<sub>v</sub><sup>2</sup>; by dimensions (root of Pa·kg/m³ = kg/(m²·s)) and the source formula SP 7.13130, the correct term is h<sub>0</sub>(γ<sub>v</sub> − γ)ρ<sub>v</sub>. Verify against the official print. TCVN requires the cold-season case, re-checked for the hot season if its wind is stronger (H.3, 7.14a).</p>'+
+     K('G_1 = 3564\\,A_d\\left[h_0(\\gamma_v-\\gamma)\\rho_v^2 + 0.7v^2\\rho_v^2\\right]^{0.5}K_s = 3564\\times'+n(g.Ad,3)+'\\times'+n(g.term,3)+'^{0.5}\\times'+n(r.Ks,1)+' = '+n(g.G1)+'\\ \\mathrm{kg/h}')+
+     '<p class="cap">Formula (H.5) is taken exactly as printed in TCVN 5687:2024. TCVN requires the cold-season case, re-checked for the hot season if its wind is stronger (H.3, 7.14a).</p>'+
      K('G_{tk} = \\max(G;\\,G_1) = \\max('+n(r.G)+';\\,'+n(g.G1)+') = '+n(r.Gd)+'\\ \\mathrm{kg/h}');
    })(r.g1):'<p class="cap">G<sub>1</sub> not enabled. Per 7.5b, the extract mass must also consider escape-door protection.</p>')+
    '<h3>4. Conversion to smoke volume flow</h3>'+
@@ -504,8 +504,8 @@ function report(r){
    '<p class="cap">k<sub>ro</sub> is an estimate for leakage through ducts, shafts and equipment per Table 1 (7.4a); detailed design must use actual duct lengths/types.</p>'+
    '<h3>6. Make-up air (Annex G.7.4)</h3>'+
    K('G_a = \\frac{G_{tk}}{1-n} = \\frac{'+n(r.Gd)+'}{1-('+n(r.nimb,2)+')} = '+n(r.Ga)+'\\ \\mathrm{kg/h},\\qquad -0.3 < n < 0.3')+
-   K('\\rho_a = \\frac{353}{273 + '+n(r.t_out)+'} = '+n(r.rho_a,3)+'\\ \\mathrm{kg/m^3};\\qquad L_a = \\frac{G_a}{\\rho_a} = '+n(r.La)+'\\ \\mathrm{m^3/h}')+
-   '<p class="cap">TCVN formula G.11 is printed as L<sub>a</sub> = G<sub>sm</sub>/ρ<sub>a</sub>; the calculator uses G<sub>a</sub> (after the G.10 imbalance correction) for consistency. Make-up air is supplied low, below the smoke layer.</p>'+
+   K('\\rho_a = \\frac{353}{273 + '+n(r.t_out)+'} = '+n(r.rho_a,3)+'\\ \\mathrm{kg/m^3};\\qquad L_a = \\frac{G_{sm}}{\\rho_a} = \\frac{'+n(r.Gd)+'}{'+n(r.rho_a,3)+'} = '+n(r.La)+'\\ \\mathrm{m^3/h}')+K('L_{sm} = L_a\\,\\frac{T_a}{T_{sm}} = '+n(r.La)+'\\times\\frac{'+n(r.t_out+273)+'}{'+n(r.tSmoke+273)+'} = '+n(r.La*(r.t_out+273)/(r.tSmoke+273))+'\\ \\mathrm{m^3/h}\\quad\\text{(G.12, cross-check)}')+
+   '<p class="cap">G<sub>sm</sub> is the mass of combustion products extracted (here = G<sub>tk</sub>). G.10 gives the supply air mass G<sub>a</sub> with imbalance factor n; G.11 and G.12 are taken as printed. Make-up air is supplied low, below the smoke layer.</p>'+
    '<h3>7. Zoning and smoke inlets (7.6, 7.8c)</h3>'+
    K('A_z = \\frac{B}{\\lceil B/3000\\rceil} = '+n(r.Az)+'\\ \\mathrm{m^2};\\qquad n_{cua} \\ge \\frac{A_z}{1000} \\Rightarrow '+r.nInlet)+
    '';
