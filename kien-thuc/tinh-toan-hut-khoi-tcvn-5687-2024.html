@@ -130,11 +130,17 @@ h3{font-size:13.5px;font-weight:800;text-transform:uppercase;color:var(--dark);m
     <div class="row" id="rowYc"><label>Mép dưới màn Y<sub>c</sub><small>m trên sàn</small></label><input id="Yc" type="number" step="0.1" value="3"></div>
   </fieldset>
   <fieldset><legend>Thông số TCVN</legend>
-    <div class="row"><label>Sprinkler</label><select id="sprinkler"><option value="1">Có — P_f = 12 m</option><option value="0">Không — P_f = 0,38√A</option></select></div>
-    <div class="row"><label>Dạng chất cháy<small>Phụ lục H.3</small></label><select id="fuel"><option value="R">Chất rắn — 450 °C, γ = 5</option><option value="L">Khí/lỏng — 600 °C, γ = 4</option><option value="S">Sợi — 300 °C, γ = 6</option></select></div>
+    <div class="row"><label>Sprinkler</label><select id="sprinkler"><option value="1">Có — P_t = 12 m</option><option value="0">Không — P_t = 0,38√A</option></select></div>
+    <div class="row"><label>Dạng chất cháy<small>Phụ lục H.3</small></label><select id="fuel"><option value="R">Chất rắn — 450 °C, γ = 5</option><option value="L">Khí/lỏng — 600 °C, γ = 4</option><option value="S">Sợi; khói từ hành lang/sảnh — 300 °C, γ = 6</option><option value="T">Thư viện, kho sách/giấy (7.7) — 220 °C, γ = 7</option></select></div>
     <div class="row"><label>Hệ thống hút</label><select id="system"><option value="CK">Cơ khí — K_s = 1,0</option><option value="TN">Tự nhiên — K_s = 1,2</option></select></div>
-    <div class="row"><label>Hệ số rò rỉ k_ro<small>mục 7.4</small></label><input id="k_ro" type="number" step="0.01" value="1.10"></div>
+    <div class="row"><label>Hệ số rò rỉ ống k_ro<small>7.4a — Bảng 1 (tạm tính)</small></label><input id="k_ro" type="number" step="0.01" value="1.10"></div>
     <div class="row"><label>Nhiệt độ ngoài<small>°C — cấp bù</small></label><input id="t_out" type="number" step="1" value="35"></div>
+  </fieldset>
+  <fieldset><legend>Rò rỉ van &amp; cấp bù</legend>
+    <div class="row"><label>Số van khói đóng n<small>7.4b — công thức (1)</small></label><input id="nv" type="number" step="1" min="0" value="0"></div>
+    <div class="row"><label>Diện tích van A<sub>v</sub><small>m² / van</small></label><input id="Av" type="number" step="0.01" value="0.36"></div>
+    <div class="row"><label>Chênh áp qua van ΔP<small>Pa</small></label><input id="dP" type="number" step="10" value="300"></div>
+    <div class="row"><label>Hệ số mất cân bằng n<small>G.10: −0,3 &lt; n &lt; 0,3</small></label><input id="nimb" type="number" step="0.05" value="-0.15"></div>
   </fieldset>
   <p class="cap">Dữ liệu lưu tạm trong trình duyệt. Công thức xem thẻ "Thuyết minh".</p>
 </aside>
@@ -154,39 +160,47 @@ h3{font-size:13.5px;font-weight:800;text-transform:uppercase;color:var(--dark);m
   </nav>
 
   <section id="p-quytrinh">
-    <div class="note">Phương pháp thực nghiệm theo chu vi đám cháy P<sub>f</sub> và cao độ mặt dưới lớp khói Y — <b>không dùng chiều cao trần H</b> (bài toán ổn định, giữ lớp khói tại Y). Áp dụng khi Y ≤ 4 m và P<sub>f</sub> ≤ 12 m.</div>
+    <div class="note">Khối lượng khói G theo chu vi đám cháy giai đoạn đầu P<sub>t</sub> (Phụ lục H.2 — tham khảo, theo 7.3 và 7.5a). Áp dụng cho <b>phòng diện tích dưới 1.600 m²</b>, hoặc cho <b>từng bể khói</b> của phòng lớn hơn. Khi P<sub>t</sub> &gt; 12 m hoặc Y &gt; 4 m, lượng khói phải xác định theo H.3. Theo 7.5b còn phải kiểm tra G<sub>1</sub> theo điều kiện bảo vệ cửa thoát nạn (H.3, công thức H.5) — <b>bảng tính này chưa tính G<sub>1</sub></b>.</div>
     <div class="scroll"><table id="tproc"></table></div>
     <h3>Kiểm tra điều kiện</h3>
     <div class="scroll"><table id="tcheck"></table></div>
   </section>
 
   <section id="p-tracuu" class="hide">
-    <h3>Bảng 1 — Chu vi đám cháy P<sub>f</sub> (H.2 / H.4)</h3>
+    <h3>Bảng 1 — Chu vi đám cháy giai đoạn đầu P<sub>t</sub> (H.2, công thức H.4)</h3>
     <div class="scroll"><table>
-      <thead><tr><th>Điều kiện</th><th>Công thức</th><th>Giá trị</th><th>Căn cứ</th></tr></thead>
+      <thead><tr><th>Điều kiện</th><th>Cách lấy</th><th>Giá trị</th><th>Căn cứ</th></tr></thead>
       <tbody>
-        <tr><td>Có sprinkler</td><td>P<sub>f</sub> = 12</td><td class="n">12 m</td><td>H.2</td></tr>
-        <tr><td>Không sprinkler</td><td>P<sub>f</sub> = 0,38·√A<sub>z</sub> &nbsp;(4 ≤ P<sub>f</sub> ≤ 12)</td><td class="n">4 – 12 m</td><td>(H.4)</td></tr>
+        <tr><td>Xác định được nguồn cháy</td><td>Chu vi lớn nhất của thùng chứa nhiên liệu hở / không kín, hoặc chỗ chứa nhiên liệu trong vỏ bao vật liệu cháy</td><td class="n">theo thực tế</td><td>H.2</td></tr>
+        <tr><td>Phòng có sprinkler</td><td>P<sub>t</sub> = 12</td><td class="n">12 m</td><td>H.2</td></tr>
+        <tr><td>Không xác định được</td><td>4 ≤ P<sub>t</sub> = 0,38·A<sup>0,5</sup> ≤ 12; A = diện tích phòng hoặc bể khói</td><td class="n">4 – 12 m</td><td>(H.4)</td></tr>
       </tbody>
     </table></div>
-    <h3>Bảng 2 — Nhiệt độ khói &amp; γ theo dạng chất cháy (H.3)</h3>
+    <h3>Bảng 2 — Trọng lượng riêng γ &amp; nhiệt độ khói (khi thiếu dữ liệu tính toán)</h3>
     <div class="scroll"><table>
-      <thead><tr><th>Dạng chất cháy</th><th>Nhiệt độ t (°C)</th><th>γ (N/m³)</th><th>Ghi chú</th></tr></thead>
+      <thead><tr><th>Dạng chất cháy</th><th>t (°C)</th><th>γ (N/m³)</th><th>Căn cứ</th></tr></thead>
       <tbody>
-        <tr><td>Khí / chất lỏng cháy</td><td class="n">600</td><td class="n">4</td><td>Cháy mạnh, nhiệt độ cao</td></tr>
-        <tr><td>Chất rắn (gỗ, giấy, nhựa…)</td><td class="n">450</td><td class="n">5</td><td>Phổ biến nhà dân dụng, kho</td></tr>
-        <tr><td>Vật liệu dạng sợi</td><td class="n">300</td><td class="n">6</td><td>Cháy âm ỉ</td></tr>
+        <tr><td>Khí hoặc lỏng</td><td class="n">600</td><td class="n">4</td><td>H.3</td></tr>
+        <tr><td>Vật thể rắn</td><td class="n">450</td><td class="n">5</td><td>H.3</td></tr>
+        <tr><td>Dạng sợi; khói thải từ hành lang hay sảnh</td><td class="n">300</td><td class="n">6</td><td>H.3</td></tr>
+        <tr><td>Thư viện, kho sách, lưu trữ, kho giấy (hút tự nhiên)</td><td class="n">220</td><td class="n">7</td><td>7.7</td></tr>
       </tbody>
     </table></div>
-    <h3>Bảng 3 — Cao độ Y, hệ số K<sub>s</sub>, phân vùng</h3>
+    <p class="cap">γ được TCVN nêu trong H.3 (công thức H.5). Bảng tính dùng γ để quy đổi G (kg/h) sang lưu lượng thể tích khói: ρ<sub>k</sub> = γ/g. Đây là phép quy đổi vật lý, không phải công thức đánh số trong TCVN.</p>
+    <h3>Bảng 3 — Cao độ Y, hệ số K<sub>s</sub>, phân vùng, rò rỉ, cấp bù</h3>
     <div class="scroll"><table>
       <thead><tr><th>Đại lượng</th><th>Quy định</th><th>Căn cứ</th></tr></thead>
       <tbody>
-        <tr><td>Cao độ lớp khói Y</td><td>2,5 m (không màn) hoặc mép dưới màn ngăn; Y ≤ 4 m</td><td>H.2</td></tr>
-        <tr><td>Hệ số K<sub>s</sub></td><td>1,0 (cơ khí); 1,2 (tự nhiên + sprinkler)</td><td>H.2</td></tr>
-        <tr><td>Vùng khói A<sub>z</sub></td><td>≤ 3.000 m²/vùng; tính cháy 1 vùng bất lợi</td><td>7.6</td></tr>
-        <tr><td>Cửa thu khói</td><td>n ≥ A<sub>z</sub>/1.000; đặt trên bể khói</td><td>7.6; 7.8c</td></tr>
-        <tr><td>Rò rỉ k<sub>ro</sub></td><td>Rò rỉ ống (Bảng 1) + van đóng</td><td>7.4</td></tr>
+        <tr><td>Phạm vi công thức (H.3)</td><td>Phòng &lt; 1.600 m², hoặc bể khói của phòng lớn hơn</td><td>H.2</td></tr>
+        <tr><td>Khoảng cách Y</td><td>Từ mép dưới vùng khói đến sàn: 2,5 m với gian phòng, hoặc từ mép dưới vách lửng tạo bể khói</td><td>H.2</td></tr>
+        <tr><td>Giới hạn</td><td>P<sub>t</sub> &gt; 12 m hoặc Y &gt; 4 m → xác định theo H.3</td><td>H.2 CHÚ THÍCH</td></tr>
+        <tr><td>Hệ số K<sub>s</sub></td><td>1,0; hút khói tự nhiên kết hợp sprinkler: 1,2</td><td>H.2</td></tr>
+        <tr><td>Vùng khói</td><td>Phòng &gt; 3.000 m² chia vùng ≤ 3.000 m²; tính cháy ở một vùng</td><td>7.6</td></tr>
+        <tr><td>Cửa thu khói</td><td>Mỗi cửa phục vụ ≤ 1.000 m²; bố trí trên khu vực thải khói / bể khói</td><td>7.6; 7.8c</td></tr>
+        <tr><td>Rò rỉ ống</td><td>Qua khe hở tuyến ống, kênh, thiết bị — theo Bảng 1</td><td>7.4a</td></tr>
+        <tr><td>Rò rỉ van đóng</td><td>G<sub>v</sub> = 40,3·(A<sub>v</sub>·ΔP)<sup>0,5</sup>·n (giá trị tối đa; ưu tiên số liệu nhà sản xuất)</td><td>7.4b (1)</td></tr>
+        <tr><td>Cấp bù</td><td>G<sub>a</sub> = G<sub>sm</sub>/(1 − n), −0,3 &lt; n &lt; 0,3; cấp vào phần dưới, dưới lớp khói</td><td>G.7.4 (G.10)</td></tr>
+        <tr><td>Bảo vệ cửa thoát nạn</td><td>G<sub>1</sub> theo H.5 (A<sub>d</sub>, h<sub>0</sub>, gió) — chưa tính trong bảng này</td><td>7.5b; H.3</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -241,15 +255,18 @@ h3{font-size:13.5px;font-weight:800;text-transform:uppercase;color:var(--dark);m
 var $=function(id){return document.getElementById(id);};
 var RED='#C8102E',GREY='#999999';
 var DEF={g:9.81,C:678.8,Pf_spr:12,k_Pf:0.38,Pf_min:4,Pf_max:12,Y0:2.5,Y_max:4,Ks_TN:1.2,Az_max:3000,A_cua:1000,n_imb:-0.15,dk_min:0.5,
-  fuel:{L:{t:600,g:4,name:'Khí/lỏng'},R:{t:450,g:5,name:'Chất rắn'},S:{t:300,g:6,name:'Sợi'}}};
+  A_H3:1600,
+  fuel:{L:{t:600,g:4,name:'Khí/lỏng',ref:'H.3'},R:{t:450,g:5,name:'Chất rắn',ref:'H.3'},S:{t:300,g:6,name:'Sợi / hành lang',ref:'H.3'},T:{t:220,g:7,name:'Thư viện, kho giấy',ref:'7.7'}}};
+var tx=function(v){return String(v).replace(/,/g,'{,}');};
 var f0=function(x,d){d=d||0;return (x==null||!isFinite(x))?'—':Number(x).toLocaleString('vi-VN',{maximumFractionDigits:d,minimumFractionDigits:d});};
-var IDS=['B','ratio','H','curtain','Yc','sprinkler','fuel','system','k_ro','t_out'];
-var KEY='vs-tcvn5687-tool-v2';
+var IDS=['B','ratio','H','curtain','Yc','sprinkler','fuel','system','k_ro','t_out','nv','Av','dP','nimb'];
+var KEY='vs-tcvn5687-tool-v3';
 var charts={};
 function basePf(Az,sprinkler){return sprinkler===1?DEF.Pf_spr:Math.min(DEF.Pf_max,Math.max(DEF.Pf_min,DEF.k_Pf*Math.sqrt(Az)));}
 function calc(){
   var B=+$('B').value, H=$('H').value===''?null:+$('H').value, curtain=+$('curtain').value, Yc=+$('Yc').value,
-      sprinkler=+$('sprinkler').value, fuelK=$('fuel').value, system=$('system').value, k_ro=+$('k_ro').value, t_out=+$('t_out').value;
+      sprinkler=+$('sprinkler').value, fuelK=$('fuel').value, system=$('system').value, k_ro=+$('k_ro').value, t_out=+$('t_out').value,
+      nv=Math.max(0,Math.round(+$('nv').value||0)), Av=+$('Av').value||0, dP=+$('dP').value||0, nimb=+$('nimb').value;
   if(!(B>0)) throw new Error('Diện tích B phải > 0');
   var fu=DEF.fuel[fuelK];
   var nZone=B>DEF.Az_max?Math.ceil(B/DEF.Az_max):1;
@@ -258,10 +275,14 @@ function calc(){
   var Y=(curtain===1&&Yc>0)?Yc:DEF.Y0;
   var Ks=(system==='TN'&&sprinkler===1)?DEF.Ks_TN:1;
   var G=DEF.C*Pf*Math.pow(Y,1.5)*Ks;
-  var L=G*DEF.g/fu.g, Ltk=L*k_ro;
+  var rho_k=fu.g/DEF.g;                 // ρ = γ/g (kg/m³)
+  var L=G/rho_k;
+  var Gv=nv>0?40.3*Math.sqrt(Av*dP)*nv:0;  // 7.4b (1), kg/h
+  var Gtk=G*k_ro+Gv, Ltk=Gtk/rho_k;
+  if(!(nimb>-0.3&&nimb<0.3)) throw new Error('Hệ số mất cân bằng n phải trong khoảng (−0,3; 0,3) — G.10');
   var nInlet=Math.ceil(Az/DEF.A_cua);
-  var rho_a=353/(273+t_out), Ga=G/(1-DEF.n_imb), La=Ga/rho_a;
-  return {B:B,H:H,nZone:nZone,Az:Az,Pf:Pf,Y:Y,Ks:Ks,G:G,tSmoke:fu.t,gamma:fu.g,fuelK:fuelK,fuelName:fu.name,L:L,Ltk:Ltk,nInlet:nInlet,Ga:Ga,La:La,k_ro:k_ro,t_out:t_out,sprinkler:sprinkler,curtain:curtain};
+  var rho_a=353/(273+t_out), Ga=G/(1-nimb), La=Ga/rho_a;
+  return {B:B,H:H,nZone:nZone,Az:Az,Pf:Pf,Y:Y,Ks:Ks,G:G,tSmoke:fu.t,gamma:fu.g,fuelK:fuelK,fuelName:fu.name,L:L,Ltk:Ltk,nInlet:nInlet,Ga:Ga,La:La,k_ro:k_ro,rho_k:rho_k,rho_a:rho_a,Gv:Gv,nv:nv,Av:Av,dP:dP,Gtk:Gtk,nimb:nimb,fuelRef:fu.ref,t_out:t_out,sprinkler:sprinkler,curtain:curtain};
 }
 function tagHTML(ok,t){var c=ok===null?'na':(ok?'ok':'bad');return '<span class="tag '+c+'">'+t+'</span>';}
 function chartMake(id,cfg){if(!window.Chart)return;if(charts[id])charts[id].destroy();Chart.defaults.font.family='Montserrat, Arial';Chart.defaults.color='#333';charts[id]=new Chart($(id),cfg);}
@@ -272,50 +293,56 @@ function run(){
   catch(e){ $('err').textContent='Lỗi dữ liệu: '+e.message; $('err').classList.remove('hide'); return; }
   try{ var s={}; IDS.forEach(function(i){s[i]=$(i).value;}); localStorage.setItem(KEY,JSON.stringify(s)); }catch(e){}
 
-  $('subt').textContent='B = '+f0(r.B)+' m² · '+r.nZone+' vùng × '+f0(r.Az)+' m² · P_f = '+f0(r.Pf,2)+' m · Y = '+f0(r.Y,2)+' m · '+r.fuelName+' ('+r.tSmoke+' °C)';
+  $('subt').textContent='B = '+f0(r.B)+' m² · '+r.nZone+' vùng × '+f0(r.Az)+' m² · P_t = '+f0(r.Pf,2)+' m · Y = '+f0(r.Y,2)+' m · '+r.fuelName+' ('+r.tSmoke+' °C)';
   $('kpis').innerHTML=[
     ['Lưu lượng khối lượng G',f0(r.G)+' kg/h','K_s = '+r.Ks],
-    ['Lưu lượng thể tích L',f0(r.L)+' m³/h','γ = '+r.gamma+' N/m³'],
-    ['Lưu lượng thiết kế L_TK',f0(r.Ltk)+' m³/h','× k_ro = '+r.k_ro],
-    ['Cấp bù L_a',f0(r.La)+' m³/h','G.10 (n = −0,15)'],
+    ['Lưu lượng thể tích L',f0(r.L)+' m³/h','ρ_k = γ/g = '+f0(r.rho_k,3)+' kg/m³'],
+    ['Lưu lượng chọn quạt L_TK',f0(r.Ltk)+' m³/h','k_ro = '+f0(r.k_ro,2)+(r.Gv>0?' + G_v '+f0(r.Gv)+' kg/h':'')],
+    ['Cấp bù L_a',f0(r.La)+' m³/h','G.10–G.11 (n = '+f0(r.nimb,2)+')'],
     ['Vùng khói',r.nZone+' × '+f0(r.Az)+' m²','≤ 3.000 m²/vùng'],
     ['Cửa thu khói','≥ '+r.nInlet+' / vùng','≤ 1.000 m²/cửa']
   ].map(function(a){return '<div class="kpi"><span>'+a[0]+'</span><b>'+a[1]+'</b><span>'+a[2]+'</span></div>';}).join('');
 
   var rows=[
     ['Phân vùng khói','B > 3.000 m² chia vùng ≤ 3.000 m²','7.6',r.nZone+' vùng × '+f0(r.Az)+' m²'],
-    ['Chu vi đám cháy P_f',r.sprinkler===1?'Có sprinkler → 12 m':'0,38·√A_z (4…12)','H.2 / (H.4)',f0(r.Pf,2)+' m'],
-    ['Cao độ lớp khói Y',r.curtain===1?'Mép dưới màn ngăn':'Mặc định 2,5 m','H.2',f0(r.Y,2)+' m'],
-    ['Lưu lượng khối lượng','G = 678,8·P_f·Y^1,5·K_s','(H.3)',f0(r.G)+' kg/h'],
-    ['Nhiệt độ khói giả định',r.fuelName,'H.3',r.tSmoke+' °C (γ = '+r.gamma+')'],
-    ['Lưu lượng thể tích','L = G·g/γ','H.2–H.3',f0(r.L)+' m³/h'],
-    ['Lưu lượng thiết kế','L_TK = k_ro·L','7.4',f0(r.Ltk)+' m³/h'],
+    ['Chu vi đám cháy P_t',r.sprinkler===1?'Có sprinkler → 12 m':'4 ≤ 0,38·A^0,5 ≤ 12','H.2; (H.4)',f0(r.Pf,2)+' m'],
+    ['Khoảng cách Y',r.curtain===1?'Mép dưới vách lửng tạo bể khói':'Gian phòng: 2,5 m','H.2',f0(r.Y,2)+' m'],
+    ['Khối lượng khói','G = 678,8·P_t·Y^1,5·K_s','(H.3)',f0(r.G)+' kg/h'],
+    ['Trọng lượng riêng khói',r.fuelName,r.fuelRef,'γ = '+r.gamma+' N/m³ · '+r.tSmoke+' °C'],
+    ['Lưu lượng thể tích khói','L = G/ρ_k, ρ_k = γ/g','quy đổi',f0(r.L)+' m³/h'],
+    ['Rò rỉ van đóng','G_v = 40,3·(A_v·ΔP)^0,5·n','7.4b (1)',r.nv>0?f0(r.Gv)+' kg/h':'không xét (n = 0)'],
+    ['Lưu lượng chọn quạt','L_TK = (k_ro·G + G_v)/ρ_k','7.4',f0(r.Ltk)+' m³/h'],
     ['Số cửa thu khói/vùng','n ≥ A_z/1.000','7.6; 7.8c','≥ '+r.nInlet],
-    ['Cấp bù khối lượng','G_a = G/(1−n)','G.10',f0(r.Ga)+' kg/h'],
+    ['Cấp bù khối lượng','G_a = G/(1−n)','G.7.4 (G.10)',f0(r.Ga)+' kg/h'],
     ['Cấp bù thể tích','L_a = G_a/ρ_a','G.11',f0(r.La)+' m³/h']
   ];
   $('tproc').innerHTML='<thead><tr><th>#</th><th>Bước</th><th>Nội dung</th><th>Căn cứ</th><th>Giá trị</th></tr></thead><tbody>'+
     rows.map(function(x,i){return '<tr><td class="n">'+(i+1)+'</td><td><b>'+x[0]+'</b></td><td>'+x[1]+'</td><td class="cap">'+x[2]+'</td><td class="n">'+x[3]+'</td></tr>';}).join('')+'</tbody>';
 
+  var hasRes=r.H==null?null:(r.H>r.Y);
   var dYok=r.H==null?null:(r.H-r.Y>=DEF.dk_min);
   var checks=[
-    ['Y ≤ 4 m (phạm vi H.2)',r.Y<=DEF.Y_max,f0(r.Y,2)+' m'],
-    ['P_f ≤ 12 m (phạm vi H.2)',r.Pf<=DEF.Pf_max,f0(r.Pf,2)+' m'],
+    ['Y ≤ 4 m — nếu không, tính theo H.3 (H.2 CHÚ THÍCH)',r.Y<=DEF.Y_max,f0(r.Y,2)+' m'],
+    ['P_t ≤ 12 m — nếu không, tính theo H.3 (H.2 CHÚ THÍCH)',r.Pf<=DEF.Pf_max,f0(r.Pf,2)+' m'],
+    ['Phòng &lt; 1.600 m², hoặc tính cho bể khói (H.2)',(r.Az<DEF.A_H3)||r.curtain===1,f0(r.Az)+' m²'+(r.curtain===1?' · có bể khói':'')],
     ['Vùng khói ≤ 3.000 m² (7.6)',r.Az<=DEF.Az_max,f0(r.Az)+' m²'],
-    ['Chiều dày lớp khói H − Y ≥ '+DEF.dk_min+' m',dYok,r.H==null?'chưa nhập H':(f0(r.H-r.Y,2)+' m')]
+    ['Hệ số mất cân bằng −0,3 &lt; n &lt; 0,3 (G.10)',true,f0(r.nimb,2)],
+    ['Trần cao hơn mép dưới lớp khói: H &gt; Y',hasRes,r.H==null?'chưa nhập H':(f0(r.H,2)+' m')],
+    ['H − Y ≥ '+tx(DEF.dk_min)+' m — khuyến nghị kỹ thuật, ngoài TCVN',dYok,r.H==null?'chưa nhập H':(f0(r.H-r.Y,2)+' m')],
+    ['G<sub>1</sub> bảo vệ cửa thoát nạn (7.5b, H.5)',null,'cần tính riêng']
   ];
   $('tcheck').innerHTML='<thead><tr><th>Điều kiện</th><th>Giá trị</th><th>Kết quả</th></tr></thead><tbody>'+
-    checks.map(function(c){return '<tr><td>'+c[0]+'</td><td class="n">'+c[2]+'</td><td>'+tagHTML(c[1],c[1]===null?'CHƯA ĐỦ':(c[1]?'ĐẠT':'KHÔNG ĐẠT'))+'</td></tr>';}).join('')+'</tbody>';
+    checks.map(function(c){return '<tr><td>'+c[0]+'</td><td class="n">'+c[2]+'</td><td>'+tagHTML(c[1],c[1]===null?'CẦN KIỂM TRA':(c[1]?'ĐẠT':'KHÔNG ĐẠT'))+'</td></tr>';}).join('')+'</tbody>';
 
   // ---- Độ nhạy ----
   var Ys=[],y; for(y=1.5;y<=8.001;y+=0.25) Ys.push(+y.toFixed(2));
-  var sY=Ys.map(function(yy){var G=DEF.C*r.Pf*Math.pow(yy,1.5)*r.Ks; return {Y:yy,G:G,L:G*DEF.g/r.gamma};});
+  var sY=Ys.map(function(yy){var G=DEF.C*r.Pf*Math.pow(yy,1.5)*r.Ks; return {Y:yy,G:G,L:G/r.rho_k};});
   chartMake('cY',{type:'line',data:{datasets:[{label:'L (m³/h) theo Y',data:sY.map(function(o){return {x:o.Y,y:o.L};}),borderColor:RED,backgroundColor:RED,pointRadius:0,tension:0.15,
     segment:{borderDash:function(c){return c.p0.parsed.x>=4?[6,4]:undefined;}}},
     {label:'Y hiện tại',data:[{x:r.Y,y:r.L}],borderColor:'#1a1a1a',backgroundColor:'#1a1a1a',pointRadius:5,showLine:false}]},
     options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
       scales:{x:{type:'linear',title:{display:true,text:'Y (m)'},min:1.5,max:8},y:{beginAtZero:true,title:{display:true,text:'m³/h'}}}}});
-  var fuels=['L','R','S'];
+  var fuels=['L','R','S','T'];
   chartMake('cFuel',{type:'bar',data:{labels:fuels.map(function(k){return DEF.fuel[k].name+' ('+DEF.fuel[k].t+'°C)';}),
     datasets:[{label:'L (m³/h)',data:fuels.map(function(k){return r.G*DEF.g/DEF.fuel[k].g;}),
       backgroundColor:fuels.map(function(k){return k===r.fuelK?RED:GREY;})}]},
@@ -323,7 +350,7 @@ function run(){
       scales:{y:{beginAtZero:true,title:{display:true,text:'m³/h'}}}}});
   $('tY').innerHTML='<thead><tr><th>Y (m)</th><th>G (kg/h)</th><th>L (m³/h)</th><th>L_TK (m³/h)</th></tr></thead><tbody>'+
     sY.filter(function(o){return Math.abs(o.Y*2-Math.round(o.Y*2))<1e-9;}).map(function(o){
-      return '<tr><td class="n">'+f0(o.Y,1)+(o.Y>4?' *':'')+'</td><td class="n">'+f0(o.G)+'</td><td class="n">'+f0(o.L)+'</td><td class="n">'+f0(o.L*r.k_ro)+'</td></tr>';}).join('')+
+      return '<tr><td class="n">'+f0(o.Y,1)+(o.Y>4?' *':'')+'</td><td class="n">'+f0(o.G)+'</td><td class="n">'+f0(o.L)+'</td><td class="n">'+f0((o.G*r.k_ro+r.Gv)/r.rho_k)+'</td></tr>';}).join('')+
     '</tbody><tfoot><tr><td colspan="4" class="cap">* Y &gt; 4 m: ngoài phạm vi H.2, chỉ để tham khảo.</td></tr></tfoot>';
 
   var rt=Math.max(1,+$('ratio').value||1.5);drawPlan(r,rt);drawSection(r,rt);
@@ -358,7 +385,7 @@ function drawPlan(r,ratio){
   // fire
   var fx=x0+(fz+0.5)*zl*s,fy=y0+ph/2,D=r.Pf/Math.PI,fr=Math.max(7,D*s/2);
   o+='<circle cx="'+fx+'" cy="'+fy+'" r="'+fr+'" fill="rgba(200,16,46,0.35)" stroke="'+RED+'" stroke-width="2"/>'+T(fx,fy+4,'🔥',{a:'middle',s:13})+
-     T(fx,fy+fr+14,'Pf = '+f0(r.Pf,1)+' m (D ≈ '+f0(D,1)+' m)',{a:'middle',s:10,c:RED,w:700});
+     T(fx,fy+fr+14,'P_t = '+f0(r.Pf,1)+' m (D ≈ '+f0(D,1)+' m)',{a:'middle',s:10,c:RED,w:700});
   // make-up air doors on bottom wall of fire zone
   var dx1=x0+(fz+0.25)*zl*s,dx2=x0+(fz+0.75)*zl*s,dy=y0+ph;
   [dx1,dx2].forEach(function(dx){o+='<rect x="'+(dx-16)+'" y="'+(dy-3)+'" width="32" height="6" fill="#fff" stroke="#1a1a1a"/>'+Ar(dx,dy+34,dx,dy+6,GREY);});
@@ -390,7 +417,7 @@ function drawSection(r,ratio){
   // fire + plume
   var cx=x0+w/2,fw=Math.max(14,(r.Pf/Math.PI)*sh);
   o+='<polygon points="'+(cx-fw/2)+','+fl+' '+(cx+fw/2)+','+fl+' '+(cx+fw/2+20)+','+yY+' '+(cx-fw/2-20)+','+yY+'" fill="rgba(200,16,46,0.28)"/><ellipse cx="'+cx+'" cy="'+(fl-6)+'" rx="'+(fw/2)+'" ry="9" fill="'+RED+'"/>';
-  o+=T(cx,fl+16,'Đám cháy (Pf = '+f0(r.Pf,1)+' m)',{a:'middle',s:10,c:RED,w:700});
+  o+=T(cx,fl+16,'Đám cháy (P_t = '+f0(r.Pf,1)+' m)',{a:'middle',s:10,c:RED,w:700});
   // fan at ceiling + arrow
   var fx=x0+w*0.78;
   o+='<rect x="'+(fx-22)+'" y="'+(top-4)+'" width="44" height="12" fill="#1a1a1a"/>'+Ar(fx,top-6,fx,top-40,'#1a1a1a')+T(fx,top-46,'Hút khói '+f0(r.Ltk)+' m³/h',{a:'middle',s:10,w:700});
@@ -407,20 +434,31 @@ function drawSection(r,ratio){
 }
 function report(r){
   if(!window.katex){ $('tm').innerHTML='<p class="cap">Không tải được KaTeX; xem công thức ở thẻ "Quy trình tính".</p>'; return; }
-  var K=function(s){try{return katex.renderToString(s,{displayMode:true,throwOnError:false});}catch(e){return '<code>'+s+'</code>';}};
+  var K=function(s){try{return katex.renderToString(s,{displayMode:true,throwOnError:true});}catch(e){return '<pre class="cap">'+s+'</pre>';}};
+  var n=function(x,d){return tx(f0(x,d));};
+  var deg='\\,{}^{\\circ}\\mathrm{C}';
   $('tm').innerHTML=
-   '<h3>1. Chu vi đám cháy P<sub>f</sub> (H.2)</h3>'+
-   K(r.sprinkler===1?'P_f = 12\\ \\text{m (có sprinkler)}':'P_f=\\min(12;\\max(4;\\,0{,}38\\sqrt{A_z}))='+f0(r.Pf,2)+'\\ \\text{m}')+
-   '<h3>2. Lưu lượng khối lượng khói (H.3)</h3>'+
-   K('G = 678{,}8\\,P_f\\,Y^{1,5}K_s = 678{,}8\\times'+f0(r.Pf,2)+'\\times'+f0(r.Y,2)+'^{1,5}\\times'+r.Ks+' = '+f0(r.G)+'\\ \\text{kg/h}')+
-   '<h3>3. Lưu lượng thể tích (H.2–H.3)</h3>'+
-   K('L = \\dfrac{G\\,g}{\\gamma} = \\dfrac{'+f0(r.G)+'\\times 9{,}81}{'+r.gamma+'} = '+f0(r.L)+'\\ \\text{m}^3/\\text{h}\\quad(t='+r.tSmoke+'\\,^\\circ\\text{C})')+
-   K('L_{TK} = k_{ro}\\,L = '+r.k_ro+'\\times'+f0(r.L)+' = '+f0(r.Ltk)+'\\ \\text{m}^3/\\text{h}')+
-   '<h3>4. Cấp bù (Phụ lục G.7.4)</h3>'+
-   K('G_a = \\dfrac{G}{1-n} = \\dfrac{'+f0(r.G)+'}{1-(-0{,}15)} = '+f0(r.Ga)+'\\ \\text{kg/h}')+
-   K('L_a = \\dfrac{G_a}{\\rho_a} = '+f0(r.La)+'\\ \\text{m}^3/\\text{h}\\quad(\\rho_a=353/(273+'+r.t_out+'))')+
-   '<p class="cap">Vùng khói ≤ 3.000 m², tính cháy ở một vùng (7.6); số cửa thu khói ≥ A_z/1.000 = '+r.nInlet+'. Phương pháp không dùng chiều cao trần H (bài toán ổn định).</p>';
+   '<h3>1. Chu vi đám cháy giai đoạn đầu P<sub>t</sub> (H.2, H.4)</h3>'+
+   K(r.sprinkler===1?'P_t = 12\\ \\mathrm{m}\\quad\\text{(phòng có sprinkler)}':'4 \\le P_t = 0{,}38\\,A^{0{,}5} \\le 12 \;\\Rightarrow\; P_t = 0{,}38\\times'+n(r.Az)+'^{0{,}5} = '+n(r.Pf,2)+'\\ \\mathrm{m}')+
+   '<h3>2. Khối lượng khói (công thức H.3)</h3>'+
+   K('G = 678{,}8\\,P_t\\,Y^{1{,}5}K_s = 678{,}8\\times'+n(r.Pf,2)+'\\times'+n(r.Y,2)+'^{1{,}5}\\times'+n(r.Ks,1)+' = '+n(r.G)+'\\ \\mathrm{kg/h}')+
+   '<h3>3. Quy đổi sang lưu lượng thể tích khói</h3>'+
+   '<p class="cap">TCVN 5687:2024 cho G theo khối lượng (kg/h). Để chọn quạt cần quy đổi sang m³/h bằng khối lượng riêng của khói, suy từ trọng lượng riêng γ (bảng giá trị ở '+r.fuelRef+': '+r.fuelName.toLowerCase()+', t = '+r.tSmoke+' °C).</p>'+
+   K('\\rho_k = \\frac{\\gamma}{g} = \\frac{'+r.gamma+'}{9{,}81} = '+n(r.rho_k,3)+'\\ \\mathrm{kg/m^3}\\qquad (t = '+r.tSmoke+deg+')')+
+   K('L = \\frac{G}{\\rho_k} = \\frac{'+n(r.G)+'}{'+n(r.rho_k,3)+'} = '+n(r.L)+'\\ \\mathrm{m^3/h}')+
+   '<h3>4. Rò rỉ và lưu lượng chọn quạt (mục 7.4)</h3>'+
+   (r.nv>0?K('G_v = 40{,}3\\,(A_v\\,\\Delta P)^{0{,}5}\\,n = 40{,}3\\times('+n(r.Av,2)+'\\times'+n(r.dP)+')^{0{,}5}\\times'+r.nv+' = '+n(r.Gv)+'\\ \\mathrm{kg/h}'):'<p class="cap">Chưa nhập số van khói đóng → không tính G<sub>v</sub> (7.4b).</p>')+
+   K('L_{TK} = \\frac{k_{ro}\\,G + G_v}{\\rho_k} = \\frac{'+n(r.k_ro,2)+'\\times'+n(r.G)+' + '+n(r.Gv)+'}{'+n(r.rho_k,3)+'} = '+n(r.Ltk)+'\\ \\mathrm{m^3/h}')+
+   '<p class="cap">k<sub>ro</sub> là hệ số tạm tính cho rò rỉ qua tuyến ống, kênh, thiết bị theo Bảng 1 (7.4a); khi thiết kế cần tính theo chiều dài/loại ống thực tế.</p>'+
+   '<h3>5. Không khí cấp bù (Phụ lục G.7.4)</h3>'+
+   K('G_a = \\frac{G}{1-n} = \\frac{'+n(r.G)+'}{1-('+n(r.nimb,2)+')} = '+n(r.Ga)+'\\ \\mathrm{kg/h},\\qquad -0{,}3 < n < 0{,}3')+
+   K('\\rho_a = \\frac{353}{273 + '+n(r.t_out)+'} = '+n(r.rho_a,3)+'\\ \\mathrm{kg/m^3};\\qquad L_a = \\frac{G_a}{\\rho_a} = '+n(r.La)+'\\ \\mathrm{m^3/h}')+
+   '<p class="cap">Công thức G.11 trong TCVN viết L<sub>a</sub> = G<sub>sm</sub>/ρ<sub>a</sub>; bảng tính dùng G<sub>a</sub> (sau hiệu chỉnh mất cân bằng theo G.10) để nhất quán. Không khí bù cấp vào phần dưới phòng, dưới lớp khói.</p>'+
+   '<h3>6. Phân vùng và cửa thu khói (7.6, 7.8c)</h3>'+
+   K('A_z = \\frac{B}{\\lceil B/3000\\rceil} = '+n(r.Az)+'\\ \\mathrm{m^2};\\qquad n_{cua} \\ge \\frac{A_z}{1000} \\Rightarrow '+r.nInlet)+
+   '<p class="cap">Chưa tính G<sub>1</sub> theo điều kiện bảo vệ cửa thoát nạn (7.5b, H.3 công thức H.5). Lưu lượng thiết kế cần so sánh G với G<sub>1</sub>.</p>';
 }
+
 function show(id){
   var btns=document.querySelectorAll('#tabs button');
   for(var i=0;i<btns.length;i++) btns[i].setAttribute('aria-selected',btns[i].dataset.t===id);
