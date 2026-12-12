@@ -535,6 +535,11 @@ function show(id){
 document.querySelectorAll('#tabs button').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.t);});});
 try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)IDS.forEach(function(i){if(saved[i]!=null)$(i).value=saved[i];});}catch(e){}
 IDS.forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run);});
+// GA4: đếm lượt sử dụng bảng tính (1 lần/lượt mở trang) và lượt tải SVG
+var calcUsed=false;function trackGA(n,p){try{if(typeof gtag==='function')gtag('event',n,p);}catch(e){}}
+var calcInfo={calculator:'hut_khoi_tcvn5687',page_lang:document.documentElement.lang||''};
+IDS.forEach(function(i){$(i).addEventListener('change',function(){if(calcUsed)return;calcUsed=true;trackGA('calc_use',calcInfo);});});
+document.querySelectorAll('.dl').forEach(function(b){b.addEventListener('click',function(){trackGA('calc_download_svg',{calculator:calcInfo.calculator,page_lang:calcInfo.page_lang,file_name:b.dataset.name});});});
 document.querySelectorAll('.dl').forEach(function(b){b.addEventListener('click',function(){
   var el=$(b.dataset.svg).cloneNode(true);el.setAttribute('xmlns',NS);el.setAttribute('width','1520');el.setAttribute('height','800');
   var bg=document.createElementNS(NS,'rect');bg.setAttribute('width','760');bg.setAttribute('height','400');bg.setAttribute('fill','#fff');el.insertBefore(bg,el.firstChild);
