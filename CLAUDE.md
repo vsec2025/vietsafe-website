@@ -1,0 +1,36 @@
+# CLAUDE.md — Website vnsec.com.vn
+
+Website của **Công ty Cổ phần VIETSAFE E&C** (tư vấn / thiết kế PCCC).
+HTML tĩnh, không framework, không bước build. Trả lời người dùng bằng **tiếng Việt**.
+
+## Triển khai (quan trọng)
+- Nhánh `main` = bản đang chạy. Push lên `main` → **Vercel tự deploy** lên vnsec.com.vn (1–2 phút).
+- Chỉ deploy bằng `git push origin main`. **KHÔNG dùng Vercel CLI** (từng làm mất bài do ghi đè).
+- Mặc định: sửa xong thì **mở pull request** để người dùng duyệt; chỉ push thẳng `main` khi người dùng nói rõ.
+- Commit message ngắn gọn, mô tả thay đổi.
+
+## Cấu trúc
+- Trang tiếng Việt ở gốc; tiếng Anh ở `/en/` với cùng tên file (vd `kien-thuc/x.html` ↔ `en/kien-thuc/x.html`).
+- `kien-thuc/` — bài kiến thức / công cụ tính; `hoat-dong/` — tin hoạt động; `images/` — ảnh.
+- `sitemap.xml`, `llms.txt`, `robots.txt`, `vercel.json` ở gốc.
+
+## Quy tắc bắt buộc
+1. **Song ngữ:** sửa bản VI thì sửa tương ứng bản EN (và ngược lại). Không để sót tiếng Việt trong bản EN.
+2. **Bài mới** (cả VI + EN):
+   - SEO head đủ: title, description, canonical, hreflang (vi / en / x-default), Open Graph, Twitter Card, JSON-LD (Article + BreadcrumbList), GA4 `G-6KWXGHR56C`.
+   - Header điều hướng `.site-header`, breadcrumb, nút chuyển ngữ VI/EN — copy từ một bài có sẵn trong `kien-thuc/`.
+   - Thêm card vào `kien-thuc/index.html` và `en/kien-thuc/index.html`.
+   - Thêm 2 URL (VI + EN) vào `sitemap.xml`; thêm bài vào `llms.txt`.
+3. **Nội dung kỹ thuật:** trích đúng điều/khoản của tiêu chuẩn, không bịa số liệu. Không chắc thì hỏi lại người dùng.
+   - Trang `tinh-toan-hut-khoi-tcvn-5687-2024.html`: **chỉ theo TCVN 5687:2024, không đưa NFPA**. Công thức theo đúng bản in chính thức (H.3, H.4, H.5, G.10–G.12); số cửa hút làm tròn chẵn, bố trí đối xứng.
+4. Không xoá bài / trang có sẵn khi chưa được người dùng đồng ý.
+5. Ảnh mới: ưu tiên `.webp`, có `alt`, dung lượng nhỏ.
+
+## Thông tin công ty (dùng thống nhất)
+- Địa chỉ: Tầng 5, Tòa nhà VIMECO, Lô E9, Đường Phạm Hùng, Phường Yên Hòa, Hà Nội.
+- ĐT: +84-24-3783 4392. Chỉ một trụ sở (không còn chi nhánh HCM).
+
+## Kiểm tra trước khi giao
+- Mở file HTML đã sửa, kiểm tra không vỡ thẻ, link nội bộ đúng, bản VI và EN khớp nhau.
+- Với trang có công thức (KaTeX) hoặc hình SVG: kiểm tra không lỗi hiển thị, chữ không đè / không bị cắt.
+- Báo lại cho người dùng: file nào đã sửa, link PR hoặc commit, và URL để xem trên vnsec.com.vn.
