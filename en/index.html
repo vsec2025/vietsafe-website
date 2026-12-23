@@ -363,7 +363,7 @@
       <form class="reveal" id="contactForm">
         <div class="field"><label for="cfName">Name / Company</label><input id="cfName" type="text" placeholder="" aria-label="Name or company"></div>
         <div class="field"><label for="cfEmail">Email</label><input id="cfEmail" type="email" placeholder="" aria-label="Email address"><span class="err-msg" id="errEmail" style="display:none;color:#C8102E;font-size:12px;margin-top:5px">Invalid email address</span></div>
-        <div class="field"><label for="cfPhone">Phone</label><span style="display:flex;align-items:center;border:1px solid #e2e2e2;border-radius:4px;overflow:hidden"><span style="padding:0 12px;background:#f0f0f0;color:#333;font-family:'IBM Plex Mono',monospace;white-space:nowrap">+84</span><input type="tel" id="cfPhone" style="border:none;border-radius:0;flex:1;min-width:0" placeholder="912 345 678" aria-label="Phone number"></span><span class="err-msg" id="errPhone" style="display:none;color:#C8102E;font-size:12px;margin-top:5px">Invalid phone number (9 digits after +84)</span></div>
+        <div class="field"><label for="cfPhone">Phone</label><span style="display:flex;align-items:center;border:1px solid #e2e2e2;border-radius:4px;overflow:hidden"><select id="cfCC" aria-label="Country code" style="border:none;border-right:1px solid #e2e2e2;border-radius:0;background:#f0f0f0;color:#333;font-family:'IBM Plex Mono',monospace;font-size:14px;padding:0 8px;align-self:stretch;cursor:pointer"><option value="84" selected>VN +84</option><option value="971">AE +971</option><option value="61">AU +61</option><option value="86">CN +86</option><option value="49">DE +49</option><option value="33">FR +33</option><option value="44">GB +44</option><option value="852">HK +852</option><option value="62">ID +62</option><option value="91">IN +91</option><option value="39">IT +39</option><option value="81">JP +81</option><option value="855">KH +855</option><option value="82">KR +82</option><option value="856">LA +856</option><option value="95">MM +95</option><option value="60">MY +60</option><option value="31">NL +31</option><option value="64">NZ +64</option><option value="63">PH +63</option><option value="974">QA +974</option><option value="7">RU +7</option><option value="966">SA +966</option><option value="65">SG +65</option><option value="66">TH +66</option><option value="886">TW +886</option><option value="1">US +1</option></select><input type="tel" id="cfPhone" style="border:none;border-radius:0;flex:1;min-width:0" placeholder="912 345 678" aria-label="Phone number"></span><span class="err-msg" id="errPhone" style="display:none;color:#C8102E;font-size:12px;margin-top:5px">Invalid phone number (Vietnam: 9 digits after +84)</span></div>
         <div class="field"><label for="cfMessage">Project details</label><textarea id="cfMessage" placeholder="" aria-label="Project description"></textarea></div>
         <button class="cta-btn" type="submit">Submit enquiry</button>
       </form>
@@ -421,6 +421,8 @@ addEventListener('scroll',()=>tb.classList.toggle('scrolled',scrollY>10));
 const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 var CF=document.getElementById('contactForm');
+var CCS=document.getElementById('cfCC'),PHI=document.getElementById('cfPhone');
+  if(CCS&&PHI)CCS.addEventListener('change',function(){PHI.placeholder=CCS.value==='84'?'912 345 678':'';});
 if(CF){CF.addEventListener('submit',function(e){
   e.preventDefault();
   var em=CF.querySelector('input[type=email]');
@@ -429,13 +431,15 @@ if(CF){CF.addEventListener('submit',function(e){
   var pErr=document.getElementById('errPhone');
   var ok=true;
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){eErr.style.display='block';ok=false;}else{eErr.style.display='none';}
-  var pd=ph.value.replace(/\D/g,'').replace(/^0+/,'');
-  if(!/^[1-9]\d{8}$/.test(pd)){pErr.style.display='block';ok=false;}else{pErr.style.display='none';}
+  var cc=document.getElementById('cfCC').value,raw=ph.value.trim(),full;
+  if(raw.charAt(0)==='+'){full=raw.replace(/\D/g,'');var pOk=/^[1-9]\d{7,14}$/.test(full);}
+  else{var pd=raw.replace(/\D/g,'').replace(/^0+/,'');full=cc+pd;var pOk=cc==='84'?/^[1-9]\d{8}$/.test(pd):/^\d{6,14}$/.test(pd);}
+  if(!pOk){pErr.style.display='block';ok=false;}else{pErr.style.display='none';}
   if(!ok)return;
   var d=new URLSearchParams();
   d.append('entry.1101000498',CF.querySelector('input[type=text]').value);
   d.append('entry.524230796',CF.querySelector('input[type=email]').value);
-  d.append('entry.1262517711','+84'+pd);
+  d.append('entry.1262517711','+'+full);
   d.append('entry.1294663145',CF.querySelector('textarea').value);
   fetch('https://docs.google.com/forms/d/e/1FAIpQLSc7QtyDAMKN_zOvPKRZ7Ssc6AT4w_SzrqQATuu68SAD_r9YqA/formResponse',{method:'POST',mode:'no-cors',body:d});
   var btn=CF.querySelector('button[type=submit]');
