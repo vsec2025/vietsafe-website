@@ -281,6 +281,11 @@ footer.ft{background:var(--black);color:#ddd;padding:22px 24px;font-size:12px}fo
 <div class="box"><b class="t">Luật yêu cầu nghiệm thu từng phần</b>Khoản 2 Điều 18 Luật PCCC và CNCH số 55/2024/QH15: nghiệm thu theo từng phần, giai đoạn, hạng mục, hệ thống và nghiệm thu hoàn thành; bộ phận bị che khuất phải nghiệm thu trước khi thi công bước tiếp theo.</div>
 <h2 id="bang-kiem">Bảng kiểm 44 mục</h2>
 <p>Đánh dấu ngay trên trang (dữ liệu chỉ lưu trong trình duyệt của bạn), hoặc tải bản Excel để ghi số đo và ký tại công trường.</p>
+
+
+
+
+<!--mtt--><p style="margin:14px 0;padding:10px 14px;background:#F0F0F0;border-left:4px solid #C8102E;font-size:13px;line-height:1.6;color:#333;max-width:none"><b>Lưu ý khi dùng kết quả.</b> Kết quả chỉ để tra cứu nhanh. Cần đối chiếu văn bản gốc còn hiệu lực trước khi áp dụng cho công trình cụ thể. <a href="/mien-tru-trach-nhiem.html" style="color:#C8102E;font-weight:600;text-decoration:underline">Miễn trừ trách nhiệm</a></p><!--/mtt-->
 <div class="acts w"><a class="btn pri" id="dl" href="/kien-thuc/tai-lieu/bang-kiem-tu-nghiem-thu-pccc.xlsx" download>Tải bảng kiểm Excel</a><button type="button" id="pr">In bảng kiểm</button><button type="button" id="cl">Xóa đánh dấu</button></div>
 <div id="ck" class="w"><div class="pg"><span>Đã kiểm tra <b id="pn">0/44</b></span><div class="bar"><i></i></div></div>
 <details class="gp" open><summary><span>A. Hồ sơ pháp lý và hồ sơ thiết kế</span><span class="ct" data-n="5">0/5</span></summary>
@@ -420,5 +425,6 @@ document.getElementById('cl').onclick=function(){C.forEach(function(c){c.checked
 document.getElementById('pr').onclick=function(){g('checklist_print');window.print()};
 window.addEventListener('beforeprint',function(){document.querySelectorAll('.gp').forEach(function(x){x.open=true})});
 document.getElementById('dl').addEventListener('click',function(){g('checklist_download',{page_lang:document.documentElement.lang})});up()})();</script>
+<!--mt--><style>.mtn{background:#1A1A1A;color:#D9D9D9;font:400 12.5px/1.65 Montserrat,Arial,sans-serif;padding:16px 24px;text-align:left;position:relative;z-index:1}.mtn p{max-width:1120px;margin:0 auto;font-size:12.5px;color:#D9D9D9;text-align:left}.mtn b{color:#fff;font-weight:700}.mtn a{color:#fff;text-decoration:underline;white-space:nowrap}@media print{.mtn{background:#fff;color:#333;border-top:1px solid #999;padding:10px 0;break-inside:avoid}.mtn p,.mtn b,.mtn a{color:#333}}</style><aside class="mtn" aria-label="Miễn trừ trách nhiệm"><p><b>Miễn trừ trách nhiệm.</b> Thông tin và công cụ trên website chỉ để tham khảo, không thay thế văn bản pháp luật, hồ sơ thiết kế hoặc ý kiến tư vấn cho công trình cụ thể. Người dùng phải kiểm tra trước khi áp dụng. Trong phạm vi pháp luật cho phép, Công ty Cổ Phần VIETSAFE E&amp;C không chịu trách nhiệm về thiệt hại phát sinh do người dùng tự áp dụng. <a href="/mien-tru-trach-nhiem.html">Xem toàn văn</a></p></aside><!--/mt-->
 </body>
 </html>

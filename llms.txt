@@ -31,7 +31,7 @@ NFPA 1, NFPA 13, NFPA 72, NFPA 101, NFPA 855, NFPA 5000, QCVN 06:2022/BXD, Luậ
 
 ## Bài viết kỹ thuật (Kiến thức)
 
-- [PCCC cho BESS theo NFPA 855](https://www.vnsec.com.vn/kien-thuc/pccc-bess-nfpa-855.html): Thiết kế PCCC cho hệ thống lưu trữ pin, phân loại EQ, phát hiện thermal runaway
+- [An toàn cháy cho hệ thống lưu trữ pin BESS](https://www.vnsec.com.vn/kien-thuc/pccc-bess-nfpa-855.html): Bốn lớp bảo vệ theo thời gian, sơ đồ trách nhiệm 13 bước, NFPA 855 và UL 9540A
 - [NFPA 5000 cho nhà trên 150m](https://www.vnsec.com.vn/kien-thuc/nfpa-5000-nha-tren-150m.html): Yêu cầu PCCC cho siêu cao tầng theo NFPA 5000
 - [FM200/HFC227ea chữa cháy khí sạch](https://www.vnsec.com.vn/kien-thuc/fm200-hfc227ea-chua-chay-khi-sach.html): Hệ thống chữa cháy khí sạch FM200
 - [Luận chứng kỹ thuật và thiết kế theo tính năng (PBD)](https://www.vnsec.com.vn/kien-thuc/luan-chung-ky-thuat-thiet-ke-theo-tinh-nang-pbd.html): Khi nào cần luận chứng, sơ đồ sáu bước, so sánh ASET với RSET, tiêu chí an toàn cho người
@@ -48,7 +48,11 @@ NFPA 1, NFPA 13, NFPA 72, NFPA 101, NFPA 855, NFPA 5000, QCVN 06:2022/BXD, Luậ
 - [Nghị định 207/2026/NĐ-CP – Phân định trách nhiệm quản lý chất lượng, thi công, bảo trì](https://www.vnsec.com.vn/kien-thuc/nghi-dinh-207-2026-phan-dinh-trach-nhiem.html): Trách nhiệm của Chủ đầu tư, Tư vấn giám sát, Nhà thầu thi công và Tư vấn thiết kế theo NĐ quy định chi tiết Luật Xây dựng 135/2025/QH15; hiệu lực 01/7/2026, thay thế NĐ 06/2021/NĐ-CP
 - [Phân cấp công trình theo Thông tư 34/2026/TT-BXD](https://www.vnsec.com.vn/kien-thuc/phan-cap-cong-trinh-tt34-2026.html): Bảng tra cứu ngưỡng phân cấp Đặc biệt → Cấp IV cho Nhiệt điện, LNG/Xăng dầu, Nhà cao tầng, Sân bay và Đường sắt đô thị (hiệu lực 01/7/2026, thay thế TT 06/2021)
 - [Bỏ kiểm tra nghiệm thu PCCC theo Nghị quyết 66.18/2026/NQ-CP](https://www.vnsec.com.vn/kien-thuc/bo-kiem-tra-nghiem-thu-pccc-nghi-quyet-66-18.html): Các mốc thời gian, sáu lớp kiểm soát an toàn cháy và trách nhiệm của từng bên theo Nghị quyết 66.18 và Nghị định 347/2026
-- [Chuẩn hóa giao diện liên thông ĐSĐT Trung Quốc](https://www.vnsec.com.vn/kien-thuc/chuan-hoa-giao-dien-lien-thong-dsdt-trung-quoc.html): Cách Trung Quốc dùng chuẩn giao diện CAMET phá thế độc quyền công nghệ — bài học cho chủ đầu tư đường sắt đô thị Việt Nam
+- [Chuẩn hóa giao diện liên thông đường sắt đô thị](https://www.vnsec.com.vn/kien-thuc/chuan-hoa-giao-dien-lien-thong-dsdt-trung-quoc.html): Cơ chế chuẩn hóa của Trung Quốc qua CAMET và bảy điều khoản nên có trong hồ sơ mời thầu metro
+- [Tính dung tích bể nước chữa cháy](https://www.vnsec.com.vn/kien-thuc/tinh-be-nuoc-chua-chay.html): Công cụ tra lưu lượng, thời gian và tính dung tích bể theo Phụ lục H QCVN 10:2025/BCA
+- [Tra cấp công trình](https://www.vnsec.com.vn/kien-thuc/tra-cap-cong-trinh-tt34-2026.html): Công cụ xác định cấp công trình theo Thông tư 34/2026/TT-BXD
+- [Thiết kế tổng thể kho LPG và trạm chiết nạp](https://www.vnsec.com.vn/kien-thuc/thiet-ke-kho-lpg-tram-chiet-nap.html): Mặt bằng có khoảng cách, dòng LPG qua trạm, vùng nguy hiểm nổ, ví dụ tính nước làm mát
+- [Chữa cháy kho giá kệ cao tầng](https://www.vnsec.com.vn/kien-thuc/chua-chay-kho-gia-ke-cao-tang.html): Chọn đầu phun dưới mái hay trong giá theo TCVN 14496:2025, mặt cắt và ví dụ tính
 
 ## Dự án tiêu biểu
 
@@ -64,3 +68,7 @@ NFPA 1, NFPA 13, NFPA 72, NFPA 101, NFPA 855, NFPA 5000, QCVN 06:2022/BXD, Luậ
 - Email: info@vnsec.com.vn
 - Điện thoại: +84-24-3783 4392
 - Địa chỉ: Tầng 5, Tòa nhà VIMECO, Lô E9, Đường Phạm Hùng, Phường Yên Hòa, Hà Nội
+
+## Điều kiện sử dụng
+
+- [Miễn trừ trách nhiệm](https://www.vnsec.com.vn/mien-tru-trach-nhiem.html): Thông tin và công cụ trên website chỉ để tham khảo, không thay thế văn bản pháp luật, hồ sơ thiết kế hoặc ý kiến tư vấn cho công trình cụ thể

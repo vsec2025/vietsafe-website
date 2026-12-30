@@ -24,7 +24,8 @@ HTML tĩnh, không framework, không bước build. Trả lời người dùng b
 3. **Nội dung kỹ thuật:** trích đúng điều/khoản của tiêu chuẩn, không bịa số liệu. Không chắc thì hỏi lại người dùng.
    - Trang `tinh-toan-hut-khoi-tcvn-5687-2024.html`: **chỉ theo TCVN 5687:2024, không đưa NFPA**. Công thức theo đúng bản in chính thức (H.3, H.4, H.5, G.10–G.12); số cửa hút làm tròn chẵn, bố trí đối xứng.
 4. Không xoá bài / trang có sẵn khi chưa được người dùng đồng ý.
-5. Ảnh mới: ưu tiên `.webp`, có `alt`, dung lượng nhỏ.
+5. **Miễn trừ trách nhiệm:** mọi trang mới phải có dòng `<aside class="mtn">` ngay trước `</body>`; mọi công cụ tính / tra cứu mới phải có khung "Lưu ý khi dùng kết quả" cạnh kết quả (copy từ một trang có sẵn, đúng ngôn ngữ). Toàn văn: `mien-tru-trach-nhiem.html` và `en/mien-tru-trach-nhiem.html`; đổi nội dung thì ghi ngày áp dụng mới.
+6. Ảnh mới: ưu tiên `.webp`, có `alt`, dung lượng nhỏ.
 
 ## Thông tin công ty (dùng thống nhất)
 - Địa chỉ: Tầng 5, Tòa nhà VIMECO, Lô E9, Đường Phạm Hùng, Phường Yên Hòa, Hà Nội.

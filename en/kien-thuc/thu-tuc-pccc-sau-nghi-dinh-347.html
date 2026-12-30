@@ -105,6 +105,7 @@ footer.ft{background:var(--black);color:#ddd;padding:22px 24px;font-size:12px}fo
 <h2>Quick finder: what to file, where and when</h2>
 <p>Choose your answers. The result appears below them.</p>
 <div id="rf" class="w"><noscript>JavaScript is off in this browser. See the chart and tables below.</noscript></div>
+<!--mtt--><p style="margin:14px 0;padding:10px 14px;background:#F0F0F0;border-left:4px solid #C8102E;font-size:13px;line-height:1.6;color:#333;max-width:none"><b>Before you use the result.</b> Results are for quick reference only. Check the original texts in force before applying them to a specific project. <a href="/en/mien-tru-trach-nhiem.html" style="color:#C8102E;font-weight:600;text-decoration:underline">Disclaimer</a></p><!--/mtt-->
 <h2 id="nguong">Which works need a fire safety design appraisal</h2>
 <p>The table summarises Appendix III issued with Decree 347/2026/ND-CP. The list also applies to renovation and change of use. Reaching any one threshold is enough.</p>
 <div class="tb"><table style="min-width:560px"><thead><tr><th>Type of building</th><th>Appraisal required from</th></tr></thead><tbody>
@@ -318,5 +319,6 @@ function ask(k,q,o,h){var f=el('fieldset');f.appendChild(el('legend','',q));if(h
 function draw(){box.innerHTML='';ask('q1',D.q1,D.yn,D.q1h);if(!S.q1)return;ask('q2',D.q2,D.st);if(!S.q2)return;var k;if(S.q1==='n')k='n'+S.q2;else{var q=D.q3[S.q2];if(q){ask('q3',q[0],q[1]);if(!S.q3)return;k='y'+S.q2+S.q3}else k='y'+S.q2}
 var R=D.r[k],c=el('div','rr');c.setAttribute('role','status');c.appendChild(el('h3','',D.cap));var dl=el('dl');D.h.forEach(function(h,i){dl.appendChild(el('dt','',h));dl.appendChild(el('dd','',R[i]))});c.appendChild(dl);var b=el('button','',D.re);b.type='button';b.onclick=function(){S={};draw();box.scrollIntoView({block:'start'})};c.appendChild(b);box.appendChild(c);track(k)}
 draw()})();</script>
+<!--mt--><style>.mtn{background:#1A1A1A;color:#D9D9D9;font:400 12.5px/1.65 Montserrat,Arial,sans-serif;padding:16px 24px;text-align:left;position:relative;z-index:1}.mtn p{max-width:1120px;margin:0 auto;font-size:12.5px;color:#D9D9D9;text-align:left}.mtn b{color:#fff;font-weight:700}.mtn a{color:#fff;text-decoration:underline;white-space:nowrap}@media print{.mtn{background:#fff;color:#333;border-top:1px solid #999;padding:10px 0;break-inside:avoid}.mtn p,.mtn b,.mtn a{color:#333}}</style><aside class="mtn" aria-label="Disclaimer"><p><b>Disclaimer.</b> The information and tools on this website are for reference only. They do not replace legal texts, design documents or advice for a specific project. Users must check them before use. To the extent permitted by law, VIETSAFE E&amp;C Joint Stock Company is not liable for damage arising from users applying them on their own. <a href="/en/mien-tru-trach-nhiem.html">Read in full</a></p></aside><!--/mt-->
 </body>
 </html>
