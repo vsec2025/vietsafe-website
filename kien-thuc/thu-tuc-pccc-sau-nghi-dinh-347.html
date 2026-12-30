@@ -105,6 +105,7 @@ footer.ft{background:var(--black);color:#ddd;padding:22px 24px;font-size:12px}fo
 <h2>Tra nhanh: nộp gì, ở đâu, lúc nào</h2>
 <p>Chọn câu trả lời, kết quả hiện ngay bên dưới.</p>
 <div id="rf" class="w"><noscript>Trình duyệt đang tắt JavaScript. Xem sơ đồ và bảng bên dưới.</noscript></div>
+<!--mtt--><p style="margin:14px 0;padding:10px 14px;background:#F0F0F0;border-left:4px solid #C8102E;font-size:13px;line-height:1.6;color:#333;max-width:none"><b>Lưu ý khi dùng kết quả.</b> Kết quả chỉ để tra cứu nhanh. Cần đối chiếu văn bản gốc còn hiệu lực trước khi áp dụng cho công trình cụ thể. <a href="/mien-tru-trach-nhiem.html" style="color:#C8102E;font-weight:600;text-decoration:underline">Miễn trừ trách nhiệm</a></p><!--/mtt-->
 <h2 id="nguong">Công trình nào phải thẩm định thiết kế về PCCC</h2>
 <p>Bảng dưới tóm tắt Phụ lục III ban hành kèm Nghị định 347/2026/NĐ-CP. Danh mục áp dụng cả khi cải tạo hoặc thay đổi công năng. Đạt một trong các ngưỡng là phải thẩm định.</p>
 <div class="tb"><table style="min-width:560px"><thead><tr><th>Loại công trình</th><th>Ngưỡng phải thẩm định</th></tr></thead><tbody>
@@ -318,5 +319,6 @@ function ask(k,q,o,h){var f=el('fieldset');f.appendChild(el('legend','',q));if(h
 function draw(){box.innerHTML='';ask('q1',D.q1,D.yn,D.q1h);if(!S.q1)return;ask('q2',D.q2,D.st);if(!S.q2)return;var k;if(S.q1==='n')k='n'+S.q2;else{var q=D.q3[S.q2];if(q){ask('q3',q[0],q[1]);if(!S.q3)return;k='y'+S.q2+S.q3}else k='y'+S.q2}
 var R=D.r[k],c=el('div','rr');c.setAttribute('role','status');c.appendChild(el('h3','',D.cap));var dl=el('dl');D.h.forEach(function(h,i){dl.appendChild(el('dt','',h));dl.appendChild(el('dd','',R[i]))});c.appendChild(dl);var b=el('button','',D.re);b.type='button';b.onclick=function(){S={};draw();box.scrollIntoView({block:'start'})};c.appendChild(b);box.appendChild(c);track(k)}
 draw()})();</script>
+<!--mt--><style>.mtn{background:#1A1A1A;color:#D9D9D9;font:400 12.5px/1.65 Montserrat,Arial,sans-serif;padding:16px 24px;text-align:left;position:relative;z-index:1}.mtn p{max-width:1120px;margin:0 auto;font-size:12.5px;color:#D9D9D9;text-align:left}.mtn b{color:#fff;font-weight:700}.mtn a{color:#fff;text-decoration:underline;white-space:nowrap}@media print{.mtn{background:#fff;color:#333;border-top:1px solid #999;padding:10px 0;break-inside:avoid}.mtn p,.mtn b,.mtn a{color:#333}}</style><aside class="mtn" aria-label="Miễn trừ trách nhiệm"><p><b>Miễn trừ trách nhiệm.</b> Thông tin và công cụ trên website chỉ để tham khảo, không thay thế văn bản pháp luật, hồ sơ thiết kế hoặc ý kiến tư vấn cho công trình cụ thể. Người dùng phải kiểm tra trước khi áp dụng. Trong phạm vi pháp luật cho phép, Công ty Cổ Phần VIETSAFE E&amp;C không chịu trách nhiệm về thiệt hại phát sinh do người dùng tự áp dụng. <a href="/mien-tru-trach-nhiem.html">Xem toàn văn</a></p></aside><!--/mt-->
 </body>
 </html>

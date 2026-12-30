@@ -1,85 +1,230 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>PCCC cho Hệ thống Lưu trữ Pin BESS — Áp dụng NFPA 855 tại Việt Nam | VIETSAFE E&amp;C</title>
-<meta name="description" content="Hướng dẫn thiết kế PCCC cho hệ thống lưu trữ pin BESS theo NFPA 855: phân loại EQ, phát hiện thermal runaway, hệ thống suppression và luận chứng kỹ thuật theo Luật PCCC 55/2024."/>
-<meta name="keywords" content="PCCC BESS, NFPA 855 Việt Nam, battery energy storage fire safety, thermal runaway, hệ thống lưu trữ pin PCCC, điện mặt trời PCCC, ESS fire protection"/>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>PCCC cho BESS: bốn lớp bảo vệ và NFPA 855:2026 | VIETSAFE E&amp;C</title>
+<meta name="description" content="Bốn lớp bảo vệ cho trạm lưu trữ pin lithium-ion, sơ đồ ứng phó từ phát hiện khí đến làm mát, điểm mới NFPA 855:2026 và cách áp dụng tại Việt Nam."/>
+<meta name="keywords" content="PCCC BESS, NFPA 855:2026, UL 9540A, lưu trữ năng lượng, pin lithium-ion, thermal runaway, phát hiện khí sớm"/>
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"/>
 <meta name="author" content="VIETSAFE E&amp;C"/>
-<meta property="og:title" content="PCCC cho Hệ thống Lưu trữ Pin BESS — Áp dụng NFPA 855 tại Việt Nam — VIETSAFE E&amp;C"/>
-<meta property="og:description" content="Hướng dẫn thiết kế PCCC cho hệ thống lưu trữ pin BESS theo NFPA 855: phân loại EQ, phát hiện thermal runaway, hệ thống suppression và luận chứng kỹ thuật theo Luật PCCC 55/2024."/>
+<meta property="og:title" content="PCCC cho BESS: bốn lớp bảo vệ và NFPA 855:2026 | VIETSAFE E&amp;C"/>
+<meta property="og:description" content="Bốn lớp bảo vệ cho trạm lưu trữ pin lithium-ion, sơ đồ ứng phó từ phát hiện khí đến làm mát, điểm mới NFPA 855:2026 và cách áp dụng tại Việt Nam."/>
 <meta property="og:type" content="article"/>
 <meta property="og:url" content="https://www.vnsec.com.vn/kien-thuc/pccc-bess-nfpa-855.html"/>
 <meta property="og:image" content="https://www.vnsec.com.vn/01-hero.jpg"/>
+<meta property="og:locale" content="vi_VN"/>
 <meta property="article:published_time" content="2026-06-11T00:00:00+07:00"/>
-<meta property="article:author" content="VIETSAFE E&C"/>
-<meta property="article:section" content="Kiến thức PCCC"/>
+<meta property="article:modified_time" content="2026-12-30T00:00:00+07:00"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:site" content="@vietsafevn"/>
-<meta name="twitter:title" content="PCCC cho Hệ thống Lưu trữ Pin BESS — Áp dụng NFPA 855 tại Việt Nam — VIETSAFE E&amp;C"/>
-<meta name="twitter:description" content="Hướng dẫn thiết kế PCCC cho hệ thống lưu trữ pin BESS theo NFPA 855: phân loại EQ, phát hiện thermal runaway, hệ thống suppression và luận chứng kỹ thuật theo Luật PCCC 55/2024."/>
+<meta name="twitter:title" content="PCCC cho BESS: bốn lớp bảo vệ và NFPA 855:2026 | VIETSAFE E&amp;C"/>
+<meta name="twitter:description" content="Bốn lớp bảo vệ cho trạm lưu trữ pin lithium-ion, sơ đồ ứng phó từ phát hiện khí đến làm mát, điểm mới NFPA 855:2026 và cách áp dụng tại Việt Nam."/>
 <meta name="twitter:image" content="https://www.vnsec.com.vn/01-hero.jpg"/>
-<link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/pccc-bess-nfpa-855.html"/>
-<link rel="alternate" hreflang="x-default" href="https://www.vnsec.com.vn/kien-thuc/pccc-bess-nfpa-855.html"/>
 <link rel="canonical" href="https://www.vnsec.com.vn/kien-thuc/pccc-bess-nfpa-855.html"/>
+<link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/pccc-bess-nfpa-855.html"/>
+<link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/pccc-bess-nfpa-855.html"/>
+<link rel="alternate" hreflang="x-default" href="https://www.vnsec.com.vn/kien-thuc/pccc-bess-nfpa-855.html"/>
 <link rel="sitemap" type="application/xml" href="/sitemap.xml"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;display=swap" media="print" onload="this.media='all'"/>
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;display=swap"/></noscript>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"PCCC cho Hệ thống Lưu trữ Pin BESS — Áp dụng NFPA 855 tại Việt Nam","author":{"@type":"Organization","name":"VIETSAFE E&C","url":"https://www.vnsec.com.vn/"},"publisher":{"@type":"Organization","name":"VIETSAFE E&C"},"datePublished":"2026-06-11","url":"https://www.vnsec.com.vn/kien-thuc/pccc-bess-nfpa-855.html","inLanguage":"vi"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://www.vnsec.com.vn/"},{"@type":"ListItem","position":2,"name":"Kiến thức","item":"https://www.vnsec.com.vn/kien-thuc/"},{"@type":"ListItem","position":3,"name":"PCCC BESS & NFPA 855","item":"https://www.vnsec.com.vn/kien-thuc/pccc-bess-nfpa-855.html"}]}]}</script>
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}:root{--red:#C8102E;--dark:#1a1a1a;--text:#333}body{font-family:'Montserrat',sans-serif;color:var(--text);background:#fff;line-height:1.7}a{color:var(--red)}.site-header{background:var(--dark);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}.logo{color:#fff;text-decoration:none;font-weight:800;font-size:1.1rem}.logo span{color:var(--red)}.nav-links{display:flex;gap:1.5rem;list-style:none}.nav-links a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:0.82rem;font-weight:500}.nav-links a:hover{color:#fff}.btn-cta{background:var(--red);color:#fff;padding:0.55rem 1.2rem;border-radius:6px;text-decoration:none;font-size:0.82rem;font-weight:700}.bc-bar{background:#1a1a1a;padding:0.6rem 2rem}.bc{font-size:0.78rem;color:rgba(255,255,255,0.5);max-width:860px;margin:0 auto}.bc a{color:rgba(255,255,255,0.5);text-decoration:none}.hero{background:linear-gradient(135deg,#1a1a1a,#2d0a13);color:#fff;padding:3.5rem 2rem 3rem;text-align:center}.cat-badge{display:inline-block;background:rgba(200,16,46,0.25);border:1px solid var(--red);color:var(--red);font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.2rem 0.8rem;border-radius:20px;margin-bottom:1rem}.ameta{font-size:0.75rem;color:rgba(255,255,255,0.5);display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}.hero h1{font-size:clamp(1.4rem,3vw,2.2rem);font-weight:800;line-height:1.25;max-width:800px;margin:0 auto 0.6rem}.hero .sub{font-size:0.83rem;color:rgba(255,255,255,0.55);font-style:italic}.abox{background:#fff8f8;border-left:4px solid var(--red);padding:1.25rem 1.75rem;border-radius:0 8px 8px 0;margin:2rem 0}.abox p{font-size:0.93rem;line-height:1.8;color:#444}.abody{max-width:860px;margin:0 auto;padding:3rem 2rem}.abody h2{font-size:1.2rem;font-weight:800;color:var(--dark);margin:2.5rem 0 1rem;padding-bottom:0.4rem;border-bottom:2px solid var(--red)}.abody h3{font-size:0.97rem;font-weight:700;color:var(--dark);margin:1.8rem 0 0.6rem}.abody p{margin-bottom:1rem;font-size:0.92rem;color:#444;line-height:1.8}.abody ul,.abody ol{padding-left:1.4rem;margin-bottom:1rem}.abody li{font-size:0.9rem;color:#444;line-height:1.7;margin-bottom:0.3rem}.ibox{background:#f5f5f5;border-radius:8px;padding:1.25rem 1.5rem;margin:1.5rem 0}.ibox strong{display:block;margin-bottom:0.4rem;color:var(--dark);font-size:0.82rem;text-transform:uppercase;letter-spacing:0.08em}.ctb{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:0.84rem}.ctb th{background:var(--red);color:#fff;padding:0.7rem 1rem;text-align:left;font-weight:700}.ctb td{padding:0.65rem 1rem;border-bottom:1px solid #e8e8e8;vertical-align:top}.ctb tr:nth-child(even) td{background:#fafafa}.fqs{margin-top:2.5rem}.fqi{border-bottom:1px solid #e8e8e8;padding:1.25rem 0}.fqq{font-size:0.92rem;font-weight:700;color:var(--dark);margin-bottom:0.6rem}.fqq::before{content:"Q ";color:var(--red);font-weight:800}.fqa{font-size:0.87rem;color:#555;line-height:1.8}.ctabox{background:var(--red);color:#fff;border-radius:12px;padding:2rem;text-align:center;margin:3rem 0}.ctabox h3{font-size:1.1rem;font-weight:800;margin-bottom:0.5rem}.ctabox p{font-size:0.87rem;opacity:0.9;margin-bottom:1.2rem}.btnw{background:#fff;color:var(--red);padding:0.65rem 1.8rem;border-radius:6px;text-decoration:none;font-weight:700;font-size:0.87rem}.trow{display:flex;flex-wrap:wrap;gap:0.4rem;margin:1.5rem 0}.tag{background:#f0f0f0;color:#555;font-size:0.72rem;font-weight:600;padding:0.2rem 0.65rem;border-radius:4px}.sfooter{background:#111;color:rgba(255,255,255,0.5);padding:2rem;text-align:center;font-size:0.8rem}.sfooter a{color:rgba(255,255,255,0.5)}@media(max-width:768px){.nav-links{display:none}.abody{padding:2rem 1.25rem}}.abody .ctabox h3,.abody .ctabox p{color:#fff}@media(max-width:768px){.ctb{display:block;overflow-x:auto}}
-</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"PCCC cho trạm lưu trữ pin (BESS): bốn lớp bảo vệ","description":"Bốn lớp bảo vệ cho trạm lưu trữ pin lithium-ion, sơ đồ ứng phó từ phát hiện khí đến làm mát, điểm mới NFPA 855:2026 và cách áp dụng tại Việt Nam.","author":{"@type":"Organization","name":"VIETSAFE E&C","url":"https://www.vnsec.com.vn/"},"publisher":{"@type":"Organization","name":"VIETSAFE E&C","logo":{"@type":"ImageObject","url":"https://www.vnsec.com.vn/vnsec_logo.png"}},"image":"https://www.vnsec.com.vn/01-hero.jpg","datePublished":"2026-06-11","dateModified":"2026-12-30","url":"https://www.vnsec.com.vn/kien-thuc/pccc-bess-nfpa-855.html","inLanguage":"vi"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://www.vnsec.com.vn/"},{"@type":"ListItem","position":2,"name":"Kiến thức","item":"https://www.vnsec.com.vn/kien-thuc/"},{"@type":"ListItem","position":3,"name":"PCCC cho BESS","item":"https://www.vnsec.com.vn/kien-thuc/pccc-bess-nfpa-855.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Lắp hệ thống khí chữa cháy cho container pin đã đủ chưa?","acceptedAnswer":{"@type":"Answer","text":"Chưa. Khí sạch dập được ngọn lửa nhưng không làm mát sâu và không ngăn pin sinh khí cháy. Cần thêm giải pháp chống nổ và nước làm mát."}},{"@type":"Question","name":"Khoảng cách giữa các container pin lấy bao nhiêu?","acceptedAnswer":{"@type":"Answer","text":"Lấy theo tiêu chuẩn áp dụng của dự án và kết quả thử cháy quy mô lớn của đúng sản phẩm. Không nên dùng một con số chung cho mọi loại pin."}},{"@type":"Question","name":"Pin LFP có cần các lớp bảo vệ này không?","acceptedAnswer":{"@type":"Answer","text":"Có. Pin LFP thường ổn định nhiệt hơn nhưng khi hỏng vẫn sinh khí cháy, nên lớp kiểm soát khí vẫn cần thiết."}}]}]}</script>
 <!-- Google Analytics GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6KWXGHR56C"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-6KWXGHR56C');
-</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6KWXGHR56C');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&amp;display=swap"/>
+<style>
+:root{--red:#C8102E;--dark:#333;--pale:#F0F0F0;--cap:#666;--black:#1A1A1A}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;color:var(--dark);background:#fff;line-height:1.65;font-size:15px}
+a{color:var(--red)}
+.site-header{background:#1a1a1a;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.site-header .logo{color:#fff;text-decoration:none;font-weight:800;font-size:1.1rem}.site-header .logo span{color:var(--red)}
+.nav-links{display:flex;gap:1.5rem;list-style:none;margin:0;padding:0}
+.nav-links a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.82rem;font-weight:500}.nav-links a:hover,.nav-links a.active{color:#fff}
+.sh-right{display:flex;align-items:center;gap:12px}
+.lang-link{display:inline-block;border:1px solid rgba(255,255,255,.35);border-radius:3px;padding:4px 10px;font-size:11px;font-weight:700;color:rgba(255,255,255,.8);text-decoration:none}.lang-link:hover{border-color:#fff;color:#fff}
+.btn-cta{background:var(--red);color:#fff;padding:.55rem 1.2rem;border-radius:6px;text-decoration:none;font-size:.82rem;font-weight:700}
+.bc-bar{background:#1a1a1a;padding:.6rem 2rem;border-top:1px solid #333}.bc{font-size:.78rem;color:rgba(255,255,255,.6)}.bc a{color:rgba(255,255,255,.6);text-decoration:none}.bc a:hover{color:#fff}
+.hero{background:var(--red);color:#fff;padding:36px 24px 30px}.hero>div{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:12.5px;font-weight:600;margin-bottom:8px;opacity:.95}
+.hero h1{font-size:clamp(21px,3.2vw,30px);font-weight:700;text-transform:uppercase;line-height:1.3;margin:0 0 12px;max-width:900px}
+.hero p{margin:0;max-width:800px;font-size:15px}
+.meta-bar{background:var(--black);color:#fff;padding:11px 24px;font-size:12.5px}.meta-bar>div{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 24px}
+main{max-width:1168px;margin:0 auto;padding:32px 24px 56px}
+main>*{max-width:820px}main>.w,main>.sl{max-width:none}
+.lead{font-size:16px;color:var(--black);border-left:4px solid var(--red);padding:12px 20px;background:var(--pale);margin:0 0 30px}
+h2{font-size:20px;font-weight:700;color:var(--black);border-bottom:2px solid var(--red);padding-bottom:8px;margin:44px 0 16px;scroll-margin-top:70px}
+h3{font-size:15.5px;font-weight:700;color:var(--black);margin:22px 0 8px}
+p{margin:0 0 12px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin-bottom:6px}
+.box{background:var(--pale);border-left:4px solid var(--red);padding:14px 18px;margin:18px 0;font-size:14px}.box b.t{display:block;color:var(--black);margin-bottom:4px}
+.tb{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--red);color:#fff;text-align:left;padding:9px 12px;font-weight:600;vertical-align:bottom}td{padding:9px 12px;border-bottom:1px solid #ddd;vertical-align:top}tbody tr:nth-child(even) td{background:var(--pale)}
+td.c,th.c{text-align:center}
+.sl{margin:22px 0 26px}.sl figcaption{font-size:14px;margin-bottom:8px;color:var(--black)}.sl-box{overflow-x:auto;border:1px solid #d9d9d9;background:#fff;-webkit-overflow-scrolling:touch}.sl-box svg{display:block;margin:0 auto;flex:none}
+.swipe{display:none;font-size:12.5px;color:var(--cap);margin:0 0 6px}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12.5px;color:var(--cap);margin-top:10px}.lgd span{display:inline-flex;align-items:center;gap:7px}.lgd i{width:16px;height:13px;border-radius:3px;display:inline-block}.lgd i.ln{height:0;width:24px;border-top:2px solid #333;border-radius:0}.lgd i.rt{border-top:2px dashed #C8102E}
+.fq{border-bottom:1px solid #ddd;padding:14px 0}.fq summary{font-weight:700;color:var(--black);cursor:pointer}.fq p{margin:10px 0 0}
+.cta{background:var(--red);color:#fff;padding:26px 28px;margin-top:40px}.cta h2{color:#fff;border:0;margin:0 0 6px;padding:0}.cta p{margin:0 0 16px}.cta a{display:inline-block;background:#fff;color:var(--red);font-weight:700;text-decoration:none;padding:10px 22px;border-radius:6px}
+.src{font-size:12.5px;color:var(--cap);border-top:1px solid #ccc;padding-top:14px;margin-top:34px}.src ul{margin:6px 0 10px}
+.rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.rel a{border:1px solid #d9d9d9;border-top:3px solid var(--red);padding:12px 14px;color:var(--black);font-weight:600;text-decoration:none;font-size:14px}.rel a:hover{background:var(--pale)}
+button,.btn{font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--red);background:#fff;color:var(--red);border-radius:6px;padding:9px 16px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-block}button.on,button.pri,.btn.pri{background:var(--red);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,.sl-box:focus-visible{outline:3px solid #1A1A1A;outline-offset:2px}
+footer.ft{background:var(--black);color:#ddd;padding:22px 24px;font-size:12px}footer.ft>div{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}footer.ft b{color:#fff;font-size:13px}footer.ft .r{text-align:right}
+@media(max-width:1130px){.swipe{display:block}}
+@media(max-width:768px){.nav-links{display:none}.site-header{padding:.8rem 1rem}.btn-cta{white-space:nowrap;padding:.5rem .8rem;font-size:.75rem}.bc-bar{padding:.6rem 1rem}main{padding:24px 16px 44px}.hero{padding:26px 16px 22px}.meta-bar{padding:10px 16px}footer.ft .r{text-align:left}}
+@media print{.site-header,.bc-bar,.cta,.rel,.swipe,button,.btn{display:none!important}.hero{padding:16px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{padding:12px 0;max-width:none}main>*{max-width:none}.sl-box{overflow:visible;border:0}.sl-box svg{width:100%;height:auto}h2{break-after:avoid}tr,.fq{break-inside:avoid}}
+</style>
 </head>
 <body>
-<header class="site-header"><a href="/" class="logo">VIETSAFE<span>E&amp;C</span></a><nav><ul class="nav-links"><li><a href="/">Trang chủ</a></li><li><a href="/#services">Dịch vụ</a></li><li><a href="/pbd.html">PBD</a></li><li><a href="/kien-thuc/" class="active">Kiến thức</a></li><li><a href="/#contact">Liên hệ</a></li></ul></nav>
-<a href="/en/kien-thuc/pccc-bess-nfpa-855.html" class="lang-link">EN</a>
-<a href="/#contact" class="btn-cta">Yêu cầu tư vấn</a></header>
-<div class="bc-bar"><nav class="bc"><a href="/">Trang chủ</a> › <a href="/kien-thuc/">Kiến thức</a> › <span style="color:rgba(255,255,255,0.8)">PCCC BESS & NFPA 855</span></nav></div>
-<header class="hero"><div class="cat-badge">Kỹ thuật & Tiêu chuẩn</div><div class="ameta" style="margin-top:0.75rem"><span>📅 11/06/2026</span><span>⏱ 8 phút đọc</span><span>✍️ VIETSAFE E&amp;C</span></div><h1>PCCC cho Hệ thống Lưu trữ Pin BESS — Áp dụng NFPA 855 tại Việt Nam</h1>
-<p class="sub">Fire Safety for BESS — NFPA 855 Application in Vietnam</p></header>
-<main class="abody"><div class="abox"><p><strong>PCCC cho hệ thống lưu trữ pin BESS (Battery Energy Storage System)</strong> áp dụng tiêu chuẩn NFPA 855 kết hợp QCVN 01:2021/BCA. BESS là công trình đặc thù vì nguy cơ cháy pin lithium-ion (thermal runaway) khác hoàn toàn với cháy thông thường — yêu cầu hệ thống phát hiện nhiệt sớm, suppression chuyên dụng, và quy trình chữa cháy riêng.</p></div>
-<div class="trow"><span class="tag">NFPA 855</span><span class="tag">BESS Fire Safety</span><span class="tag">Thermal Runaway</span><span class="tag">QCVN 01</span><span class="tag">Lithium-ion</span><span class="tag">ESS</span></div>
-<h2>1. Tại sao BESS cần giải pháp PCCC riêng?</h2>
-<p>Hệ thống lưu trữ pin BESS đang bùng nổ tại Việt Nam theo làn sóng năng lượng tái tạo. Tuy nhiên, hầu hết QCVN hiện hành <strong>không có điều khoản cụ thể</strong> cho nguy cơ cháy pin lithium-ion. Điểm nguy hiểm nhất là hiện tượng <strong>thermal runaway</strong>: một tế bào pin quá nhiệt kích hoạt tế bào kế cận, tạo chuỗi phản ứng khó dập tắt, giải phóng khí độc HF và CO ngay cả khi không có ngọn lửa nhìn thấy.</p>
-<div class="ibox"><strong>📌 Thực tế sự cố</strong><p style="font-size:0.85rem;margin:0;color:#555">Nhiều vụ cháy BESS lớn (Arizona 2019, Liverpool 2021) cho thấy sprinkler thông thường không đủ kiểm soát thermal runaway — cần phát hiện nhiệt sớm và làm mát kéo dài sau sự cố.</p></div>
-<h2>2. Tiêu chuẩn áp dụng cho PCCC BESS tại Việt Nam</h2>
-<table class="ctb"><thead><tr><th>Tiêu chuẩn</th><th>Nội dung</th><th>Loại BESS</th></tr></thead><tbody>
-<tr><td><strong>NFPA 855 (2023)</strong></td><td>Yêu cầu lắp đặt ESS tĩnh: phân khoang, ventilation, suppression, emergency response</td><td>Tất cả</td></tr>
-<tr><td><strong>NFPA 13</strong></td><td>Hệ thống sprinkler tự động — mật độ phun cho buồng BESS</td><td>Container/indoor</td></tr>
-<tr><td><strong>NFPA 72</strong></td><td>Hệ thống báo cháy và early-warning detection</td><td>Tất cả</td></tr>
-<tr><td><strong>UL 9540A</strong></td><td>Test method cho thermal runaway fire propagation</td><td>Lithium-ion</td></tr>
-<tr><td><strong>QCVN 01:2021/BCA</strong></td><td>Yêu cầu PCCC cơ bản theo pháp luật Việt Nam</td><td>Tất cả</td></tr>
-</tbody></table>
-<h2>3. Yêu cầu thiết kế theo NFPA 855</h2>
-<h3>3.1 Phân loại và giới hạn năng lượng (EQ)</h3>
-<ul><li><strong>EQ ≤ 20 kWh/buồng:</strong> miễn giảm — áp dụng hộ gia đình</li><li><strong>EQ 20–600 kWh:</strong> phân khoang, ventilation, detection và suppression theo Chương 12</li><li><strong>EQ &gt; 600 kWh:</strong> yêu cầu luận chứng kỹ thuật và phân tích rủi ro</li></ul>
-<h3>3.2 Phát hiện cháy sớm — 3 lớp</h3>
-<ul><li>Cảm biến nhiệt tế bào (cell-level thermal monitoring) — tích hợp trong BMS</li><li>Phát hiện khí: CO, H₂, HF — nhận biết thermal runaway từ sớm</li><li>Báo khói/nhiệt thông thường (NFPA 72) — lớp cuối cùng</li></ul>
-<h3>3.3 Hệ thống suppression</h3>
-<ul><li><strong>Nước phun sương (water mist):</strong> làm mát hiệu quả — phổ biến nhất</li><li><strong>Khí sạch (CO₂, FK-5-1-12):</strong> cho buồng kín nhỏ</li><li><strong>Sprinkler ESFR/CMSA:</strong> cho kho BESS lớn theo NFPA 13 + NFPA 855</li></ul>
-<h2>4. Thủ tục PCCC theo Luật PCCC 55/2024</h2>
-<p>Theo các bản tin gần đây, thủ tục PCCC đang được điều chỉnh theo hướng đơn giản hóa và tăng cường hậu kiểm. Trong bối cảnh đó, đối với dự án BESS, chủ đầu tư thường được khuyến nghị: (1) xây dựng hồ sơ PCCC tham chiếu NFPA 855 và QCVN liên quan; (2) lập luận chứng kỹ thuật so sánh với QCVN; (3) chuẩn bị hồ sơ để xuất trình khi cơ quan chức năng yêu cầu; (4) có kế hoạch kiểm tra định kỳ và ứng cứu khẩn cấp chuyên biệt. Quy định và thời điểm áp dụng cụ thể đề nghị tham khảo văn bản pháp luật hiện hành.</p>
-<div class="fqs" itemscope itemtype="https://schema.org/FAQPage">
+<header class="site-header">
+  <a href="/" class="logo">VIETSAFE<span>E&amp;C</span></a>
+  <nav><ul class="nav-links">
+    <li><a href="/">Trang chủ</a></li><li><a href="/#services">Dịch vụ</a></li><li><a href="/pbd.html">PBD</a></li><li><a href="/kien-thuc/" class="active">Kiến thức</a></li><li><a href="/#contact">Liên hệ</a></li>
+  </ul></nav>
+  <div class="sh-right">
+    <a href="/en/kien-thuc/pccc-bess-nfpa-855.html" class="lang-link" hreflang="en">EN</a>
+    <a href="/#contact" class="btn-cta">Yêu cầu tư vấn</a>
+  </div>
+</header>
+<div class="bc-bar"><nav class="bc"><a href="/">Trang chủ</a> › <a href="/kien-thuc/">Kiến thức</a> › <span style="color:rgba(255,255,255,.85)">PCCC cho BESS</span></nav></div>
+<div class="hero"><div>
+  <div class="eyebrow">Kiến thức · Bài kỹ thuật</div>
+  <h1>PCCC cho trạm lưu trữ pin (BESS): bốn lớp bảo vệ</h1>
+  <p>Phát hiện sớm, chặn lan, kiểm soát khí cháy nổ và làm mát, trình bày theo diễn biến sự cố.</p>
+</div></div>
+<div class="meta-bar"><div><span>Cập nhật 30/12/2026</span><span>Tham chiếu: NFPA 855:2026, UL 9540A, QCVN 10:2025/BCA</span></div></div>
+<main>
+<p class="lead">Pin lithium-ion có thể tự sinh nhiệt và sinh khí cháy ngay cả khi đã ngắt điện. Vì vậy trạm lưu trữ năng lượng (BESS) không thể chỉ dựa vào đầu báo khói và bình khí. An toàn đến từ bốn lớp nối tiếp nhau: phát hiện sớm, chặn lan, kiểm soát khí, làm mát.</p>
+<h2>Bốn lớp bảo vệ</h2>
+<figure class="sl"><figcaption><b>Sơ đồ 1.</b> Mỗi lớp có tác dụng ở một giai đoạn. Lớp trước không giữ được thì lớp sau phải sẵn sàng.</figcaption><p class="swipe">Vuốt ngang để xem toàn bộ sơ đồ →</p><div class="sl-box" tabindex="0"><svg viewBox="0 0 1060 452" width="1060" height="452" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tl-t" font-family="Montserrat,Arial,sans-serif"><title id="tl-t">Bốn lớp bảo vệ theo diễn biến sự cố pin</title><defs><marker id="ta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs><rect width="1060" height="452" fill="#fff"/><rect x="190" y="0" width="210" height="418" fill="#F7F7F7"/><rect x="190" y="0" width="210" height="40" fill="#1A1A1A"/><text x="295.0" y="25" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Bất thường</text><rect x="400" y="0" width="210" height="418" fill="#fff"/><rect x="400" y="0" width="210" height="40" fill="#1A1A1A"/><text x="505.0" y="25" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Thoát khí</text><rect x="610" y="0" width="210" height="418" fill="#F7F7F7"/><rect x="610" y="0" width="210" height="40" fill="#1A1A1A"/><text x="715.0" y="25" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Mất kiểm soát nhiệt</text><rect x="820" y="0" width="210" height="418" fill="#fff"/><rect x="820" y="0" width="210" height="40" fill="#1A1A1A"/><text x="925.0" y="25" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Lan truyền, cháy nổ</text><rect x="0" y="0" width="190" height="40" fill="#1A1A1A"/><text x="95" y="25" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Diễn biến</text><text x="14" y="98" text-anchor="start" font-size="12.5" font-weight="700" fill="#1A1A1A">Nhiệt độ tế bào</text><text x="14" y="116" text-anchor="start" font-size="11" font-weight="400" fill="#666">(minh họa)</text><path d="M190 146C330 144 400 138 520 124C610 113 650 104 700 66C716 55 730 54 760 56C860 62 940 66 1022 70" fill="none" stroke="#C8102E" stroke-width="3"/><line x1="190" y1="156" x2="1030" y2="156" stroke="#ccc"/><text x="14" y="190" text-anchor="start" font-size="12.5" font-weight="700" fill="#C8102E">Lớp 1</text><text x="14" y="207" text-anchor="start" font-size="11.5" font-weight="500" fill="#333333">BMS, phát hiện khí sớm</text><rect x="190" y="176" width="510" height="38" rx="5" fill="#C8102E"/><text x="445.0" y="199" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">Phát hiện và ngắt điện</text><line x1="0" y1="225" x2="1030" y2="225" stroke="#ddd"/><text x="14" y="252" text-anchor="start" font-size="12.5" font-weight="700" fill="#C8102E">Lớp 2</text><text x="14" y="269" text-anchor="start" font-size="11.5" font-weight="500" fill="#333333">Chặn lan giữa các tế bào</text><rect x="610" y="238" width="420" height="38" rx="5" fill="#595959"/><text x="820.0" y="261" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">Vách, khe hở, vật liệu cách nhiệt trong khối pin</text><line x1="0" y1="287" x2="1030" y2="287" stroke="#ddd"/><text x="14" y="314" text-anchor="start" font-size="12.5" font-weight="700" fill="#C8102E">Lớp 3</text><text x="14" y="331" text-anchor="start" font-size="11.5" font-weight="500" fill="#333333">Kiểm soát khí cháy nổ</text><rect x="430" y="300" width="600" height="38" rx="5" fill="#C8102E"/><text x="730.0" y="323" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">Thông gió giữ nồng độ thấp, cửa xả nổ</text><line x1="0" y1="349" x2="1030" y2="349" stroke="#ddd"/><text x="14" y="376" text-anchor="start" font-size="12.5" font-weight="700" fill="#C8102E">Lớp 4</text><text x="14" y="393" text-anchor="start" font-size="11.5" font-weight="500" fill="#333333">Làm mát, khoảng cách</text><rect x="700" y="362" width="330" height="38" rx="5" fill="#595959"/><text x="865.0" y="385" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">Nước, khoảng cách, đội chữa cháy</text><line x1="0" y1="411" x2="1030" y2="411" stroke="#ddd"/><line x1="190" y1="430" x2="1028" y2="430" stroke="#333333" stroke-width="1.5" marker-end="url(#ta)"/><text x="610" y="447" text-anchor="middle" font-size="11.5" font-weight="600" fill="#333333">Thời gian (không theo tỷ lệ)</text></svg></div></figure>
+<div class="tb"><table><thead><tr><th>Lớp</th><th>Việc của thiết kế</th><th>Câu hỏi cần có câu trả lời</th></tr></thead><tbody><tr><td><b>1.</b> Phát hiện sớm</td><td>Hệ thống quản lý pin (BMS) đo nhiệt độ, điện áp; đầu báo khí; tự động ngắt sạc, xả</td><td>Tín hiệu nào ngắt điện, trong bao lâu?</td></tr><tr><td><b>2.</b> Chặn lan truyền</td><td>Chọn sản phẩm có kết quả thử lan truyền nhiệt theo UL 9540A</td><td>Thử ở cấp nào: tế bào, mô-đun, khối, hay toàn hệ thống?</td></tr><tr><td><b>3.</b> Kiểm soát khí cháy nổ</td><td>Thông gió giữ khí dưới 25 % giới hạn cháy dưới (NFPA 69) hoặc cửa xả nổ (NFPA 68)</td><td>Quạt có chạy được khi đã cắt điện chính?</td></tr><tr><td><b>4.</b> Làm mát và khoảng cách</td><td>Nước làm mát, khoảng cách giữa các khối, đường xe chữa cháy, thu gom nước nhiễm bẩn</td><td>Một khối cháy hết thì khối bên cạnh có cháy theo không?</td></tr></tbody></table></div>
+<h2>Trình tự ứng phó</h2>
+<figure class="sl"><figcaption><b>Sơ đồ 2.</b> Từ dấu hiệu đầu tiên đến khi tháo khối pin hỏng. Mỗi cột là một bộ phận.</figcaption><p class="swipe">Vuốt ngang để xem toàn bộ sơ đồ →</p><div class="sl-box" tabindex="0"><svg viewBox="0 0 1044 653" width="1044" height="653" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="kx-t" font-family="Montserrat,Arial,sans-serif">
+<title id="kx-t">Trình tự ứng phó khi một tế bào pin gặp sự cố</title>
+<defs><marker id="kxk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker><marker id="kxr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C8102E"/></marker></defs>
+<rect width="1044" height="653" fill="#fff"/>
+<rect x="44" y="0" width="200" height="54" fill="#1A1A1A"/>
+<text x="144.0" y="31.5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Pin và BMS</text>
+<rect x="244" y="54" width="200" height="599" fill="#F7F7F7"/>
+<rect x="244" y="0" width="200" height="54" fill="#1A1A1A"/>
+<text x="344.0" y="31.5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Đầu báo khí, khói, nhiệt</text>
+<rect x="444" y="0" width="200" height="54" fill="#1A1A1A"/>
+<text x="544.0" y="31.5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Tủ điều khiển báo cháy</text>
+<rect x="644" y="54" width="200" height="599" fill="#F7F7F7"/>
+<rect x="644" y="0" width="200" height="54" fill="#1A1A1A"/>
+<text x="744.0" y="31.5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Thông gió, bộ biến đổi điện</text>
+<rect x="844" y="0" width="200" height="54" fill="#1A1A1A"/>
+<text x="944.0" y="31.5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Người vận hành, chữa cháy</text>
+<rect x="0" y="0" width="44" height="54" fill="#1A1A1A"/>
+<rect x="0" y="55.0" width="44" height="92.0" fill="#C8102E"/>
+<text transform="translate(26.0 101.0) rotate(-90)" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">Dấu hiệu sớm</text>
+<rect x="0" y="149.0" width="44" height="92.0" fill="#C8102E"/>
+<text transform="translate(26.0 195.0) rotate(-90)" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">Lớp 1. Cô lập</text>
+<line x1="44" y1="148.0" x2="1044" y2="148.0" stroke="#C8102E" stroke-width="1" stroke-dasharray="2 4"/>
+<rect x="0" y="243.0" width="44" height="116.0" fill="#C8102E"/>
+<text transform="translate(26.0 301.0) rotate(-90)" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">Theo dõi</text>
+<line x1="44" y1="242.0" x2="1044" y2="242.0" stroke="#C8102E" stroke-width="1" stroke-dasharray="2 4"/>
+<rect x="0" y="361.0" width="44" height="77.0" fill="#C8102E"/>
+<text transform="translate(19.0 399.5) rotate(-90)" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">Lớp 3. Khí</text>
+<text transform="translate(33.0 399.5) rotate(-90)" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">cháy</text>
+<line x1="44" y1="360.0" x2="1044" y2="360.0" stroke="#C8102E" stroke-width="1" stroke-dasharray="2 4"/>
+<rect x="0" y="440.0" width="44" height="116.0" fill="#C8102E"/>
+<text transform="translate(26.0 498.0) rotate(-90)" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">Lớp 4. Làm mát</text>
+<line x1="44" y1="439.0" x2="1044" y2="439.0" stroke="#C8102E" stroke-width="1" stroke-dasharray="2 4"/>
+<rect x="0" y="558.0" width="44" height="92.0" fill="#C8102E"/>
+<text transform="translate(26.0 604.0) rotate(-90)" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">Sau sự cố</text>
+<line x1="44" y1="557.0" x2="1044" y2="557.0" stroke="#C8102E" stroke-width="1" stroke-dasharray="2 4"/>
+<line x1="244" y1="54" x2="244" y2="653" stroke="#D9D9D9"/>
+<line x1="444" y1="54" x2="444" y2="653" stroke="#D9D9D9"/>
+<line x1="644" y1="54" x2="644" y2="653" stroke="#D9D9D9"/>
+<line x1="844" y1="54" x2="844" y2="653" stroke="#D9D9D9"/>
+<polyline points="144.0,126.0 144.0,177.5" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#kxk)"/>
+<polyline points="344.0,126.0 344.0,153.0 514.0,153.0 514.0,170.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#kxk)"/>
+<polyline points="633.0,195.0 655.0,195.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#kxk)"/>
+<polyline points="514.0,220.0 514.0,247.0 344.0,247.0 344.0,264.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#kxk)"/>
+<polyline points="744.0,212.5 744.0,247.0 944.0,247.0 944.0,276.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#kxk)"/>
+<polyline points="344.0,338.0 344.0,365.0 544.0,365.0 544.0,382.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#kxk)"/>
+<polyline points="633.0,399.5 655.0,399.5" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#kxk)"/>
+<polyline points="744.0,417.0 744.0,444.0 344.0,444.0 344.0,461.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#kxk)"/>
+<polyline points="418.0,498.0 855.0,498.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#kxk)"/>
+<polyline points="944.0,523.0 944.0,579.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#kxk)"/>
+<polyline points="855.0,604.0 233.0,604.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#kxk)"/>
+<rect x="55.0" y="76.0" width="178" height="50" rx="5" fill="#fff" stroke="#C8102E" stroke-width="1.4"/>
+<text x="144.0" y="97.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">Nhiệt độ hoặc điện áp tế</text>
+<text x="144.0" y="112.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">bào bất thường</text>
+<circle cx="56.0" cy="77.0" r="9.5" fill="#1A1A1A"/><text x="56.0" y="80.8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">1</text>
+<rect x="255.0" y="76.0" width="178" height="50" rx="5" fill="#fff" stroke="#C8102E" stroke-width="1.4"/>
+<text x="344.0" y="97.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">Phát hiện khí thoát ra từ</text>
+<text x="344.0" y="112.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">pin</text>
+<circle cx="256.0" cy="77.0" r="9.5" fill="#1A1A1A"/><text x="256.0" y="80.8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">2</text>
+<rect x="55.0" y="177.5" width="178" height="35" rx="5" fill="#C8102E" stroke="#C8102E" stroke-width="1.4"/>
+<text x="144.0" y="199.0" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">BMS ngắt sạc, xả</text>
+<circle cx="56.0" cy="178.5" r="9.5" fill="#1A1A1A"/><text x="56.0" y="182.3" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">3</text>
+<rect x="455.0" y="170.0" width="178" height="50" rx="5" fill="#fff" stroke="#C8102E" stroke-width="1.4"/>
+<text x="544.0" y="191.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">Báo động mức 1, gửi tín</text>
+<text x="544.0" y="206.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">hiệu ra ngoài</text>
+<circle cx="456.0" cy="171.0" r="9.5" fill="#1A1A1A"/><text x="456.0" y="174.8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">4</text>
+<rect x="655.0" y="177.5" width="178" height="35" rx="5" fill="#fff" stroke="#C8102E" stroke-width="1.4"/>
+<text x="744.0" y="199.0" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">Cắt bộ biến đổi điện</text>
+<circle cx="656.0" cy="178.5" r="9.5" fill="#1A1A1A"/><text x="656.0" y="182.3" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">5</text>
+<polygon points="344.0,264.0 418.0,301.0 344.0,338.0 270.0,301.0" fill="#F0F0F0" stroke="#C8102E" stroke-width="1.5"/>
+<text x="344.0" y="297.5" text-anchor="middle" fill="#1A1A1A" font-size="11.5" font-weight="600">Khí tới ngưỡng</text>
+<text x="344.0" y="312.5" text-anchor="middle" fill="#1A1A1A" font-size="11.5" font-weight="600">chạy quạt?</text>
+<circle cx="288.8" cy="275.4" r="9.5" fill="#1A1A1A"/><text x="288.8" y="279.2" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">6</text>
+<rect x="855.0" y="276.0" width="178" height="50" rx="5" fill="#fff" stroke="#C8102E" stroke-width="1.4"/>
+<text x="944.0" y="297.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">Kiểm tra từ xa, chưa mở</text>
+<text x="944.0" y="312.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">cửa</text>
+<circle cx="856.0" cy="277.0" r="9.5" fill="#1A1A1A"/><text x="856.0" y="280.8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">7</text>
+<rect x="455.0" y="382.0" width="178" height="35" rx="5" fill="#fff" stroke="#C8102E" stroke-width="1.4"/>
+<text x="544.0" y="403.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">Báo động mức 2</text>
+<circle cx="456.0" cy="383.0" r="9.5" fill="#1A1A1A"/><text x="456.0" y="386.8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">8</text>
+<rect x="655.0" y="382.0" width="178" height="35" rx="5" fill="#C8102E" stroke="#C8102E" stroke-width="1.4"/>
+<text x="744.0" y="403.5" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">Chạy thông gió chống nổ</text>
+<circle cx="656.0" cy="383.0" r="9.5" fill="#1A1A1A"/><text x="656.0" y="386.8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">9</text>
+<polygon points="344.0,461.0 418.0,498.0 344.0,535.0 270.0,498.0" fill="#F0F0F0" stroke="#C8102E" stroke-width="1.5"/>
+<text x="344.0" y="494.5" text-anchor="middle" fill="#1A1A1A" font-size="11.5" font-weight="600">Có khói hoặc</text>
+<text x="344.0" y="509.5" text-anchor="middle" fill="#1A1A1A" font-size="11.5" font-weight="600">lửa?</text>
+<circle cx="288.8" cy="472.4" r="9.5" fill="#1A1A1A"/><text x="288.8" y="476.2" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">10</text>
+<rect x="855.0" y="473.0" width="178" height="50" rx="5" fill="#C8102E" stroke="#C8102E" stroke-width="1.4"/>
+<text x="944.0" y="494.5" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">Phun nước làm mát, bảo</text>
+<text x="944.0" y="509.5" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">vệ khối bên cạnh</text>
+<circle cx="856.0" cy="474.0" r="9.5" fill="#1A1A1A"/><text x="856.0" y="477.8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">11</text>
+<rect x="855.0" y="579.0" width="178" height="50" rx="5" fill="#fff" stroke="#C8102E" stroke-width="1.4"/>
+<text x="944.0" y="600.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">Theo dõi nhiệt và khí,</text>
+<text x="944.0" y="615.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">phòng cháy lại</text>
+<circle cx="856.0" cy="580.0" r="9.5" fill="#1A1A1A"/><text x="856.0" y="583.8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">12</text>
+<rect x="55.0" y="579.0" width="178" height="50" rx="5" fill="#fff" stroke="#C8102E" stroke-width="1.4"/>
+<text x="144.0" y="600.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">Lấy dữ liệu BMS, tháo</text>
+<text x="144.0" y="615.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">khối pin hỏng</text>
+<circle cx="56.0" cy="580.0" r="9.5" fill="#1A1A1A"/><text x="56.0" y="583.8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">13</text>
+<rect x="348.0" y="341.0" width="20.3" height="13" fill="#fff" opacity=".9"/><text x="351.0" y="351.0" text-anchor="start" fill="#333333" font-size="10.5" font-weight="700">Có</text>
+<rect x="626.4" y="482.0" width="20.3" height="13" fill="#fff" opacity=".9"/><text x="636.5" y="492.0" text-anchor="middle" fill="#333333" font-size="10.5" font-weight="700">Có</text>
+</svg></div><div class="lgd"><span><i style="background:#fff;border:1.5px solid #C8102E"></i>Việc cần làm</span><span><i style="background:#C8102E;border:1.5px solid #C8102E"></i>Mốc bắt buộc</span><span><i style="background:#F0F0F0;border:1.5px solid #C8102E;transform:rotate(45deg) scale(.75)"></i>Điểm kiểm tra</span><span><i class="ln"></i>Trình tự</span></div></figure>
+<p>Nếu khí chưa tới ngưỡng hoặc chưa có khói, lửa thì giữ cửa đóng và tiếp tục theo dõi. Đây là trình tự gợi ý để lập ma trận liên động. Ngưỡng báo động và thời gian trễ phải lấy từ kết quả thử nghiệm của đúng loại pin được lắp.</p>
+<h2>Vì sao không được vội mở cửa</h2>
+<div class="box"><b class="t">Bài học McMicken, Arizona, ngày 19/4/2019</b>Một container pin phát nổ khoảng ba giờ sau tín hiệu khói đầu tiên, khi lực lượng ứng phó đã mở cửa. Hệ thống khí chữa cháy đã xả, nhưng pin vẫn tiếp tục sinh khí cháy trong không gian kín. Hồ sơ thiết kế phải cho người bên ngoài biết nồng độ khí bên trong trước khi tiếp cận.</div>
+<h2>Chọn chất chữa cháy</h2>
+<div class="tb"><table><thead><tr><th>Giải pháp</th><th>Làm được</th><th>Không làm được</th></tr></thead><tbody><tr><td>Nước (sprinkler, drencher, trụ)</td><td>Hạ nhiệt, bảo vệ khối bên cạnh</td><td>Khó tới tế bào bên trong vỏ kín; tạo nước nhiễm bẩn phải thu gom</td></tr><tr><td>Khí sạch, khí trơ</td><td>Dập ngọn lửa, phù hợp cháy thiết bị điện</td><td>Không làm mát sâu; pin có thể cháy lại và tiếp tục sinh khí</td></tr><tr><td>Sol khí</td><td>Dập ngọn lửa trong không gian nhỏ</td><td>Không thay cho kiểm soát khí cháy nổ và làm mát</td></tr></tbody></table></div>
+<p>Nguy cơ cháy lại kéo dài. Ở sự cố Otay Mesa, California, tháng 5/2024, đám cháy bùng lại nhiều lần trong khoảng hai tuần. Vì vậy phương án chữa cháy cần tính cả nguồn nước và nhân lực theo dõi sau khi đã hết lửa.</p>
+<h2>Áp dụng tại Việt Nam</h2>
+<p>Đến tháng 12/2026, chúng tôi chưa tìm thấy quy chuẩn kỹ thuật quốc gia riêng về PCCC cho BESS. Hồ sơ thường ghép ba nhóm tài liệu:</p>
+<div class="tb"><table><thead><tr><th>Nhóm</th><th>Tài liệu</th><th>Dùng để</th></tr></thead><tbody><tr><td>Pháp luật Việt Nam</td><td>Luật PCCC và CNCH số 55/2024/QH15; Nghị định 347/2026/NĐ-CP; QCVN 10:2025/BCA</td><td>Thủ tục, trang bị phương tiện, điều kiện áp dụng tiêu chuẩn nước ngoài (QCVN 10, mục 1.1.4 đến 1.1.6)</td></tr><tr><td>Tiêu chuẩn Việt Nam</td><td>TCVN 14499-5-1, 14499-5-2, 14499-5-4:2025</td><td>An toàn hệ thống lưu trữ điện năng nối lưới</td></tr><tr><td>Tiêu chuẩn quốc tế</td><td>NFPA 855:2026; UL 9540, UL 9540A; NFPA 68, 69</td><td>Phân tích nguy cơ, thử nghiệm, chống nổ, khoảng cách</td></tr></tbody></table></div>
+<h3>Điểm mới của NFPA 855 bản 2026</h3>
+<ul><li>Phân tích giảm thiểu nguy cơ (HMA) trở thành yêu cầu mặc định, không còn chỉ dành cho trường hợp đặc biệt.</li><li>Yêu cầu thử cháy quy mô lớn, bên cạnh UL 9540A.</li><li>Mở rộng yêu cầu nguồn điện dự phòng cho các hệ thống an toàn.</li></ul>
+<p>Tiêu chuẩn không bắt buộc riêng công nghệ phát hiện khí sớm. Đây là giải pháp nên xem xét trong HMA, dựa trên loại pin và kết quả thử.</p>
+<h2>Hồ sơ cần yêu cầu nhà cung cấp</h2>
+<ol><li>Báo cáo thử UL 9540A đủ các cấp, đúng mã sản phẩm sẽ lắp.</li><li>Báo cáo thử cháy quy mô lớn và khoảng cách giữa các khối trong thử nghiệm.</li><li>Thành phần và lưu lượng khí sinh ra, dùng để tính thông gió hoặc cửa xả nổ.</li><li>Danh sách tín hiệu BMS gửi ra tủ báo cháy và thời gian đáp ứng.</li><li>Hướng dẫn ứng phó khẩn cấp và phương án tháo dỡ pin hỏng.</li></ol>
 <h2>Câu hỏi thường gặp</h2>
-<div class="fqi" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><p class="fqq" itemprop="name">BESS lắp trên mái nhà áp dụng NFPA 855 như thế nào?</p><div class="fqa" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Theo NFPA 855 Chương 15, BESS lắp ngoài trời và trên mái cần tuân thủ khoảng cách an toàn đến lối thoát nạn và kết cấu tòa nhà. Tại Việt Nam cần lập luận chứng kỹ thuật theo Luật PCCC 55/2024 để cơ quan thẩm định xem xét nếu có yêu cầu.</p></div></div>
-<div class="fqi" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><p class="fqq" itemprop="name">Thermal runaway khác cháy thông thường như thế nào?</p><div class="fqa" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Thermal runaway là phản ứng nhiệt hóa học tự duy trì trong tế bào pin, tạo nhiệt, khí độc HF, CO và ngọn lửa ngay cả không có oxy. Cần làm mát liên tục nhiều giờ để ngăn lan dây chuyền, lực lượng chữa cháy cần SCBA đặc biệt.</p></div></div>
-</div>
-<div class="srcbox" style="margin:1.5rem 0;padding:1rem 1.2rem;border-left:3px solid #c0392b;background:#faf6f6;font-size:0.9rem;line-height:1.6"><p style="font-weight:600;margin-bottom:0.5rem">Tổng hợp từ các nguồn:</p><ul style="margin:0;padding-left:1.2rem"><li>Tiêu chuẩn NFPA 855, NFPA 850 về hệ thống lưu trữ năng lượng (BESS) và QCVN liên quan.</li><li>Cổng Thông tin điện tử Chính phủ — quy định về thủ tục PCCC: <a href="https://vanban.chinhphu.vn" target="_blank" rel="noopener">vanban.chinhphu.vn</a></li><li>Báo Tuổi Trẻ: <a href="https://tuoitre.vn" target="_blank" rel="noopener">tuoitre.vn</a>; Báo Thanh Niên: <a href="https://thanhnien.vn" target="_blank" rel="noopener">thanhnien.vn</a></li></ul><p style="margin-top:0.5rem;font-style:italic;color:#666">Nội dung mang tính tham khảo kỹ thuật, không thay thế cho tư vấn pháp lý chính thức. Đề nghị tham khảo văn bản pháp luật hiện hành và hướng dẫn của cơ quan chức năng.</p></div>
-<div class="ctabox"><h3>Cần tư vấn PCCC chuyên sâu?</h3><p>Đội ngũ kỹ sư VIETSAFE E&amp;C hỗ trợ từ luận chứng kỹ thuật đến mô phỏng và hồ sơ.</p><a href="/#contact" class="btnw">Liên hệ ngay →</a></div></main>
-<footer class="sfooter"><p><strong style="color:#fff">VIETSAFE E&amp;C</strong> — Tư vấn &amp; Thiết kế An toàn PCCC</p><p style="margin-top:0.4rem"><a href="/">Trang chủ</a> · <a href="/pbd.html">Dịch vụ PBD</a> · <a href="/kien-thuc/">Kiến thức</a> · <a href="/#contact">Liên hệ</a></p><p style="margin-top:0.3rem;font-size:0.72rem;color:rgba(255,255,255,0.25)">© 2025 VIETSAFE E&amp;C · YOUR SAFETY – OUR SUCCESS</p></footer>
+<details class="fq"><summary>Lắp hệ thống khí chữa cháy cho container pin đã đủ chưa?</summary><p>Chưa. Khí sạch dập được ngọn lửa nhưng không làm mát sâu và không ngăn pin sinh khí cháy. Cần thêm giải pháp chống nổ và nước làm mát.</p></details>
+<details class="fq"><summary>Khoảng cách giữa các container pin lấy bao nhiêu?</summary><p>Lấy theo tiêu chuẩn áp dụng của dự án và kết quả thử cháy quy mô lớn của đúng sản phẩm. Không nên dùng một con số chung cho mọi loại pin.</p></details>
+<details class="fq"><summary>Pin LFP có cần các lớp bảo vệ này không?</summary><p>Có. Pin LFP thường ổn định nhiệt hơn nhưng khi hỏng vẫn sinh khí cháy, nên lớp kiểm soát khí vẫn cần thiết.</p></details>
+<h2>Bài liên quan</h2>
+<div class="rel w"><a href="/kien-thuc/ma-tran-lien-dong-khi-co-chay.html">Ma trận liên động khi có cháy</a><a href="/kien-thuc/fm200-hfc227ea-chua-chay-khi-sach.html">Chữa cháy khí sạch HFC-227ea (FM-200)</a><a href="/kien-thuc/xe-dien-khu-sac-doi-pin-qcvn04-2026.html">Khu để xe điện, sạc và đổi pin</a></div>
+<div class="cta w"><h2>Đang chuẩn bị dự án lưu trữ năng lượng?</h2><p>VIETSAFE E&amp;C hỗ trợ tổng mặt bằng, phân tích nguy cơ, tính thông gió chống nổ, ma trận liên động và hồ sơ PCCC cho BESS.</p><a href="/#contact">Yêu cầu tư vấn</a></div>
+<div class="src"><b>Căn cứ và nguồn</b><ul><li>NFPA 855, Standard for the Installation of Stationary Energy Storage Systems, bản 2026; NFPA 68; NFPA 69.</li><li>UL 9540A, thử lan truyền cháy do mất kiểm soát nhiệt.</li><li>Báo cáo điều tra sự cố McMicken của Arizona Public Service.</li><li>Luật số 55/2024/QH15; Nghị định 347/2026/NĐ-CP; QCVN 10:2025/BCA; TCVN 14499-5:2025.</li></ul>Nội dung phục vụ tham khảo kỹ thuật. Khi áp dụng cho công trình cụ thể, cần đối chiếu văn bản gốc còn hiệu lực.</div>
+</main>
+<footer class="ft"><div><div><b>Công ty Cổ Phần VIETSAFE E&amp;C</b><br/>www.vnsec.com.vn · info@vnsec.com.vn</div><div class="r">YOUR SAFETY – OUR SUCCESS<br/>THÀNH CÔNG CỦA CHÚNG TÔI ĐỒNG HÀNH VỚI SỰ AN TOÀN CỦA BẠN</div></div></footer>
+<!--mt--><style>.mtn{background:#1A1A1A;color:#D9D9D9;font:400 12.5px/1.65 Montserrat,Arial,sans-serif;padding:16px 24px;text-align:left;position:relative;z-index:1}.mtn p{max-width:1120px;margin:0 auto;font-size:12.5px;color:#D9D9D9;text-align:left}.mtn b{color:#fff;font-weight:700}.mtn a{color:#fff;text-decoration:underline;white-space:nowrap}@media print{.mtn{background:#fff;color:#333;border-top:1px solid #999;padding:10px 0;break-inside:avoid}.mtn p,.mtn b,.mtn a{color:#333}}</style><aside class="mtn" aria-label="Miễn trừ trách nhiệm"><p><b>Miễn trừ trách nhiệm.</b> Thông tin và công cụ trên website chỉ để tham khảo, không thay thế văn bản pháp luật, hồ sơ thiết kế hoặc ý kiến tư vấn cho công trình cụ thể. Người dùng phải kiểm tra trước khi áp dụng. Trong phạm vi pháp luật cho phép, Công ty Cổ Phần VIETSAFE E&amp;C không chịu trách nhiệm về thiệt hại phát sinh do người dùng tự áp dụng. <a href="/mien-tru-trach-nhiem.html">Xem toàn văn</a></p></aside><!--/mt-->
 
 </body>
 </html>
