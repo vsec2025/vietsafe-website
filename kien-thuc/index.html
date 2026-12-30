@@ -74,7 +74,7 @@ main{padding-top:24px}main>*{max-width:none}
 .chs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chs button{font-size:13px;font-weight:600;padding:7px 14px;min-height:40px;border-color:#ccc;color:var(--dark)}.chs button:hover{border-color:var(--red)}.chs button.on{border-color:var(--red);color:#fff}
 #n{font-size:13px;color:var(--cap);margin:10px 0 0}
 .z{margin-top:36px;scroll-margin-top:220px}.z h2{margin:0 0 6px;scroll-margin-top:220px}.z>p{color:var(--cap);font-size:14px;margin:0 0 14px}
-.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .tc{border:1px solid #d9d9d9;border-top:4px solid var(--red);padding:18px 20px;display:flex;flex-direction:column;text-decoration:none;color:var(--dark)}.tc:hover{background:#fafafa;border-color:var(--red)}
 .tc svg{width:34px;height:34px;fill:none;stroke:var(--red);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:10px}.tc h3{margin:0 0 6px;font-size:17px}.tc p{font-size:14px;margin:0 0 12px}.tc .m{margin-top:auto}.tc .go{display:inline-block;align-self:flex-start;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:9px 16px;border-radius:6px;margin-top:14px}
 .rw{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:6px 32px;padding:16px 4px;border-bottom:1px solid #ddd;text-decoration:none;color:var(--dark)}.rw:first-of-type{border-top:1px solid #ddd}.rw:hover{background:#fafafa}.rw:hover h3{color:var(--red)}
@@ -95,12 +95,11 @@ main{padding-top:24px}main>*{max-width:none}
 <main>
 <div class="fd"><label class="sr" for="q">Tìm trong trang Kiến thức</label><input id="q" type="search" placeholder="Tìm: hút khói, nghiệm thu, FM-200, xe điện…"/>
 <div class="chs" role="group" aria-label="Lọc theo loại công trình"><button type="button" class="on" data-f="all" aria-pressed="true">Tất cả</button><button type="button" data-f="ct" aria-pressed="false">Nhà cao tầng</button><button type="button" data-f="kx" aria-pressed="false">Kho xăng dầu, khí</button><button type="button" data-f="nl" aria-pressed="false">Năng lượng</button><button type="button" data-f="ms" aria-pressed="false">Metro, sân bay</button><button type="button" data-f="nx" aria-pressed="false">Nhà xưởng, kho</button></div>
-<p id="n" role="status" data-f="# mục phù hợp">15 mục phù hợp</p></div>
+<p id="n" role="status" data-f="# mục phù hợp">14 mục phù hợp</p></div>
 <section class="z" id="cong-cu"><h2>Công cụ tính và tra cứu</h2><p>Nhập số liệu, nhận kết quả ngay trên trang.</p>
 <div class="tl">
 <a class="tc" href="/kien-thuc/tinh-toan-hut-khoi-tcvn-5687-2024.html" data-t="ct nx ms" data-k="hut khoi quat cap bu smoke fan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 6.5h8v3H8zM8.5 13h.01M12 13h.01M15.5 13h.01M8.5 17h.01M12 17h.01M15.5 17h.01"/></svg><h3>Tính lưu lượng hút khói</h3><p>Lưu lượng, số cửa thu khói và gió cấp bù cho một gian phòng hoặc bể khói.</p><div class="m"><b>Nhà cao tầng, Nhà xưởng, kho, Metro, sân bay</b>TCVN 5687:2024, Phụ lục H<br/>Cập nhật <time datetime="2026-12-30">30/12/2026</time><br/><span class="st ok">Căn cứ còn hiệu lực</span></div><span class="go">Mở bảng tính</span></a>
 <a class="tc" href="/kien-thuc/thu-tuc-pccc-sau-nghi-dinh-347.html#rf" data-t="" data-k="tham dinh ho so nop appraisal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><h3>Tra thủ tục PCCC cho công trình</h3><p>Trả lời vài câu hỏi để biết phải nộp gì, ở đâu, lúc nào.</p><div class="m"><b>Mọi công trình</b>Nghị định 105/2025 và 347/2026<br/>Cập nhật <time datetime="2026-12-30">30/12/2026</time><br/><span class="st ok">Căn cứ còn hiệu lực</span></div><span class="go">Bắt đầu tra</span></a>
-<a class="tc" href="/kien-thuc/chu-dau-tu-tu-nghiem-thu-pccc.html#bang-kiem" data-t="" data-k="checklist bang kiem excel tai ve"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4zM7.5 8.5l1.5 1.5 2.5-3M14 8.5h3M7.5 15.5l1.5 1.5 2.5-3M14 15.5h3"/></svg><h3>Bảng kiểm tự nghiệm thu PCCC</h3><p>44 mục kiểm tra, đánh dấu trên web hoặc tải bản Excel.</p><div class="m"><b>Mọi công trình</b>Luật 55/2024, Điều 18<br/>Cập nhật <time datetime="2026-12-30">30/12/2026</time><br/><span class="st ok">Căn cứ còn hiệu lực</span></div><span class="go">Mở bảng kiểm</span></a>
 </div>
 </section>
 <section class="z" id="so-do"><h2>Sơ đồ quy trình</h2><p>Mỗi cột là một bên, đọc từ trên xuống theo trình tự.</p>
