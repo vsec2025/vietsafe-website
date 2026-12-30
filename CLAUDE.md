@@ -22,7 +22,7 @@ HTML tĩnh, không framework, không bước build. Trả lời người dùng b
    - Thêm card vào `kien-thuc/index.html` và `en/kien-thuc/index.html`.
    - Thêm 2 URL (VI + EN) vào `sitemap.xml`; thêm bài vào `llms.txt`.
 3. **Nội dung kỹ thuật:** trích đúng điều/khoản của tiêu chuẩn, không bịa số liệu. Không chắc thì hỏi lại người dùng.
-   - **Bảng tính chỉ để xem:** 4 trang `tinh-toan-hut-khoi-tcvn-5687-2024`, `tinh-luong-khi-hfc-227ea`, `tinh-be-nuoc-chua-chay`, `hieu-cach-tinh-hut-khoi` (VI + EN) chỉ hiện ví dụ tĩnh, đã gỡ mã tính. Không mở lại khi người dùng chưa yêu cầu. Bản tính được nằm ở commit `5a64edf`.
+   - **Bảng tính chỉ để xem:** 4 trang `tinh-toan-hut-khoi-tcvn-5687-2024`, `tinh-luong-khi-hfc-227ea`, `tinh-be-nuoc-chua-chay`, `hieu-cach-tinh-hut-khoi` (VI + EN) chỉ hiện ví dụ tĩnh, đã gỡ mã tính. Khung ASET/RSET trong bài `luan-chung-ky-thuat-thiet-ke-theo-tinh-nang-pbd` cũng vậy. Không mở lại khi người dùng chưa yêu cầu. Bản tính được nằm ở commit `5a64edf`.
    - Trang `tinh-toan-hut-khoi-tcvn-5687-2024.html`: **chỉ theo TCVN 5687:2024, không đưa NFPA**. Công thức theo đúng bản in chính thức (H.3, H.4, H.5, G.10–G.12); số cửa hút làm tròn chẵn, bố trí đối xứng.
 4. Không xoá bài / trang có sẵn khi chưa được người dùng đồng ý.
 5. **Miễn trừ trách nhiệm:** mọi trang mới phải có dòng `<aside class="mtn">` ngay trước `</body>`; mọi công cụ tính / tra cứu mới phải có khung "Lưu ý khi dùng kết quả" cạnh kết quả (copy từ một trang có sẵn, đúng ngôn ngữ). Toàn văn: `mien-tru-trach-nhiem.html` và `en/mien-tru-trach-nhiem.html`; đổi nội dung thì ghi ngày áp dụng mới.
