@@ -58,6 +58,8 @@ NFPA 1, NFPA 13, NFPA 72, NFPA 101, NFPA 855, NFPA 5000, QCVN 06:2022/BXD, Luậ
 
 Tám bài dựa trên C/VM2 (New Zealand, bản thứ hai, hiệu lực 28/7/2025), đối chiếu với QCVN 06:2022/BXD (văn bản hợp nhất 92/2026/VBHN-TT-BXD). C/VM2 không bắt buộc áp dụng tại Việt Nam. Mỗi bài có bản tiếng Anh.
 
+Trang tập hợp loạt bài, quy trình và dịch vụ: [Thiết kế an toàn cháy theo hiệu năng (PBD)](https://www.vnsec.com.vn/pbd.html) ([English](https://www.vnsec.com.vn/en/pbd.html))
+
 - [10 kịch bản cháy phải kiểm tra](https://www.vnsec.com.vn/kien-thuc/10-kich-ban-chay-thiet-ke-pbd.html): Mười kịch bản cháy của C/VM2 (New Zealand), kịch bản nào phải mô phỏng, kịch bản nào chỉ cần giải pháp cấu tạo, đối chiếu QCVN 06 ([English: Ten fire scenarios to check](https://www.vnsec.com.vn/en/kien-thuc/10-kich-ban-chay-thiet-ke-pbd.html))
 - [Tính thời gian thoát nạn (RSET)](https://www.vnsec.com.vn/kien-thuc/tinh-thoi-gian-thoat-nan-rset.html): Công thức RSET, thời gian tiền di chuyển theo loại nhà, lưu lượng qua cửa, ví dụ tính từng bước ([English: Calculating escape time (RSET)](https://www.vnsec.com.vn/en/kien-thuc/tinh-thoi-gian-thoat-nan-rset.html))
 - [Chọn đám cháy thiết kế](https://www.vnsec.com.vn/kien-thuc/chon-dam-chay-thiet-ke.html): Tốc độ phát triển đám cháy, công suất 20 MW và 50 MW, tải trọng cháy theo công năng, ảnh hưởng của sprinkler ([English: Choosing the design fire](https://www.vnsec.com.vn/en/kien-thuc/chon-dam-chay-thiet-ke.html))

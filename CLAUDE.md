@@ -20,6 +20,7 @@ HTML tĩnh, không framework, không bước build. Trả lời người dùng b
    - SEO head đủ: title, description, canonical, hreflang (vi / en / x-default), Open Graph, Twitter Card, JSON-LD (Article + BreadcrumbList), GA4 `G-6KWXGHR56C`.
    - Header điều hướng `.site-header`, breadcrumb, nút chuyển ngữ VI/EN — copy từ một bài có sẵn trong `kien-thuc/`.
    - Thêm card vào `kien-thuc/index.html` và `en/kien-thuc/index.html`.
+   - Bài về thiết kế theo hiệu năng (PBD): thêm thẻ vào `pbd.html` và `en/pbd.html` (mục `#bai-viet`), không thêm vào trang Kiến thức; breadcrumb trỏ về trang PBD.
    - Thêm 2 URL (VI + EN) vào `sitemap.xml`; thêm bài vào `llms.txt`.
 3. **Nội dung kỹ thuật:** trích đúng điều/khoản của tiêu chuẩn, không bịa số liệu. Không chắc thì hỏi lại người dùng.
    - **Bảng tính chỉ để xem:** 4 trang `tinh-toan-hut-khoi-tcvn-5687-2024`, `tinh-luong-khi-hfc-227ea`, `tinh-be-nuoc-chua-chay`, `hieu-cach-tinh-hut-khoi` (VI + EN) chỉ hiện ví dụ tĩnh, đã gỡ mã tính. Khung ASET/RSET trong bài `luan-chung-ky-thuat-thiet-ke-theo-tinh-nang-pbd` cũng vậy. Không mở lại khi người dùng chưa yêu cầu. Bản tính được nằm ở commit `5a64edf`.
