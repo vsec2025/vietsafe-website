@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Performance-based fire design (PBD) in Vietnam: six steps, ASET and RSET | VIETSAFE E&amp;C</title>
+<meta name="description" content="When QCVN 06 calls for a technical justification, a six-step PBD chart, how to compare ASET with RSET, tenability criteria and the six questions to answer."/>
+<meta name="keywords" content="technical justification, performance-based design, PBD, ASET, RSET, QCVN 06, fire modelling, FDS, Pathfinder, SFPE"/>
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"/>
+<meta name="author" content="VIETSAFE E&amp;C"/>
+<meta property="og:title" content="Performance-based fire design (PBD) in Vietnam: six steps, ASET and RSET | VIETSAFE E&amp;C"/>
+<meta property="og:description" content="When QCVN 06 calls for a technical justification, a six-step PBD chart, how to compare ASET with RSET, tenability criteria and the six questions to answer."/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://www.vnsec.com.vn/en/kien-thuc/luan-chung-ky-thuat-thiet-ke-theo-tinh-nang-pbd.html"/>
+<meta property="og:image" content="https://www.vnsec.com.vn/01-hero.jpg"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="article:published_time" content="2026-06-15T00:00:00+07:00"/>
+<meta property="article:modified_time" content="2026-12-30T00:00:00+07:00"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Performance-based fire design (PBD) in Vietnam: six steps, ASET and RSET | VIETSAFE E&amp;C"/>
+<meta name="twitter:description" content="When QCVN 06 calls for a technical justification, a six-step PBD chart, how to compare ASET with RSET, tenability criteria and the six questions to answer."/>
+<meta name="twitter:image" content="https://www.vnsec.com.vn/01-hero.jpg"/>
+<link rel="canonical" href="https://www.vnsec.com.vn/en/kien-thuc/luan-chung-ky-thuat-thiet-ke-theo-tinh-nang-pbd.html"/>
+<link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/luan-chung-ky-thuat-thiet-ke-theo-tinh-nang-pbd.html"/>
+<link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/luan-chung-ky-thuat-thiet-ke-theo-tinh-nang-pbd.html"/>
+<link rel="alternate" hreflang="x-default" href="https://www.vnsec.com.vn/kien-thuc/luan-chung-ky-thuat-thiet-ke-theo-tinh-nang-pbd.html"/>
+<link rel="sitemap" type="application/xml" href="/sitemap.xml"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Technical justification and performance-based design (PBD)","description":"When QCVN 06 calls for a technical justification, a six-step PBD chart, how to compare ASET with RSET, tenability criteria and the six questions to answer.","author":{"@type":"Organization","name":"VIETSAFE E&C","url":"https://www.vnsec.com.vn/"},"publisher":{"@type":"Organization","name":"VIETSAFE E&C","logo":{"@type":"ImageObject","url":"https://www.vnsec.com.vn/vnsec_logo.png"}},"image":"https://www.vnsec.com.vn/01-hero.jpg","datePublished":"2026-06-15","dateModified":"2026-12-30","url":"https://www.vnsec.com.vn/en/kien-thuc/luan-chung-ky-thuat-thiet-ke-theo-tinh-nang-pbd.html","inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.vnsec.com.vn/en/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://www.vnsec.com.vn/en/kien-thuc/"},{"@type":"ListItem","position":3,"name":"Technical justification and PBD","item":"https://www.vnsec.com.vn/en/kien-thuc/luan-chung-ky-thuat-thiet-ke-theo-tinh-nang-pbd.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does PBD replace the whole code?","acceptedAnswer":{"@type":"Answer","text":"No. PBD covers only the specific requirements that cannot be met. All other code requirements still apply."}},{"@type":"Question","name":"Must the justification be redone when the design changes?","acceptedAnswer":{"@type":"Answer","text":"It must be reassessed if the change affects exits, occupant numbers, smoke zones, exhaust flow or the time systems start. Decorative changes that do not affect these only need to be recorded."}},{"@type":"Question","name":"Is the SFPE Handbook mandatory in Vietnam?","acceptedAnswer":{"@type":"Answer","text":"No. It is an engineering reference. It can support the calculations, but acceptance rests with the competent authority for each project."}},{"@type":"Question","name":"Which part of RSET is usually underestimated?","acceptedAnswer":{"@type":"Answer","text":"Pre-movement time, from hearing the alarm to actually starting to walk. Evacuation software gives movement time; the engineer must determine and add the other three parts."}}]}]}</script>
+<!-- Google Analytics GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6KWXGHR56C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6KWXGHR56C');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&amp;display=swap"/>
+<style>
+:root{--red:#C8102E;--dark:#333;--pale:#F0F0F0;--cap:#666;--black:#1A1A1A}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;color:var(--dark);background:#fff;line-height:1.65;font-size:15px}
+a{color:var(--red)}
+.site-header{background:#1a1a1a;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.site-header .logo{color:#fff;text-decoration:none;font-weight:800;font-size:1.1rem}.site-header .logo span{color:var(--red)}
+.nav-links{display:flex;gap:1.5rem;list-style:none;margin:0;padding:0}
+.nav-links a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.82rem;font-weight:500}.nav-links a:hover,.nav-links a.active{color:#fff}
+.sh-right{display:flex;align-items:center;gap:12px}
+.lang-link{display:inline-block;border:1px solid rgba(255,255,255,.35);border-radius:3px;padding:4px 10px;font-size:11px;font-weight:700;color:rgba(255,255,255,.8);text-decoration:none}.lang-link:hover{border-color:#fff;color:#fff}
+.btn-cta{background:var(--red);color:#fff;padding:.55rem 1.2rem;border-radius:6px;text-decoration:none;font-size:.82rem;font-weight:700}
+.bc-bar{background:#1a1a1a;padding:.6rem 2rem;border-top:1px solid #333}.bc{font-size:.78rem;color:rgba(255,255,255,.6)}.bc a{color:rgba(255,255,255,.6);text-decoration:none}.bc a:hover{color:#fff}
+.hero{background:var(--red);color:#fff;padding:36px 24px 30px}.hero>div{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:12.5px;font-weight:600;margin-bottom:8px;opacity:.95}
+.hero h1{font-size:clamp(21px,3.2vw,30px);font-weight:700;text-transform:uppercase;line-height:1.3;margin:0 0 12px;max-width:900px}
+.hero p{margin:0;max-width:800px;font-size:15px}
+.meta-bar{background:var(--black);color:#fff;padding:11px 24px;font-size:12.5px}.meta-bar>div{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 24px}
+main{max-width:1168px;margin:0 auto;padding:32px 24px 56px}
+main>*{max-width:820px}main>.w,main>.sl{max-width:none}
+.lead{font-size:16px;color:var(--black);border-left:4px solid var(--red);padding:12px 20px;background:var(--pale);margin:0 0 30px}
+h2{font-size:20px;font-weight:700;color:var(--black);border-bottom:2px solid var(--red);padding-bottom:8px;margin:44px 0 16px;scroll-margin-top:70px}
+h3{font-size:15.5px;font-weight:700;color:var(--black);margin:22px 0 8px}
+p{margin:0 0 12px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin-bottom:6px}
+.box{background:var(--pale);border-left:4px solid var(--red);padding:14px 18px;margin:18px 0;font-size:14px}.box b.t{display:block;color:var(--black);margin-bottom:4px}
+.tb{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--red);color:#fff;text-align:left;padding:9px 12px;font-weight:600;vertical-align:bottom}td{padding:9px 12px;border-bottom:1px solid #ddd;vertical-align:top}tbody tr:nth-child(even) td{background:var(--pale)}
+td.c,th.c{text-align:center}
+.sl{margin:22px 0 26px}.sl figcaption{font-size:14px;margin-bottom:8px;color:var(--black)}.sl-box{overflow-x:auto;border:1px solid #d9d9d9;background:#fff;-webkit-overflow-scrolling:touch}.sl-box svg{display:block;margin:0 auto;flex:none}
+.swipe{display:none;font-size:12.5px;color:var(--cap);margin:0 0 6px}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12.5px;color:var(--cap);margin-top:10px}.lgd span{display:inline-flex;align-items:center;gap:7px}.lgd i{width:16px;height:13px;border-radius:3px;display:inline-block}.lgd i.ln{height:0;width:24px;border-top:2px solid #333;border-radius:0}.lgd i.rt{border-top:2px dashed #C8102E}
+.fq{border-bottom:1px solid #ddd;padding:14px 0}.fq summary{font-weight:700;color:var(--black);cursor:pointer}.fq p{margin:10px 0 0}
+.cta{background:var(--red);color:#fff;padding:26px 28px;margin-top:40px}.cta h2{color:#fff;border:0;margin:0 0 6px;padding:0}.cta p{margin:0 0 16px}.cta a{display:inline-block;background:#fff;color:var(--red);font-weight:700;text-decoration:none;padding:10px 22px;border-radius:6px}
+.src{font-size:12.5px;color:var(--cap);border-top:1px solid #ccc;padding-top:14px;margin-top:34px}.src ul{margin:6px 0 10px}
+.rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.rel a{border:1px solid #d9d9d9;border-top:3px solid var(--red);padding:12px 14px;color:var(--black);font-weight:600;text-decoration:none;font-size:14px}.rel a:hover{background:var(--pale)}
+button,.btn{font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--red);background:#fff;color:var(--red);border-radius:6px;padding:9px 16px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-block}button.on,button.pri,.btn.pri{background:var(--red);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,.sl-box:focus-visible{outline:3px solid #1A1A1A;outline-offset:2px}
+footer.ft{background:var(--black);color:#ddd;padding:22px 24px;font-size:12px}footer.ft>div{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}footer.ft b{color:#fff;font-size:13px}footer.ft .r{text-align:right}
+@media(max-width:1130px){.swipe{display:block}}
+@media(max-width:768px){.nav-links{display:none}.site-header{padding:.8rem 1rem}.btn-cta{white-space:nowrap;padding:.5rem .8rem;font-size:.75rem}.bc-bar{padding:.6rem 1rem}main{padding:24px 16px 44px}.hero{padding:26px 16px 22px}.meta-bar{padding:10px 16px}footer.ft .r{text-align:left}}
+@media print{.site-header,.bc-bar,.cta,.rel,.swipe,button,.btn{display:none!important}.hero{padding:16px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{padding:12px 0;max-width:none}main>*{max-width:none}.sl-box{overflow:visible;border:0}.sl-box svg{width:100%;height:auto}h2{break-after:avoid}tr,.fq{break-inside:avoid}}
+
+.ar{border:1px solid #d9d9d9;padding:18px 20px;margin:18px 0}.ar .in{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 20px;margin-bottom:18px}
+.ar label{display:block;font-size:13px;font-weight:600;color:var(--black)}.ar label small{font-weight:400;color:var(--cap)}
+.ar input{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid #999;border-radius:6px;margin-top:4px}
+.br{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;align-items:center;font-size:13px}.br b{color:var(--black)}
+.tr{position:relative;height:38px;background:#fafafa;border:1px solid #e3e3e3;display:flex;overflow:hidden}.tr i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:600;overflow:hidden;white-space:nowrap}
+.g1{background:#333;color:#fff}.g2{background:#666;color:#fff}.g3{background:#999;color:#1a1a1a}.g4{background:#ddd;color:#1a1a1a}.g5{background:repeating-linear-gradient(135deg,#fff 0 6px,#e8e8e8 6px 9px);color:#333}.gr{background:var(--red);color:#fff}
+.vr{margin:14px 0 0;font-size:15px;font-weight:600;color:var(--black)}.kl{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--cap);margin:12px 0 0}.kl span{display:inline-flex;align-items:center;gap:6px}.kl i{width:14px;height:14px;display:inline-block;border:1px solid #bbb}
+@media(max-width:768px){.ar .in{grid-template-columns:1fr 1fr}.br{grid-template-columns:1fr}.ar{padding:14px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a href="/en/" class="logo">VIETSAFE<span>E&amp;C</span></a>
+  <nav><ul class="nav-links">
+    <li><a href="/en/">Home</a></li><li><a href="/en/#services">Services</a></li><li><a href="/en/pbd.html">PBD</a></li><li><a href="/en/kien-thuc/" class="active">Knowledge</a></li><li><a href="/en/#contact">Contact</a></li>
+  </ul></nav>
+  <div class="sh-right">
+    <a href="/kien-thuc/luan-chung-ky-thuat-thiet-ke-theo-tinh-nang-pbd.html" class="lang-link" hreflang="vi">VI</a>
+    <a href="/en/#contact" class="btn-cta">Request a consultation</a>
+  </div>
+</header>
+<div class="bc-bar"><nav class="bc"><a href="/en/">Home</a> › <a href="/en/kien-thuc/">Knowledge</a> › <span style="color:rgba(255,255,255,.85)">Technical justification and PBD</span></nav></div>
+<div class="hero"><div>
+  <div class="eyebrow">Knowledge · Technical article</div>
+  <h1>Technical justification and performance-based design (PBD)</h1>
+  <p>How to prove a building is safe when a code requirement cannot be applied.</p>
+</div></div>
+<div class="meta-bar"><div><span>Updated 30 December 2026</span><span>Basis: QCVN 06:2022/BXD with Amendment 1:2023, QCVN 10:2025/BCA</span></div></div>
+<main>
+<p class="lead">When a building cannot meet a code requirement, the technical justification must show that the purpose of that requirement is still achieved. The usual proof compares two times: how long people have to escape, and how long they need.</p>
+<h2>When a technical justification is needed</h2>
+<p>QCVN 06:2022/BXD allows some requirements to be supplemented or replaced by a recognised standard or a suitable technical justification (clause 1.1.10). Common cases:</p>
+<ul><li>Large spaces with high ceilings, such as terminals, atria and exhibition halls.</li><li>Travel distances longer than the tabulated values.</li><li>Smoke zones or fire compartments larger than permitted.</li><li>Areas where sprinklers are not effective because the ceiling is too high.</li></ul>
+<div class="tb"><table><thead><tr><th>What is replaced</th><th>Enabling clause</th><th>Key point</th></tr></thead><tbody><tr><td>Any requirement of QCVN 06</td><td>Clauses 1.1.10 and 1.5.4</td><td>Citing 1.1.10 alone is not enough. The mandatory content is in 1.5.4</td></tr><tr><td>Smoke protection requirements</td><td>Annex D, clause D.1.7</td><td>The objectives in D.1.1 must still be met</td></tr><tr><td>Provision of fire protection equipment</td><td>QCVN 10:2025/BCA, clause 1.1.6</td><td>The justification must be accepted by the Police</td></tr></tbody></table></div>
+<h2>The six steps</h2>
+<figure class="sl"><figcaption><b>Chart 1.</b> Sequence for a performance-based design (PBD) justification. Each column is one party.</figcaption><p class="swipe">Swipe sideways to see the whole chart →</p><div class="sl-box" tabindex="0"><svg viewBox="0 0 1044 807" width="1044" height="807" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pbd-t" font-family="Montserrat,Arial,sans-serif">
+<title id="pbd-t">Six steps to prepare a performance-based technical justification</title>
+<defs><marker id="pbdk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker><marker id="pbdr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C8102E"/></marker></defs>
+<rect width="1044" height="807" fill="#fff"/>
+<rect x="44" y="0" width="200" height="54" fill="#1A1A1A"/>
+<text x="144.0" y="31.5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Owner</text>
+<rect x="244" y="54" width="200" height="753" fill="#F7F7F7"/>
+<rect x="244" y="0" width="200" height="54" fill="#1A1A1A"/>
+<text x="344.0" y="31.5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Architecture, structure, MEP</text>
+<rect x="444" y="0" width="200" height="54" fill="#1A1A1A"/>
+<text x="544.0" y="31.5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Fire safety engineer</text>
+<rect x="644" y="54" width="200" height="753" fill="#F7F7F7"/>
+<rect x="644" y="0" width="200" height="54" fill="#1A1A1A"/>
+<text x="744.0" y="31.5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Reviewing authority</text>
+<rect x="844" y="0" width="200" height="54" fill="#1A1A1A"/>
+<text x="944.0" y="31.5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Contractor, operator</text>
+<rect x="0" y="0" width="44" height="54" fill="#1A1A1A"/>
+<rect x="0" y="55.0" width="44" height="116.0" fill="#C8102E"/>
+<text transform="translate(26.0 113.0) rotate(-90)" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">S1. Screen</text>
+<rect x="0" y="173.0" width="44" height="107.0" fill="#C8102E"/>
+<text transform="translate(26.0 226.5) rotate(-90)" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">S2. Brief</text>
+<line x1="44" y1="172.0" x2="1044" y2="172.0" stroke="#C8102E" stroke-width="1" stroke-dasharray="2 4"/>
+<rect x="0" y="282.0" width="44" height="92.0" fill="#C8102E"/>
+<text transform="translate(26.0 328.0) rotate(-90)" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">S3. Freeze</text>
+<line x1="44" y1="281.0" x2="1044" y2="281.0" stroke="#C8102E" stroke-width="1" stroke-dasharray="2 4"/>
+<rect x="0" y="376.0" width="44" height="186.0" fill="#C8102E"/>
+<text transform="translate(26.0 469.0) rotate(-90)" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">S4. Model</text>
+<line x1="44" y1="375.0" x2="1044" y2="375.0" stroke="#C8102E" stroke-width="1" stroke-dasharray="2 4"/>
+<rect x="0" y="564.0" width="44" height="116.0" fill="#C8102E"/>
+<text transform="translate(26.0 622.0) rotate(-90)" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">S5. Compare</text>
+<line x1="44" y1="563.0" x2="1044" y2="563.0" stroke="#C8102E" stroke-width="1" stroke-dasharray="2 4"/>
+<rect x="0" y="682.0" width="44" height="122.0" fill="#C8102E"/>
+<text transform="translate(26.0 743.0) rotate(-90)" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">S6. Justify</text>
+<line x1="44" y1="681.0" x2="1044" y2="681.0" stroke="#C8102E" stroke-width="1" stroke-dasharray="2 4"/>
+<line x1="244" y1="54" x2="244" y2="807" stroke="#D9D9D9"/>
+<line x1="444" y1="54" x2="444" y2="807" stroke="#D9D9D9"/>
+<line x1="644" y1="54" x2="644" y2="807" stroke="#D9D9D9"/>
+<line x1="844" y1="54" x2="844" y2="807" stroke="#D9D9D9"/>
+<polyline points="433.0,113.0 470.0,113.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#pbdk)"/>
+<polyline points="544.0,150.0 544.0,194.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#pbdk)"/>
+<polyline points="455.0,226.5 233.0,226.5" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#pbdk)"/>
+<polyline points="633.0,226.5 655.0,226.5" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#pbdk)"/>
+<polyline points="144.0,259.0 144.0,286.0 324.0,286.0 324.0,303.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#pbdk)"/>
+<polyline points="344.0,353.0 344.0,380.0 544.0,380.0 544.0,397.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#pbdk)"/>
+<polyline points="544.0,447.0 544.0,491.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#pbdk)"/>
+<polyline points="544.0,541.0 544.0,585.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#pbdk)"/>
+<polyline points="470.0,622.0 433.0,622.0" fill="none" stroke="#C8102E" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pbdr)"/>
+<polyline points="299.0,597.0 299.0,353.0" fill="none" stroke="#C8102E" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pbdr)"/>
+<polyline points="544.0,659.0 544.0,710.5" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#pbdk)"/>
+<polyline points="633.0,743.0 670.0,743.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#pbdk)"/>
+<polyline points="744.0,772.5 744.0,794.0 544.0,794.0 544.0,775.5" fill="none" stroke="#C8102E" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pbdr)"/>
+<polyline points="818.0,743.0 855.0,743.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#pbdk)"/>
+<rect x="255.0" y="95.5" width="178" height="35" rx="5" fill="#fff" stroke="#C8102E" stroke-width="1.4"/>
+<text x="344.0" y="117.0" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">Design to the code first</text>
+<circle cx="256.0" cy="96.5" r="9.5" fill="#1A1A1A"/><text x="256.0" y="100.3" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">1</text>
+<polygon points="544.0,76.0 618.0,113.0 544.0,150.0 470.0,113.0" fill="#F0F0F0" stroke="#C8102E" stroke-width="1.5"/>
+<text x="544.0" y="109.5" text-anchor="middle" fill="#1A1A1A" font-size="11.5" font-weight="600">Any requirement</text>
+<text x="544.0" y="124.5" text-anchor="middle" fill="#1A1A1A" font-size="11.5" font-weight="600">not met?</text>
+<circle cx="488.8" cy="87.4" r="9.5" fill="#1A1A1A"/><text x="488.8" y="91.2" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">2</text>
+<rect x="55.0" y="194.0" width="178" height="65" rx="5" fill="#fff" stroke="#C8102E" stroke-width="1.4"/>
+<text x="144.0" y="215.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">Agree objectives, fire</text>
+<text x="144.0" y="230.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">scenarios and safety</text>
+<text x="144.0" y="245.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">factor</text>
+<circle cx="56.0" cy="195.0" r="9.5" fill="#1A1A1A"/><text x="56.0" y="198.8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">4</text>
+<rect x="455.0" y="194.0" width="178" height="65" rx="5" fill="#C8102E" stroke="#C8102E" stroke-width="1.4"/>
+<text x="544.0" y="215.5" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">Brief: requirement</text>
+<text x="544.0" y="230.5" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">replaced, its purpose,</text>
+<text x="544.0" y="245.5" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">acceptance criteria</text>
+<circle cx="456.0" cy="195.0" r="9.5" fill="#1A1A1A"/><text x="456.0" y="198.8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">3</text>
+<rect x="655.0" y="201.5" width="178" height="50" rx="5" fill="#fff" stroke="#C8102E" stroke-width="1.4"/>
+<text x="744.0" y="223.0" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">Early discussion of scope</text>
+<text x="744.0" y="238.0" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">and method</text>
+<circle cx="656.0" cy="202.5" r="9.5" fill="#1A1A1A"/><text x="656.0" y="206.3" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">5</text>
+<rect x="255.0" y="303.0" width="178" height="50" rx="5" fill="#fff" stroke="#C8102E" stroke-width="1.4"/>
+<text x="344.0" y="324.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">Freeze one drawing</text>
+<text x="344.0" y="339.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">revision for modelling</text>
+<circle cx="256.0" cy="304.0" r="9.5" fill="#1A1A1A"/><text x="256.0" y="307.8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">6</text>
+<rect x="455.0" y="397.0" width="178" height="50" rx="5" fill="#fff" stroke="#C8102E" stroke-width="1.4"/>
+<text x="544.0" y="418.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">Model fire and smoke,</text>
+<text x="544.0" y="433.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">find ASET for each zone</text>
+<circle cx="456.0" cy="398.0" r="9.5" fill="#1A1A1A"/><text x="456.0" y="401.8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">7</text>
+<rect x="455.0" y="491.0" width="178" height="50" rx="5" fill="#fff" stroke="#C8102E" stroke-width="1.4"/>
+<text x="544.0" y="512.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">Model evacuation, add all</text>
+<text x="544.0" y="527.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">four parts of RSET</text>
+<circle cx="456.0" cy="492.0" r="9.5" fill="#1A1A1A"/><text x="456.0" y="495.8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">8</text>
+<rect x="255.0" y="597.0" width="178" height="50" rx="5" fill="#fff" stroke="#C8102E" stroke-width="1.4"/>
+<text x="344.0" y="618.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">Change the layout, exits</text>
+<text x="344.0" y="633.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">or systems</text>
+<polygon points="544.0,585.0 618.0,622.0 544.0,659.0 470.0,622.0" fill="#F0F0F0" stroke="#C8102E" stroke-width="1.5"/>
+<text x="544.0" y="618.5" text-anchor="middle" fill="#1A1A1A" font-size="11.5" font-weight="600">ASET ≥ k × RSET</text>
+<text x="544.0" y="633.5" text-anchor="middle" fill="#1A1A1A" font-size="11.5" font-weight="600">in every zone?</text>
+<circle cx="488.8" cy="596.4" r="9.5" fill="#1A1A1A"/><text x="488.8" y="600.2" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">9</text>
+<rect x="455.0" y="710.5" width="178" height="65" rx="5" fill="#C8102E" stroke="#C8102E" stroke-width="1.4"/>
+<text x="544.0" y="732.0" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">Write the justification as</text>
+<text x="544.0" y="747.0" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">part of the fire safety</text>
+<text x="544.0" y="762.0" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">design file</text>
+<circle cx="456.0" cy="711.5" r="9.5" fill="#1A1A1A"/><text x="456.0" y="715.3" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">10</text>
+<polygon points="744.0,713.5 818.0,743.0 744.0,772.5 670.0,743.0" fill="#F0F0F0" stroke="#C8102E" stroke-width="1.5"/>
+<text x="744.0" y="747.0" text-anchor="middle" fill="#1A1A1A" font-size="11.5" font-weight="600">Accepted?</text>
+<circle cx="688.8" cy="722.8" r="9.5" fill="#1A1A1A"/><text x="688.8" y="726.6" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">11</text>
+<rect x="855.0" y="703.0" width="178" height="80" rx="5" fill="#fff" stroke="#C8102E" stroke-width="1.4"/>
+<text x="944.0" y="724.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">Keep the modelled</text>
+<text x="944.0" y="739.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">conditions during</text>
+<text x="944.0" y="754.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">construction and</text>
+<text x="944.0" y="769.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">operation</text>
+<circle cx="856.0" cy="704.0" r="9.5" fill="#1A1A1A"/><text x="856.0" y="707.8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">12</text>
+<rect x="548.0" y="153.0" width="24.7" height="13" fill="#fff" opacity=".9"/><text x="551.0" y="163.0" text-anchor="start" fill="#333333" font-size="10.5" font-weight="700">Yes</text>
+<rect x="440.8" y="606.0" width="21.4" height="13" fill="#fff" opacity=".9"/><text x="451.5" y="616.0" text-anchor="middle" fill="#C8102E" font-size="10.5" font-weight="700">No</text>
+<rect x="548.0" y="662.0" width="24.7" height="13" fill="#fff" opacity=".9"/><text x="551.0" y="672.0" text-anchor="start" fill="#333333" font-size="10.5" font-weight="700">Yes</text>
+<rect x="643.1" y="788.0" width="41.9" height="13" fill="#fff" opacity=".9"/><text x="664.0" y="798.0" text-anchor="middle" fill="#C8102E" font-size="10.5" font-weight="700">Revise</text>
+<rect x="824.2" y="727.0" width="24.7" height="13" fill="#fff" opacity=".9"/><text x="836.5" y="737.0" text-anchor="middle" fill="#333333" font-size="10.5" font-weight="700">Yes</text>
+</svg></div><div class="lgd"><span><i style="background:#fff;border:1.5px solid #C8102E"></i>Task</span><span><i style="background:#C8102E;border:1.5px solid #C8102E"></i>Mandatory milestone</span><span><i style="background:#F0F0F0;border:1.5px solid #C8102E;transform:rotate(45deg) scale(.75)"></i>Check point</span><span><i class="ln"></i>Sequence</span><span><i class="ln rt"></i>Returned for correction</span></div></figure>
+<p>Step 3 is often skipped. If the layout keeps changing during modelling, the results describe a building that no longer exists.</p>
+<h2>ASET and RSET: the core comparison</h2>
+<ul><li><b>ASET</b> is the time from ignition until conditions where people are become untenable. It comes from the fire and smoke model.</li><li><b>RSET</b> is the time from ignition until the last person leaves the danger zone. It has four parts: detection, alarm, pre-movement and movement.</li><li><b>k</b> is the safety factor. It must be fixed in the brief before any result is known. A value of 1.5 is common for crowded areas.</li></ul>
+<p>Change the numbers below to see how each part matters. The preset values are for illustration only.</p>
+<div class="ar w" id="aset"><div class="in"><label for="p1">Detection <small>(s)</small><input id="p1" type="number" inputmode="decimal" min="0" step="10" value="60"/></label><label for="p2">Alarm <small>(s)</small><input id="p2" type="number" inputmode="decimal" min="0" step="10" value="30"/></label><label for="p3">Pre-movement <small>(s)</small><input id="p3" type="number" inputmode="decimal" min="0" step="10" value="120"/></label><label for="p4">Movement <small>(s)</small><input id="p4" type="number" inputmode="decimal" min="0" step="10" value="180"/></label><label for="as">ASET <small>(s)</small><input id="as" type="number" inputmode="decimal" min="0" step="10" value="660"/></label><label for="kk">Safety factor k <small></small><input id="kk" type="number" inputmode="decimal" min="0" step="0.1" value="1.5"/></label></div>
+<div class="br"><span><b>RSET × k</b><br/>RSET = <span id="rt"></span></span><div class="tr"><i id="s1" class="g1"></i><i id="s2" class="g2"></i><i id="s3" class="g3"></i><i id="s4" class="g4"></i><i id="s5" class="g5"></i></div><b>ASET</b><div class="tr"><i id="sa" class="gr"></i></div></div>
+<p class="kl"><span><i class="g1"></i>Detection</span><span><i class="g2"></i>Alarm</span><span><i class="g3"></i>Pre-movement</span><span><i class="g4"></i>Movement</span><span><i class="g5"></i>Margin from k</span><span><i class="gr"></i>ASET</span></p><p class="vr" id="vr" role="status"></p></div>
+<div class="box"><b class="t">A common error</b>Setting ASET to exactly 1.5 times RSET and declaring a pass. ASET must be found independently from the fire development, never derived from the evacuation time.</div>
+<h2>Tenability criteria used to find ASET</h2>
+<p>ASET for a zone ends as soon as one of the criteria below is exceeded. The values are typical of practice. Each project must state its own values and their source in the brief.</p>
+<div class="tb"><table><thead><tr><th>Criterion</th><th>Typical value</th><th>Meaning</th></tr></thead><tbody><tr><td>Smoke layer base</td><td>At least 2.0 m above the floor; 2.5 m in atria</td><td>People do not walk through smoke (QCVN 06, D.1.2 and 4.35)</td></tr><tr><td>Air temperature where people are</td><td>≤ 60 °C</td><td>Breathable for a short time</td></tr><tr><td>Radiant heat</td><td>≤ 2.5 kW/m²</td><td>Bearable for the few minutes needed to pass</td></tr><tr><td>Visibility</td><td>≥ 10 m in large spaces</td><td>Exits and signs can be seen</td></tr><tr><td>Fractional effective dose (FED)</td><td>≤ 0.3</td><td>Accumulated over time, not an instant value</td></tr></tbody></table></div>
+<h2>Choosing the design fire</h2>
+<p>The growth phase is usually described by Q = α × t², where Q is the heat release rate (kW) and t is time (seconds).</p>
+<div class="tb"><table><thead><tr><th>Growth rate</th><th>α (kW/s²)</th><th>Time to 1 MW</th><th>Typical fuel</th></tr></thead><tbody><tr><td>Slow</td><td>0.0029</td><td>about 600 s</td><td>Hard-to-ignite items, widely spaced</td></tr><tr><td>Medium</td><td>0.0117</td><td>about 300 s</td><td>Furniture, paper, luggage</td></tr><tr><td>Fast</td><td>0.0469</td><td>about 150 s</td><td>Retail goods, synthetic materials</td></tr><tr><td>Ultra-fast</td><td>0.1876</td><td>about 75 s</td><td>Flammable liquids, foams, high-piled goods</td></tr></tbody></table></div>
+<p>Under clause 1.5.4 of QCVN 06, the fire is treated as growing freely until something limits it, such as the building’s suppression system or a fire barrier. It must not be capped at a low value just because the area seems lightly furnished. If the design relies on a limited fire load, that limit becomes an operating duty under clause 1.5.3.</p>
+<h2>Six questions the justification must answer</h2>
+<ol><li>Which code requirement is not met, and where?</li><li>What is the purpose of that requirement?</li><li>What exactly is the alternative solution?</li><li>Is it supported by calculation, modelling or a recognised standard?</li><li>Do the fire scenarios cover fire development, evacuation and firefighting?</li><li>Which conditions must be kept during construction and operation?</li></ol>
+<p>Question 2 is missed most often. For example, the purpose of a travel distance limit is to limit how long a person stays in the space on fire. The justification must show that this time is still safe.</p>
+<h2>Tools and references</h2>
+<p>Fire and smoke modelling commonly uses FDS. Evacuation modelling commonly uses Pathfinder. The SFPE Handbook is an engineering reference on design fires, human behaviour and tenability, not a mandatory standard. The report must state the software version and mesh size, and compare at least two mesh sizes.</p>
+<h2>Frequently asked questions</h2>
+<details class="fq"><summary>Does PBD replace the whole code?</summary><p>No. PBD covers only the specific requirements that cannot be met. All other code requirements still apply.</p></details>
+<details class="fq"><summary>Must the justification be redone when the design changes?</summary><p>It must be reassessed if the change affects exits, occupant numbers, smoke zones, exhaust flow or the time systems start. Decorative changes that do not affect these only need to be recorded.</p></details>
+<details class="fq"><summary>Is the SFPE Handbook mandatory in Vietnam?</summary><p>No. It is an engineering reference. It can support the calculations, but acceptance rests with the competent authority for each project.</p></details>
+<details class="fq"><summary>Which part of RSET is usually underestimated?</summary><p>Pre-movement time, from hearing the alarm to actually starting to walk. Evacuation software gives movement time; the engineer must determine and add the other three parts.</p></details>
+<h2>Related articles</h2>
+<div class="rel w"><a href="/en/kien-thuc/hieu-cach-tinh-hut-khoi.html">Smoke exhaust explained in 5 minutes</a><a href="/en/kien-thuc/ma-tran-lien-dong-khi-co-chay.html">Fire cause and effect matrix</a><a href="/en/kien-thuc/thu-tuc-pccc-sau-nghi-dinh-347.html">Fire safety procedures after Decree 347</a><a href="/en/kien-thuc/nfpa-5000-nha-tren-150m.html">Buildings above 150 m: applying NFPA 5000</a></div>
+<div class="cta w"><h2>Is there a code requirement your project cannot meet?</h2><p>VIETSAFE E&amp;C reviews the code, models fire, smoke and evacuation, and prepares the technical justification with your design team.</p><a href="/en/#contact">Request a consultation</a></div>
+<div class="src"><b>Legal basis and sources</b><ul><li>QCVN 06:2022/BXD with Amendment 1:2023 (Circular 09/2023/TT-BXD): clauses 1.1.10, 1.5.3, 1.5.4, 4.35; Annex D.</li><li>QCVN 10:2025/BCA (Circular 103/2025/TT-BCA): clause 1.1.6.</li><li>SFPE Handbook of Fire Protection Engineering.</li></ul>For technical reference. Check the original texts in force before applying this content to a specific project. Vietnamese legal texts prevail over this translation.</div>
+</main>
+<footer class="ft"><div><div><b>VIETSAFE E&amp;C Joint Stock Company</b><br/>www.vnsec.com.vn · info@vnsec.com.vn</div><div class="r">YOUR SAFETY – OUR SUCCESS<br/>© 2026 VIETSAFE E&amp;C</div></div></footer>
+<script>(function(){var $=function(i){return document.getElementById(i)},I=['p1','p2','p3','p4','as','kk'],u=0;
+function n(i){var x=parseFloat($(i).value);return isFinite(x)&&x>0?x:0}
+function run(){var a=[n('p1'),n('p2'),n('p3'),n('p4')],R=a[0]+a[1]+a[2]+a[3],k=Math.max(1,n('kk')),A=n('as'),N=R*k,M=Math.max(N,A)*1.04||1,f=function(x){return Math.round(x).toLocaleString('en-US')+' s'};
+a.push(N-R);a.forEach(function(x,j){var e=$('s'+(j+1));e.style.width=x/M*100+'%';e.textContent=x/M>.08?f(x):''});$('sa').style.width=A/M*100+'%';$('sa').textContent=f(A);
+$('rt').textContent=f(R);$('vr').textContent=A>=N?'Pass: @ needed, ASET has # to spare.'.replace('#',f(A-N)).replace('@',f(N)):'Fail: @ needed, ASET is # short. The design must change.'.replace('#',f(N-A)).replace('@',f(N))}
+I.forEach(function(i){$(i).addEventListener('input',function(){run();if(!u){u=1;if(window.gtag)gtag('event','calc_use',{calc_name:'aset_rset',page_lang:document.documentElement.lang})}})});run()})();</script>
+</body>
+</html>

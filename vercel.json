@@ -31,6 +31,16 @@
       "source": "/en/kien-thuc/chu-dau-tu-trach-nhiem-pccc-ket-hop-tu-van.html",
       "destination": "/en/kien-thuc/bo-kiem-tra-nghiem-thu-pccc-nghi-quyet-66-18.html",
       "permanent": true
+    },
+    {
+      "source": "/kien-thuc/tinh-toan-pbd-theo-sfpe.html",
+      "destination": "/kien-thuc/luan-chung-ky-thuat-thiet-ke-theo-tinh-nang-pbd.html",
+      "permanent": true
+    },
+    {
+      "source": "/en/kien-thuc/tinh-toan-pbd-theo-sfpe.html",
+      "destination": "/en/kien-thuc/luan-chung-ky-thuat-thiet-ke-theo-tinh-nang-pbd.html",
+      "permanent": true
     }
   ]
 }
