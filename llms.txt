@@ -6,16 +6,16 @@
 
 VIETSAFE E&C cung cấp dịch vụ tư vấn, thiết kế, thẩm định và nghiệm thu hệ thống PCCC theo tiêu chuẩn NFPA và QCVN. Công ty áp dụng phương pháp thiết kế theo hiệu năng (Performance-Based Design – PBD) kết hợp mô phỏng cháy bằng FDS (Fire Dynamics Simulator) và mô phỏng thoát nạn bằng Pathfinder.
 
-Thành lập: 2025 | Thành viên NFPA | Trụ sở: Hà Nội & TP. Hồ Chí Minh
+Thành lập: 2025 | Thành viên NFPA | Trụ sở: Hà Nội
 
 ## Dịch vụ chính
 
-- **S-01 – Luận chứng kỹ thuật PCCC**: Lập hồ sơ xin phép, thẩm duyệt thiết kế PCCC theo Luật PCCC 55/2024
+- **S-01 – Luận chứng kỹ thuật PCCC**: Lập luận chứng và hồ sơ thẩm định thiết kế về PCCC theo Luật PCCC và CNCH 55/2024
 - **S-02 – Thiết kế hệ thống PCCC**: Thiết kế hệ thống báo cháy, chữa cháy, thoát nạn cho mọi loại công trình
 - **S-03 – Thiết kế theo hiệu năng (PBD)**: Áp dụng SFPE Handbook, NFPA 101, mô phỏng FDS + Pathfinder
 - **S-04 – Chiến lược An toàn Sinh mạng (FLS)**: Fire Life Safety strategy cho nhà cao tầng, sân bay, metro
 - **S-05 – Thẩm định độc lập PCCC**: Peer review hồ sơ thiết kế, kiểm tra tuân thủ tiêu chuẩn
-- **S-06 – Nghiệm thu & hỗ trợ vận hành**: Hỗ trợ nghiệm thu hệ thống, tự nghiệm thu theo Nghị định 136/2020
+- **S-06 – Nghiệm thu & hỗ trợ vận hành**: Hỗ trợ chủ đầu tư tự nghiệm thu theo Luật 55/2024 và Nghị định 105/2025 (sửa đổi bởi Nghị định 347/2026)
 
 ## Lĩnh vực chuyên sâu
 
@@ -27,22 +27,22 @@ Thành lập: 2025 | Thành viên NFPA | Trụ sở: Hà Nội & TP. Hồ Chí M
 
 ## Tiêu chuẩn áp dụng
 
-NFPA 1, NFPA 13, NFPA 72, NFPA 101, NFPA 855, NFPA 5000, QCVN 06:2022/BXD, Luật PCCC 55/2024, Nghị định 136/2020/NĐ-CP
+NFPA 1, NFPA 13, NFPA 72, NFPA 101, NFPA 855, NFPA 5000, QCVN 06:2022/BXD, Luật PCCC và CNCH 55/2024/QH15, Nghị định 105/2025/NĐ-CP, Nghị định 347/2026/NĐ-CP
 
 ## Bài viết kỹ thuật (Kiến thức)
 
 - [PCCC cho BESS theo NFPA 855](https://www.vnsec.com.vn/kien-thuc/pccc-bess-nfpa-855.html): Thiết kế PCCC cho hệ thống lưu trữ pin, phân loại EQ, phát hiện thermal runaway
 - [NFPA 5000 cho nhà trên 150m](https://www.vnsec.com.vn/kien-thuc/nfpa-5000-nha-tren-150m.html): Yêu cầu PCCC cho siêu cao tầng theo NFPA 5000
-- [Tự nghiệm thu PCCC 2025](https://www.vnsec.com.vn/kien-thuc/tu-nghiem-thu-pccc-2025.html): Quy trình tự nghiệm thu theo Nghị định 136/2020
 - [FM200/HFC227ea chữa cháy khí sạch](https://www.vnsec.com.vn/kien-thuc/fm200-hfc227ea-chua-chay-khi-sach.html): Hệ thống chữa cháy khí sạch FM200
 - [Tính toán PBD theo SFPE](https://www.vnsec.com.vn/kien-thuc/tinh-toan-pbd-theo-sfpe.html): Phương pháp tính toán thiết kế theo hiệu năng
 - [Bảng tính toán hút khói theo TCVN 5687:2024 (Phụ lục H)](https://www.vnsec.com.vn/kien-thuc/tinh-toan-hut-khoi-tcvn-5687-2024.html): Bảng tra cứu tham số và công cụ tính trực tuyến lưu lượng hút khói cho gian phòng/bể khói theo phương pháp chu vi đám cháy TCVN 5687:2024 — chu vi đám cháy giai đoạn đầu Pt, khối lượng khói G (H.3) và G1 bảo vệ cửa thoát nạn (H.5, Ad theo H.6–H.13), G thiết kế = max(G; G1), quy đổi lưu lượng thể tích, rò rỉ van (7.4), số cửa thu khói (7.6), cấp bù (G.10–G.11); có mặt bằng/mặt cắt và biểu đồ độ nhạy (chỉ TCVN, không NFPA)
-- [Chủ đầu tư & trách nhiệm PCCC](https://www.vnsec.com.vn/kien-thuc/chu-dau-tu-trach-nhiem-pccc-ket-hop-tu-van.html): Trách nhiệm PCCC của chủ đầu tư kết hợp tư vấn
 - [PCCC xe điện – So sánh 3 khu vực theo Sửa đổi 01:2026 QCVN 04](https://www.vnsec.com.vn/kien-thuc/xe-dien-khu-sac-doi-pin-qcvn04-2026.html): Bảng so sánh khu để xe điện / khu sạc / khu đổi pin theo Thông tư 31/2026/TT-BXD – khoang cháy, chữa cháy tự động, giới hạn diện tích, dung lượng pin
-- [Trình tự thủ tục đầu tư xây dựng dự án – cập nhật 2026](https://www.vnsec.com.vn/kien-thuc/trinh-tu-thu-tuc-dau-tu-xay-dung-2026.html): Sơ đồ trình tự thủ tục ĐTXD áp dụng từ 01/7/2026 (tích hợp Xây dựng, Môi trường, PCCC) theo Luật XD 135/2025, NĐ 217/2026, NĐ 207/2026, NQ 66.18 & 66.19/2026; 12 điểm thay đổi và căn cứ pháp lý
+- [Thủ tục PCCC sau Nghị định 347/2026](https://www.vnsec.com.vn/kien-thuc/thu-tuc-pccc-sau-nghi-dinh-347.html): Công cụ tra thủ tục theo loại công trình và sơ đồ trách nhiệm từng bên: thẩm tra, thẩm định, nghiệm thu, khai báo kết quả
+- [Chủ đầu tư tự nghiệm thu PCCC](https://www.vnsec.com.vn/kien-thuc/chu-dau-tu-tu-nghiem-thu-pccc.html): Sơ đồ 5 bước, hồ sơ phải lưu, bảng kiểm 44 mục đánh dấu trực tuyến hoặc tải Excel
+- [Trình tự thủ tục đầu tư xây dựng dự án – cập nhật 2026](https://www.vnsec.com.vn/kien-thuc/trinh-tu-thu-tuc-dau-tu-xay-dung-2026.html): Sơ đồ trình tự thủ tục ĐTXD áp dụng từ 01/7/2026 (tích hợp Xây dựng, Môi trường, PCCC) theo Luật XD 135/2025, NĐ 217/2026, NĐ 207/2026, NQ 66.18 & 66.19/2026; 13 điểm thay đổi và căn cứ pháp lý; đã cập nhật Nghị định 347/2026
 - [Nghị định 207/2026/NĐ-CP – Phân định trách nhiệm quản lý chất lượng, thi công, bảo trì](https://www.vnsec.com.vn/kien-thuc/nghi-dinh-207-2026-phan-dinh-trach-nhiem.html): Trách nhiệm của Chủ đầu tư, Tư vấn giám sát, Nhà thầu thi công và Tư vấn thiết kế theo NĐ quy định chi tiết Luật Xây dựng 135/2025/QH15; hiệu lực 01/7/2026, thay thế NĐ 06/2021/NĐ-CP
 - [Phân cấp công trình theo Thông tư 34/2026/TT-BXD](https://www.vnsec.com.vn/kien-thuc/phan-cap-cong-trinh-tt34-2026.html): Bảng tra cứu ngưỡng phân cấp Đặc biệt → Cấp IV cho Nhiệt điện, LNG/Xăng dầu, Nhà cao tầng, Sân bay và Đường sắt đô thị (hiệu lực 01/7/2026, thay thế TT 06/2021)
-- [Bỏ kiểm tra nghiệm thu PCCC theo Nghị quyết 66.18/2026/NQ-CP](https://www.vnsec.com.vn/kien-thuc/bo-kiem-tra-nghiem-thu-pccc-nghi-quyet-66-18.html): Phân tích pháp lý — bãi bỏ kiểm tra nghiệm thu PCCC của Cảnh sát PCCC nhưng giữ lớp kiểm tra công trình của cơ quan xây dựng; phân bổ trách nhiệm cho chủ đầu tư
+- [Bỏ kiểm tra nghiệm thu PCCC theo Nghị quyết 66.18/2026/NQ-CP](https://www.vnsec.com.vn/kien-thuc/bo-kiem-tra-nghiem-thu-pccc-nghi-quyet-66-18.html): Các mốc thời gian, sáu lớp kiểm soát an toàn cháy và trách nhiệm của từng bên theo Nghị quyết 66.18 và Nghị định 347/2026
 - [Chuẩn hóa giao diện liên thông ĐSĐT Trung Quốc](https://www.vnsec.com.vn/kien-thuc/chuan-hoa-giao-dien-lien-thong-dsdt-trung-quoc.html): Cách Trung Quốc dùng chuẩn giao diện CAMET phá thế độc quyền công nghệ — bài học cho chủ đầu tư đường sắt đô thị Việt Nam
 
 ## Dự án tiêu biểu
@@ -57,5 +57,5 @@ NFPA 1, NFPA 13, NFPA 72, NFPA 101, NFPA 855, NFPA 5000, QCVN 06:2022/BXD, Luậ
 
 - Website: https://www.vnsec.com.vn/
 - Email: info@vnsec.com.vn
-- Hà Nội: Tầng 8, 71 Nguyễn Chí Thanh
-- TP. HCM: Tầng 14, Vincom Center Đồng Khởi
+- Điện thoại: +84-24-3783 4392
+- Địa chỉ: Tầng 5, Tòa nhà VIMECO, Lô E9, Đường Phạm Hùng, Phường Yên Hòa, Hà Nội

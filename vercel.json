@@ -11,6 +11,26 @@
       "has": [{ "type": "host", "value": "mail.vnsec.com.vn" }],
       "destination": "https://outlook.office.com/owa/vnsec.com.vn",
       "permanent": true
+    },
+    {
+      "source": "/kien-thuc/tu-nghiem-thu-pccc-2025.html",
+      "destination": "/kien-thuc/bo-kiem-tra-nghiem-thu-pccc-nghi-quyet-66-18.html",
+      "permanent": true
+    },
+    {
+      "source": "/kien-thuc/chu-dau-tu-trach-nhiem-pccc-ket-hop-tu-van.html",
+      "destination": "/kien-thuc/bo-kiem-tra-nghiem-thu-pccc-nghi-quyet-66-18.html",
+      "permanent": true
+    },
+    {
+      "source": "/en/kien-thuc/tu-nghiem-thu-pccc-2025.html",
+      "destination": "/en/kien-thuc/bo-kiem-tra-nghiem-thu-pccc-nghi-quyet-66-18.html",
+      "permanent": true
+    },
+    {
+      "source": "/en/kien-thuc/chu-dau-tu-trach-nhiem-pccc-ket-hop-tu-van.html",
+      "destination": "/en/kien-thuc/bo-kiem-tra-nghiem-thu-pccc-nghi-quyet-66-18.html",
+      "permanent": true
     }
   ]
 }
