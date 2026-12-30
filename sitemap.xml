@@ -52,12 +52,6 @@
     <changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.vnsec.com.vn/kien-thuc/tinh-toan-pbd-theo-sfpe.html</loc>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/tinh-toan-pbd-theo-sfpe.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/tinh-toan-pbd-theo-sfpe.html"/>
-    <changefreq>monthly</changefreq><priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.vnsec.com.vn/kien-thuc/fm200-hfc227ea-chua-chay-khi-sach.html</loc><lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/fm200-hfc227ea-chua-chay-khi-sach.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/fm200-hfc227ea-chua-chay-khi-sach.html"/>
@@ -156,12 +150,6 @@
     <changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.vnsec.com.vn/en/kien-thuc/tinh-toan-pbd-theo-sfpe.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/tinh-toan-pbd-theo-sfpe.html"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/tinh-toan-pbd-theo-sfpe.html"/>
-    <changefreq>monthly</changefreq><priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.vnsec.com.vn/en/kien-thuc/fm200-hfc227ea-chua-chay-khi-sach.html</loc><lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/fm200-hfc227ea-chua-chay-khi-sach.html"/>
     <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/fm200-hfc227ea-chua-chay-khi-sach.html"/>
@@ -210,4 +198,76 @@
     <changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
 
+  <url>
+    <loc>https://www.vnsec.com.vn/kien-thuc/luan-chung-ky-thuat-thiet-ke-theo-tinh-nang-pbd.html</loc><lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/luan-chung-ky-thuat-thiet-ke-theo-tinh-nang-pbd.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/luan-chung-ky-thuat-thiet-ke-theo-tinh-nang-pbd.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.vnsec.com.vn/en/kien-thuc/luan-chung-ky-thuat-thiet-ke-theo-tinh-nang-pbd.html</loc><lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/luan-chung-ky-thuat-thiet-ke-theo-tinh-nang-pbd.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/luan-chung-ky-thuat-thiet-ke-theo-tinh-nang-pbd.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.vnsec.com.vn/kien-thuc/ma-tran-lien-dong-khi-co-chay.html</loc><lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/ma-tran-lien-dong-khi-co-chay.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/ma-tran-lien-dong-khi-co-chay.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.vnsec.com.vn/en/kien-thuc/ma-tran-lien-dong-khi-co-chay.html</loc><lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/ma-tran-lien-dong-khi-co-chay.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/ma-tran-lien-dong-khi-co-chay.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.vnsec.com.vn/kien-thuc/thiet-ke-tong-the-kho-xang-dau.html</loc><lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/thiet-ke-tong-the-kho-xang-dau.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/thiet-ke-tong-the-kho-xang-dau.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.vnsec.com.vn/en/kien-thuc/thiet-ke-tong-the-kho-xang-dau.html</loc><lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/thiet-ke-tong-the-kho-xang-dau.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/thiet-ke-tong-the-kho-xang-dau.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.vnsec.com.vn/kien-thuc/thiet-ke-kho-lng-nha-may-dien-khi.html</loc><lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/thiet-ke-kho-lng-nha-may-dien-khi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/thiet-ke-kho-lng-nha-may-dien-khi.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.vnsec.com.vn/en/kien-thuc/thiet-ke-kho-lng-nha-may-dien-khi.html</loc><lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/thiet-ke-kho-lng-nha-may-dien-khi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/thiet-ke-kho-lng-nha-may-dien-khi.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.vnsec.com.vn/kien-thuc/hieu-cach-tinh-hut-khoi.html</loc><lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/hieu-cach-tinh-hut-khoi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/hieu-cach-tinh-hut-khoi.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.vnsec.com.vn/en/kien-thuc/hieu-cach-tinh-hut-khoi.html</loc><lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/hieu-cach-tinh-hut-khoi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/hieu-cach-tinh-hut-khoi.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.vnsec.com.vn/kien-thuc/tinh-luong-khi-hfc-227ea.html</loc><lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/tinh-luong-khi-hfc-227ea.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/tinh-luong-khi-hfc-227ea.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.vnsec.com.vn/en/kien-thuc/tinh-luong-khi-hfc-227ea.html</loc><lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/kien-thuc/tinh-luong-khi-hfc-227ea.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/kien-thuc/tinh-luong-khi-hfc-227ea.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
 </urlset>
