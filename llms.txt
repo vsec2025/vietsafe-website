@@ -54,6 +54,19 @@ NFPA 1, NFPA 13, NFPA 72, NFPA 101, NFPA 855, NFPA 5000, QCVN 06:2022/BXD, Luậ
 - [Thiết kế tổng thể kho LPG và trạm chiết nạp](https://www.vnsec.com.vn/kien-thuc/thiet-ke-kho-lpg-tram-chiet-nap.html): Mặt bằng có khoảng cách, dòng LPG qua trạm, vùng nguy hiểm nổ, ví dụ tính nước làm mát
 - [Chữa cháy kho giá kệ cao tầng](https://www.vnsec.com.vn/kien-thuc/chua-chay-kho-gia-ke-cao-tang.html): Chọn đầu phun dưới mái hay trong giá theo TCVN 14496:2025, mặt cắt và ví dụ tính
 
+## Loạt bài thiết kế an toàn cháy theo tính năng (Performance-based fire safety design)
+
+Tám bài dựa trên C/VM2 (New Zealand, bản thứ hai, hiệu lực 28/7/2025), đối chiếu với QCVN 06:2022/BXD (văn bản hợp nhất 92/2026/VBHN-TT-BXD). C/VM2 không bắt buộc áp dụng tại Việt Nam. Mỗi bài có bản tiếng Anh.
+
+- [10 kịch bản cháy phải kiểm tra](https://www.vnsec.com.vn/kien-thuc/10-kich-ban-chay-thiet-ke-pbd.html): Mười kịch bản cháy của C/VM2 (New Zealand), kịch bản nào phải mô phỏng, kịch bản nào chỉ cần giải pháp cấu tạo, đối chiếu QCVN 06 ([English: Ten fire scenarios to check](https://www.vnsec.com.vn/en/kien-thuc/10-kich-ban-chay-thiet-ke-pbd.html))
+- [Tính thời gian thoát nạn (RSET)](https://www.vnsec.com.vn/kien-thuc/tinh-thoi-gian-thoat-nan-rset.html): Công thức RSET, thời gian tiền di chuyển theo loại nhà, lưu lượng qua cửa, ví dụ tính từng bước ([English: Calculating escape time (RSET)](https://www.vnsec.com.vn/en/kien-thuc/tinh-thoi-gian-thoat-nan-rset.html))
+- [Chọn đám cháy thiết kế](https://www.vnsec.com.vn/kien-thuc/chon-dam-chay-thiet-ke.html): Tốc độ phát triển đám cháy, công suất 20 MW và 50 MW, tải trọng cháy theo công năng, ảnh hưởng của sprinkler ([English: Choosing the design fire](https://www.vnsec.com.vn/en/kien-thuc/chon-dam-chay-thiet-ke.html))
+- [Kiểm tra khi một hệ thống PCCC hỏng](https://www.vnsec.com.vn/kien-thuc/kiem-tra-khi-he-thong-pccc-hong.html): Phép kiểm tra cho hỏng lần lượt từng hệ thống PCCC: khi nào áp dụng, hệ thống nào được miễn, đối chiếu QCVN 06 ([English: Checking for a failed fire safety system](https://www.vnsec.com.vn/en/kien-thuc/kiem-tra-khi-he-thong-pccc-hong.html))
+- [Cháy lan sang công trình bên cạnh](https://www.vnsec.com.vn/kien-thuc/chay-lan-sang-cong-trinh-ben-canh.html): Ngưỡng 30 và 16 kW/m², cách xác định khoảng cách và phần tường ngoài không được bảo vệ, đối chiếu Phụ lục E QCVN 06 ([English: Fire spread to neighbouring buildings](https://www.vnsec.com.vn/en/kien-thuc/chay-lan-sang-cong-trinh-ben-canh.html))
+- [Cháy lan theo mặt ngoài nhà](https://www.vnsec.com.vn/kien-thuc/chay-lan-theo-mat-ngoai-nha.html): Ba đường cháy lan theo mặt ngoài, vật liệu ốp, ngăn cháy trong khe rỗng, mái thấp sát tường cao, đối chiếu QCVN 06 ([English: Fire spread up the façade](https://www.vnsec.com.vn/en/kien-thuc/chay-lan-theo-mat-ngoai-nha.html))
+- [Kết cấu cần chịu lửa bao lâu?](https://www.vnsec.com.vn/kien-thuc/thoi-gian-chiu-lua-tuong-duong.html): Công thức thời gian chịu lửa tương đương, vai trò của tải trọng cháy và thông gió, ví dụ tính, đối chiếu bậc chịu lửa QCVN 06 ([English: How long must the structure resist fire?](https://www.vnsec.com.vn/en/kien-thuc/thoi-gian-chiu-lua-tuong-duong.html))
+- [Tiếp cận chữa cháy cho lính cứu hỏa](https://www.vnsec.com.vn/kien-thuc/tiep-can-chua-chay-cho-linh-cuu-hoa.html): Đường và bãi đỗ xe chữa cháy, lối vào từ trên cao, thang máy chữa cháy, tầm với vòi, đối chiếu QCVN 06 mục 6 ([English: Access for firefighters](https://www.vnsec.com.vn/en/kien-thuc/tiep-can-chua-chay-cho-linh-cuu-hoa.html))
+
 ## Dự án tiêu biểu
 
 - Sân bay Long Thành (giai đoạn 1)
