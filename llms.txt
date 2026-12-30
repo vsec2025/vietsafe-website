@@ -4,25 +4,26 @@
 
 ## Giới thiệu
 
-VIETSAFE E&C cung cấp dịch vụ tư vấn, thiết kế, thẩm định và nghiệm thu hệ thống PCCC theo tiêu chuẩn NFPA và QCVN. Công ty áp dụng phương pháp thiết kế theo hiệu năng (Performance-Based Design – PBD) kết hợp mô phỏng cháy bằng FDS (Fire Dynamics Simulator) và mô phỏng thoát nạn bằng Pathfinder.
+VIETSAFE E&C cung cấp dịch vụ tư vấn, thiết kế, thẩm tra và hỗ trợ nghiệm thu hệ thống PCCC theo tiêu chuẩn NFPA và QCVN. Công ty áp dụng phương pháp thiết kế theo hiệu năng (Performance-Based Design – PBD) kết hợp mô phỏng cháy bằng FDS (Fire Dynamics Simulator) và mô phỏng thoát nạn bằng Pathfinder.
 
 Thành lập: 2025 | Thành viên NFPA | Trụ sở: Hà Nội
 
 ## Dịch vụ chính
 
-- **S-01 – Luận chứng kỹ thuật PCCC**: Lập luận chứng và hồ sơ thẩm định thiết kế về PCCC theo Luật PCCC và CNCH 55/2024
-- **S-02 – Thiết kế hệ thống PCCC**: Thiết kế hệ thống báo cháy, chữa cháy, thoát nạn cho mọi loại công trình
-- **S-03 – Thiết kế theo hiệu năng (PBD)**: Áp dụng SFPE Handbook, NFPA 101, mô phỏng FDS + Pathfinder
-- **S-04 – Chiến lược An toàn Sinh mạng (FLS)**: Fire Life Safety strategy cho nhà cao tầng, sân bay, metro
-- **S-05 – Thẩm định độc lập PCCC**: Peer review hồ sơ thiết kế, kiểm tra tuân thủ tiêu chuẩn
-- **S-06 – Nghiệm thu & hỗ trợ vận hành**: Hỗ trợ chủ đầu tư tự nghiệm thu theo Luật 55/2024 và Nghị định 105/2025 (sửa đổi bởi Nghị định 347/2026)
+- **S-01 – Chiến lược an toàn sinh mạng và PCCC (FLS)**: Báo cáo chiến lược cho nhà siêu cao tầng, sân bay, metro, dầu khí
+- **S-02 – Thiết kế hệ thống PCCC**: Báo cháy, chữa cháy nước, khí, bọt, hút khói, cấp nước chữa cháy theo QCVN 06 và TCVN
+- **S-03 – Thiết kế công trình công nghiệp**: Kho, cảng xăng dầu, LPG, LNG, hóa chất và nhựa đường
+- **S-04 – Áp dụng tiêu chuẩn nước ngoài**: So sánh NFPA với QCVN, thuyết minh để người quyết định đầu tư chấp thuận
+- **S-05 – Thẩm tra thiết kế và hỗ trợ nghiệm thu**: Hỗ trợ chủ đầu tư tự nghiệm thu theo Luật 55/2024 và Nghị định 105/2025 (sửa đổi bởi Nghị định 347/2026)
+- **S-06 – Phương án PCCC và CNCH**: Phương án chữa cháy, cứu nạn cứu hộ và ứng cứu khẩn cấp
+- **S-07 – Thiết kế theo hiệu năng (PBD) và mô phỏng**: Mô phỏng cháy khói FDS, thoát nạn Pathfinder, luận chứng kỹ thuật
 
 ## Lĩnh vực chuyên sâu
 
 - Nhà cao tầng (trên 50m, trên 150m theo NFPA 5000)
 - Sân bay & hàng không (Long Thành, T3 Tân Sơn Nhất)
 - Metro & giao thông ngầm (Cát Linh – Hà Đông)
-- Công nghiệp & LNG (Nghi Sơn, VinFast)
+- Công nghiệp, lọc hóa dầu (Nghi Sơn, VinFast)
 - Lưu trữ năng lượng BESS (theo NFPA 855)
 
 ## Tiêu chuẩn áp dụng
@@ -73,7 +74,7 @@ Trang tập hợp loạt bài, quy trình và dịch vụ: [Thiết kế an toà
 
 - Sân bay Long Thành (giai đoạn 1)
 - Nhà ga T3 Tân Sơn Nhất
-- Lọc dầu Nghi Sơn (LNG)
+- Nhà máy Lọc hóa dầu Nghi Sơn
 - Nhà máy VinFast Hải Phòng
 - Metro Cát Linh – Hà Đông
 
