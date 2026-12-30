@@ -88,7 +88,7 @@ h3{font-size:13.5px;font-weight:800;text-transform:uppercase;color:var(--dark);m
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}
 .cap{color:var(--cap);font-size:12px}
 .note{background:#fff5f6;border-left:4px solid var(--red);padding:10px 13px;border-radius:0 6px 6px 0;font-size:12.5px;color:#555;margin:4px 0 14px}
-.eqwrap .katex-display{margin:8px 0;overflow-x:auto;overflow-y:hidden}
+.eqwrap .katex-display{margin:2px 0;padding:7px 0;overflow-x:auto;overflow-y:hidden}
 .fig2{background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px;overflow-x:auto}.fig2 svg{width:100%;height:auto;min-width:560px;display:block}.dl{font:inherit;font-weight:700;font-size:12px;background:var(--red);color:#fff;border:0;border-radius:5px;padding:8px 14px;cursor:pointer}
 .footer{background:#111;color:rgba(255,255,255,0.5);padding:2rem;text-align:center;font-size:0.8rem}
 .footer a{color:rgba(255,255,255,0.5)}.footer b{color:var(--red)}
@@ -424,7 +424,7 @@ function calc(){
 }
 function tagHTML(ok,t){var c=ok===null?'na':(ok?'ok':'bad');return '<span class="tag '+c+'">'+t+'</span>';}
 function sb(x){return String(x).replace(/([A-Za-zρΔγκ])_([A-Za-z]+)/g,'$1<sub>$2</sub>').replace(/\^([0-9,.]+)/g,'<sup>$1</sup>');}
-function chartMake(id,cfg){if(!window.Chart)return;if(charts[id])charts[id].destroy();Chart.defaults.font.family='Montserrat, Arial';Chart.defaults.color='#333';charts[id]=new Chart($(id),cfg);}
+function chartMake(id,cfg){if(!window.Chart)return;if(charts[id])charts[id].destroy();Chart.defaults.font.family='Montserrat, Arial';Chart.defaults.color='#333';Chart.defaults.locale='vi-VN';charts[id]=new Chart($(id),cfg);}
 function run(){
   $('rowYc').classList.toggle('hide',$('curtain').value!=='1');
   document.querySelectorAll('.g1rows').forEach(function(e){e.classList.toggle('hide',$('g1on').value!=='1');});
@@ -497,7 +497,7 @@ function run(){
       backgroundColor:fuels.map(function(k){return k===r.fuelK?RED:GREY;})}]},
     options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},
       scales:{y:{beginAtZero:true,title:{display:true,text:'m³/h'}}}}});
-  $('tY').innerHTML='<thead><tr><th>Y (m)</th><th>G (kg/h)</th><th>L (m³/h)</th><th>L_TK (m³/h)</th></tr></thead><tbody>'+
+  $('tY').innerHTML='<thead><tr><th>Y (m)</th><th>G (kg/h)</th><th>L (m³/h)</th><th>L<sub>TK</sub> (m³/h)</th></tr></thead><tbody>'+
     sY.filter(function(o){return Math.abs(o.Y*2-Math.round(o.Y*2))<1e-9;}).map(function(o){
       return '<tr><td class="n">'+f0(o.Y,1)+(o.Y>4?' *':'')+'</td><td class="n">'+f0(o.G)+'</td><td class="n">'+f0(o.L)+'</td><td class="n">'+f0((o.G*r.k_ro+r.Gv)/r.rho_k)+'</td></tr>';}).join('')+
     '</tbody><tfoot><tr><td colspan="4" class="cap">* Y &gt; 4 m: ngoài phạm vi H.2, chỉ để tham khảo.</td></tr></tfoot>';
