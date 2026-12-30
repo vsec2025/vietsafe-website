@@ -1,500 +1,240 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thiết kế theo Hiệu năng PBD &amp; Mô phỏng PCCC | VIETSAFE E&amp;C</title>
-  <meta name="description" content="Dịch vụ thiết kế PCCC theo hiệu năng (PBD): mô phỏng cháy &amp; khói (FDS/PyroSim), mô phỏng thoát nạn (Pathfinder), luận chứng kỹ thuật, đánh giá rủi ro cháy. Dự án thực tế: Sân bay Phú Quốc, Nhà ga T2 Nội Bài. VIETSAFE E&amp;C — chuyên gia hàng đầu Việt Nam." />
-  <meta name="keywords" content="thiết kế PCCC theo hiệu năng, PBD fire design, mô phỏng cháy khói FDS PyroSim, mô phỏng thoát nạn Pathfinder, ASET RSET, luận chứng kỹ thuật PCCC, đánh giá rủi ro cháy, performance-based design Vietnam, fire simulation Vietnam, NFPA 5000 Vietnam" />
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
-  <meta name="author" content="VIETSAFE E&amp;C Joint Stock Company" />
-  
-  <!-- Open Graph -->
-  <meta property="og:title" content="Thiết kế theo Hiệu năng PBD &amp; Mô phỏng PCCC — VIETSAFE E&amp;C" />
-  <meta property="og:description" content="Mô phỏng cháy khói (FDS), mô phỏng thoát nạn (Pathfinder), luận chứng kỹ thuật PCCC cho nhà siêu cao tầng, sân bay, metro tại Việt Nam." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.vnsec.com.vn/pbd.html" />
-  <meta property="og:image" content="https://www.vnsec.com.vn/sim-phu-quoc.jpg" />
-  <meta property="og:locale" content="vi_VN" />
-  <meta property="og:locale:alternate" content="en_US" />
-  
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Thiết kế theo Hiệu năng PBD &amp; Mô phỏng — VIETSAFE E&amp;C" />
-  
-  <!-- Hreflang -->
-  <link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/pbd.html" />
-  <link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/pbd.html?lang=en" />
-  <link rel="alternate" hreflang="x-default" href="https://www.vnsec.com.vn/pbd.html" />
-  <link rel="canonical" href="https://www.vnsec.com.vn/pbd.html" />
-  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'"/>
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"/></noscript>
-
-  <!-- GEO/AEO: JSON-LD Schema -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Service",
-        "@id": "https://www.vnsec.com.vn/pbd.html#service",
-        "name": "Thiết kế theo Hiệu năng PBD & Mô phỏng PCCC",
-        "alternateName": "Performance-Based Fire Design & Fire Simulation",
-        "provider": {
-          "@type": "Organization",
-          "name": "VIETSAFE E&C",
-          "url": "https://www.vnsec.com.vn/"
-        },
-        "description": "Dịch vụ thiết kế PCCC theo hiệu năng gồm: mô phỏng cháy & khói bằng FDS/PyroSim, mô phỏng thoát nạn bằng Pathfinder/STEPS, luận chứng kỹ thuật PCCC, đánh giá rủi ro cháy (FRA/QRA) theo tiêu chuẩn NFPA, BS 7974, ISO/TR 16738 và QCVN cho công trình đặc thù tại Việt Nam.",
-        "areaServed": "Vietnam",
-        "url": "https://www.vnsec.com.vn/pbd.html",
-        "serviceType": ["Fire Simulation", "Performance-Based Design", "Evacuation Modeling", "Fire Risk Assessment"],
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "Dịch vụ PBD & Mô phỏng",
-          "itemListElement": [
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mô phỏng cháy & khói (FDS/PyroSim)", "description": "Mô phỏng lan truyền cháy và khói trong công trình bằng phần mềm FDS/PyroSim. Kiểm chứng hệ thống hút khói, xác định ngưỡng tầm nhìn và nhiệt độ." } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mô phỏng thoát nạn (Pathfinder/STEPS)", "description": "Mô phỏng di chuyển thoát nạn người theo kịch bản cháy, tính ASET và RSET để chứng minh điều kiện an toàn thoát nạn." } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Luận chứng kỹ thuật PCCC", "description": "Lập hồ sơ luận chứng so sánh, xin chấp thuận áp dụng tiêu chuẩn NFPA/BS thay thế QCVN cho công trình vượt khung." } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Đánh giá rủi ro cháy nổ (FRA/QRA)", "description": "Phân tích định tính và định lượng rủi ro cháy nổ theo NFPA 855, API, EN cho công trình công nghiệp, BESS, dầu khí." } }
-          ]
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://www.vnsec.com.vn/pbd.html#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Thiết kế PCCC theo hiệu năng PBD cần những bước nào?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Quy trình thiết kế theo hiệu năng PBD gồm: (1) Xác định mục tiêu hiệu năng và kịch bản cháy thiết kế; (2) Mô phỏng cháy & khói bằng FDS/PyroSim; (3) Mô phỏng thoát nạn bằng Pathfinder/STEPS; (4) Phân tích ASET vs RSET — xác nhận điều kiện an toàn; (5) Lập báo cáo luận chứng kỹ thuật; (6) Bảo vệ hồ sơ khi có yêu cầu của cơ quan thẩm định."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "VIETSAFE E&C đã áp dụng mô phỏng PCCC tại dự án nào?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "VIETSAFE E&C đã thực hiện mô phỏng cháy khói và thoát nạn cho Sân bay Quốc tế Phú Quốc và Nhà ga T2 mở rộng Sân bay Quốc tế Nội Bài, cùng nhiều dự án nhà cao tầng vượt 150m và dự án metro tại Việt Nam."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Khi nào cần áp dụng NFPA 5000 thay QCVN 06 cho nhà cao tầng?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "NFPA 5000 được áp dụng thay thế hoặc bổ sung QCVN 06 khi công trình có chiều cao vượt phạm vi điều chỉnh của QCVN (thường trên ~150m) hoặc có đặc thù kiến trúc mà QCVN chưa có hướng dẫn cụ thể. Đơn vị thiết kế cần lập hồ sơ luận chứng kỹ thuật theo Luật PCCC 55/2024 và NĐ 105/2025 để cơ quan thẩm định xem xét chấp thuận."
-            }
-          }
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://www.vnsec.com.vn/" },
-          { "@type": "ListItem", "position": 2, "name": "Thiết kế theo Hiệu năng PBD", "item": "https://www.vnsec.com.vn/pbd.html" }
-        ]
-      }
-    ]
-  }
-  </script>
-
-  <style>
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { --red: #C8102E; --dark: #1a1a1a; --grey: #f5f5f5; --text: #333; }
-    body { font-family: 'Montserrat', sans-serif; color: var(--text); background: #fff; }
-    a { color: var(--red); }
-    
-    /* Header */
-    .site-header { background: var(--dark); padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
-    .logo { color: #fff; text-decoration: none; font-weight: 800; font-size: 1.2rem; letter-spacing: 0.05em; }
-    .logo span { color: var(--red); }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.2s; }
-    .nav-links a:hover, .nav-links a.active { color: #fff; }
-    .btn-cta { background: var(--red); color: #fff; padding: 0.6rem 1.4rem; border-radius: 6px; text-decoration: none; font-size: 0.85rem; font-weight: 700; white-space: nowrap; }
-
-    /* Hero */
-    .hero { background: linear-gradient(135deg, #1a1a1a 0%, #2d0a13 100%); color: #fff; padding: 5rem 2rem 4rem; text-align: center; }
-    .hero-badge { display: inline-block; background: rgba(200,16,46,0.2); border: 1px solid var(--red); color: var(--red); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.3rem 1rem; border-radius: 20px; margin-bottom: 1.5rem; }
-    .hero h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800; line-height: 1.2; margin-bottom: 1rem; }
-    .hero h1 em { color: var(--red); font-style: normal; }
-    .hero-sub { font-size: clamp(0.85rem, 1.5vw, 1rem); color: rgba(255,255,255,0.7); margin-bottom: 0.5rem; font-style: italic; }
-    .hero-desc { font-size: 1rem; color: rgba(255,255,255,0.8); max-width: 700px; margin: 1.5rem auto 2.5rem; line-height: 1.7; }
-    .hero-cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-    .btn-primary { background: var(--red); color: #fff; padding: 0.8rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.95rem; }
-    .btn-secondary { background: transparent; color: #fff; padding: 0.8rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.95rem; border: 1px solid rgba(255,255,255,0.3); }
-
-    /* Answer block - GEO optimized */
-    .answer-block { background: #fff8f8; border-left: 4px solid var(--red); padding: 1.5rem 2rem; max-width: 860px; margin: 0 auto 3rem; border-radius: 0 8px 8px 0; }
-    .answer-block p { font-size: 0.95rem; line-height: 1.8; color: #444; }
-
-    /* Section layout */
-    .section { padding: 4rem 2rem; }
-    .section-alt { background: var(--grey); }
-    .container { max-width: 1100px; margin: 0 auto; }
-    .section-label { font-size: 0.72rem; font-weight: 700; color: var(--red); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.75rem; }
-    .section-title { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; color: var(--dark); margin-bottom: 0.5rem; }
-    .section-title-en { font-size: 0.9rem; color: #888; font-style: italic; margin-bottom: 2.5rem; }
-
-    /* Service cards */
-    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
-    .service-card { background: #fff; border-radius: 12px; padding: 2rem; border: 1px solid #e8e8e8; transition: box-shadow 0.2s, border-color 0.2s; }
-    .service-card:hover { box-shadow: 0 6px 24px rgba(200,16,46,0.12); border-color: var(--red); }
-    .service-num { font-size: 0.72rem; font-weight: 700; color: var(--red); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
-    .service-card h3 { font-size: 1rem; font-weight: 700; color: var(--dark); margin-bottom: 0.3rem; }
-    .service-card .en { font-size: 0.8rem; color: #888; font-style: italic; margin-bottom: 1rem; }
-    .service-card p { font-size: 0.88rem; color: #555; line-height: 1.7; }
-    .service-card ul { list-style: none; padding: 0; margin-top: 0.8rem; }
-    .service-card ul li { font-size: 0.83rem; color: #555; padding: 0.25rem 0 0.25rem 1rem; border-left: 2px solid #e0e0e0; margin-bottom: 0.3rem; }
-
-    /* Simulation images */
-    .sim-section { padding: 4rem 2rem; background: var(--dark); color: #fff; }
-    .sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-top: 2.5rem; }
-    .sim-card { background: rgba(255,255,255,0.05); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); }
-    .sim-card img { width: 100%; height: 260px; object-fit: cover; display: block; }
-    .sim-card-body { padding: 1.5rem; }
-    .sim-card-body h3 { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 0.3rem; }
-    .sim-card-body .en { font-size: 0.8rem; color: rgba(255,255,255,0.5); font-style: italic; margin-bottom: 0.8rem; }
-    .sim-card-body p { font-size: 0.85rem; color: rgba(255,255,255,0.7); line-height: 1.6; }
-    .sim-tag { display: inline-block; background: rgba(200,16,46,0.3); color: var(--red); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; padding: 0.2rem 0.6rem; border-radius: 4px; margin-bottom: 0.5rem; text-transform: uppercase; }
-
-    /* Case studies */
-    .case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
-    .case-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
-    .case-card-header { background: var(--red); color: #fff; padding: 1.5rem; }
-    .case-tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; margin-bottom: 0.4rem; }
-    .case-card-header h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 0.2rem; }
-    .case-card-header .loc { font-size: 0.8rem; opacity: 0.8; }
-    .case-card-body { padding: 1.5rem; }
-    .case-card-body p { font-size: 0.88rem; color: #555; line-height: 1.7; margin-bottom: 1rem; }
-    .case-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .tag { background: #f5f5f5; color: #555; font-size: 0.72rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 4px; }
-
-    /* Standards */
-    .standards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
-    .std-card { background: #fff; border-radius: 10px; padding: 1.5rem; text-align: center; border: 1px solid #e8e8e8; }
-    .std-name { font-size: 1.2rem; font-weight: 800; color: var(--red); margin-bottom: 0.3rem; }
-    .std-desc { font-size: 0.82rem; color: #666; }
-
-    /* FAQ */
-    .faq-list { max-width: 760px; margin: 0 auto; }
-    .faq-item { border-bottom: 1px solid #e8e8e8; padding: 1.5rem 0; }
-    .faq-q { font-size: 0.95rem; font-weight: 700; color: var(--dark); margin-bottom: 0.8rem; cursor: pointer; }
-    .faq-q::before { content: "Q "; color: var(--red); font-weight: 800; }
-    .faq-a { font-size: 0.88rem; color: #555; line-height: 1.8; }
-
-    /* CTA */
-    .cta-section { background: var(--red); color: #fff; padding: 4rem 2rem; text-align: center; }
-    .cta-section h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 1rem; }
-    .cta-section p { font-size: 1rem; opacity: 0.9; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto; }
-    .btn-white { background: #fff; color: var(--red); padding: 0.9rem 2.5rem; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 1rem; }
-
-    /* Footer */
-    .site-footer { background: #111; color: rgba(255,255,255,0.6); padding: 2rem; text-align: center; font-size: 0.82rem; }
-    .site-footer a { color: rgba(255,255,255,0.6); }
-    .breadcrumb { font-size: 0.82rem; color: rgba(255,255,255,0.5); margin-bottom: 1rem; }
-    .breadcrumb a { color: rgba(255,255,255,0.5); text-decoration: none; }
-    .breadcrumb a:hover { color: #fff; }
-    
-    @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .hero { padding: 3rem 1.5rem; }
-      .section { padding: 3rem 1.5rem; }
-    }
-  </style>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Thiết kế PCCC theo hiệu năng (PBD) và mô phỏng cháy, thoát nạn | VIETSAFE E&amp;C</title>
+<meta name="description" content="Thiết kế PCCC theo hiệu năng (PBD): khi nào cần theo QCVN 06, quy trình sáu bước, mô phỏng FDS và Pathfinder, luận chứng kỹ thuật và tám bài hướng dẫn có ví dụ."/>
+<meta name="keywords" content="thiết kế PCCC theo hiệu năng, thiết kế theo tính năng, PBD, mô phỏng cháy khói FDS PyroSim, mô phỏng thoát nạn Pathfinder, ASET RSET, luận chứng kỹ thuật PCCC, QCVN 06 1.1.10, C/VM2"/>
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"/>
+<meta name="author" content="VIETSAFE E&amp;C"/>
+<meta property="og:title" content="Thiết kế PCCC theo hiệu năng (PBD) và mô phỏng cháy, thoát nạn | VIETSAFE E&amp;C"/>
+<meta property="og:description" content="Thiết kế PCCC theo hiệu năng (PBD): khi nào cần theo QCVN 06, quy trình sáu bước, mô phỏng FDS và Pathfinder, luận chứng kỹ thuật và tám bài hướng dẫn có ví dụ."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://www.vnsec.com.vn/pbd.html"/>
+<meta property="og:image" content="https://www.vnsec.com.vn/images/og/pbd.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:locale" content="vi_VN"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Thiết kế PCCC theo hiệu năng (PBD) và mô phỏng cháy, thoát nạn | VIETSAFE E&amp;C"/>
+<meta name="twitter:description" content="Thiết kế PCCC theo hiệu năng (PBD): khi nào cần theo QCVN 06, quy trình sáu bước, mô phỏng FDS và Pathfinder, luận chứng kỹ thuật và tám bài hướng dẫn có ví dụ."/>
+<meta name="twitter:image" content="https://www.vnsec.com.vn/images/og/pbd.jpg"/>
+<link rel="canonical" href="https://www.vnsec.com.vn/pbd.html"/>
+<link rel="alternate" hreflang="vi" href="https://www.vnsec.com.vn/pbd.html"/>
+<link rel="alternate" hreflang="en" href="https://www.vnsec.com.vn/en/pbd.html"/>
+<link rel="alternate" hreflang="x-default" href="https://www.vnsec.com.vn/pbd.html"/>
+<link rel="sitemap" type="application/xml" href="/sitemap.xml"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.vnsec.com.vn/pbd.html","url":"https://www.vnsec.com.vn/pbd.html","name":"Thiết kế an toàn cháy theo hiệu năng (PBD)","description":"Thiết kế PCCC theo hiệu năng (PBD): khi nào cần theo QCVN 06, quy trình sáu bước, mô phỏng FDS và Pathfinder, luận chứng kỹ thuật và tám bài hướng dẫn có ví dụ.","inLanguage":"vi","dateModified":"2026-12-30","publisher":{"@type":"Organization","@id":"https://www.vnsec.com.vn/#organization","name":"VIETSAFE E&C","legalName":"Công ty Cổ Phần VIETSAFE E&C","url":"https://www.vnsec.com.vn/"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".ans","h1"]}},{"@type":"Service","@id":"https://www.vnsec.com.vn/pbd.html#service","name":"Thiết kế an toàn cháy theo hiệu năng (PBD)","alternateName":"Thiết kế PCCC theo tính năng; Performance-Based Fire Design","description":"Thiết kế PCCC theo hiệu năng (PBD): khi nào cần theo QCVN 06, quy trình sáu bước, mô phỏng FDS và Pathfinder, luận chứng kỹ thuật và tám bài hướng dẫn có ví dụ.","provider":{"@type":"Organization","@id":"https://www.vnsec.com.vn/#organization","name":"VIETSAFE E&C","legalName":"Công ty Cổ Phần VIETSAFE E&C","url":"https://www.vnsec.com.vn/"},"areaServed":{"@type":"Country","name":"Vietnam"},"url":"https://www.vnsec.com.vn/pbd.html","hasOfferCatalog":{"@type":"OfferCatalog","name":"Dịch vụ PBD và mô phỏng","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Mô phỏng cháy và khói (FDS, PyroSim)"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Mô phỏng thoát nạn (Pathfinder, STEPS)"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Luận chứng kỹ thuật PCCC"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Đánh giá rủi ro cháy nổ (FRA, QRA)"}}]}},{"@type":"ItemList","@id":"https://www.vnsec.com.vn/pbd.html#bai-viet","name":"Loạt bài thiết kế an toàn cháy theo hiệu năng","itemListElement":[{"@type":"ListItem","position":1,"name":"Luận chứng kỹ thuật và thiết kế theo tính năng (PBD)","url":"https://www.vnsec.com.vn/kien-thuc/luan-chung-ky-thuat-thiet-ke-theo-tinh-nang-pbd.html"},{"@type":"ListItem","position":2,"name":"10 kịch bản cháy phải kiểm tra","url":"https://www.vnsec.com.vn/kien-thuc/10-kich-ban-chay-thiet-ke-pbd.html"},{"@type":"ListItem","position":3,"name":"Tính thời gian thoát nạn (RSET)","url":"https://www.vnsec.com.vn/kien-thuc/tinh-thoi-gian-thoat-nan-rset.html"},{"@type":"ListItem","position":4,"name":"Chọn đám cháy thiết kế","url":"https://www.vnsec.com.vn/kien-thuc/chon-dam-chay-thiet-ke.html"},{"@type":"ListItem","position":5,"name":"Kiểm tra khi một hệ thống PCCC hỏng","url":"https://www.vnsec.com.vn/kien-thuc/kiem-tra-khi-he-thong-pccc-hong.html"},{"@type":"ListItem","position":6,"name":"Cháy lan sang công trình bên cạnh","url":"https://www.vnsec.com.vn/kien-thuc/chay-lan-sang-cong-trinh-ben-canh.html"},{"@type":"ListItem","position":7,"name":"Cháy lan theo mặt ngoài nhà","url":"https://www.vnsec.com.vn/kien-thuc/chay-lan-theo-mat-ngoai-nha.html"},{"@type":"ListItem","position":8,"name":"Kết cấu cần chịu lửa bao lâu?","url":"https://www.vnsec.com.vn/kien-thuc/thoi-gian-chiu-lua-tuong-duong.html"},{"@type":"ListItem","position":9,"name":"Tiếp cận chữa cháy cho lính cứu hỏa","url":"https://www.vnsec.com.vn/kien-thuc/tiep-can-chua-chay-cho-linh-cuu-hoa.html"}]},{"@type":"FAQPage","@id":"https://www.vnsec.com.vn/pbd.html#hoi-dap","mainEntity":[{"@type":"Question","name":"PBD có thay thế toàn bộ quy chuẩn không?","acceptedAnswer":{"@type":"Answer","text":"Không. PBD chỉ áp dụng cho yêu cầu cụ thể không đáp ứng được. Các yêu cầu còn lại của quy chuẩn vẫn phải tuân thủ."}},{"@type":"Question","name":"Thiết kế theo hiệu năng và thiết kế theo tính năng có khác nhau không?","acceptedAnswer":{"@type":"Answer","text":"Không. Cả hai đều dịch từ Performance-Based Design (PBD). QCVN 06 dùng cách gọi kỹ thuật an toàn cháy (fire engineering) ở điều 1.5.4."}},{"@type":"Question","name":"Một hồ sơ PBD gồm những bước nào?","acceptedAnswer":{"@type":"Answer","text":"Sáu bước: rà soát yêu cầu không đạt; lập đề cương với mục tiêu, kịch bản cháy và hệ số an toàn; chốt bản vẽ; mô phỏng cháy, khói và thoát nạn; so sánh ASET với RSET; viết luận chứng trong hồ sơ thiết kế PCCC."}},{"@type":"Question","name":"Cơ quan nào chấp thuận luận chứng kỹ thuật?","acceptedAnswer":{"@type":"Answer","text":"Luận chứng là một nội dung của hồ sơ thiết kế về PCCC (QCVN 06, điều 1.5.4) và được xem khi thẩm định hồ sơ đó. Pháp luật không có bước cơ quan nhà nước xem trước đề cương. Với dự án thuộc diện thẩm định, cơ quan chuyên môn về xây dựng thẩm định khoảng cách PCCC, đường chữa cháy, thoát nạn, ngăn cháy và chống khói cùng báo cáo nghiên cứu khả thi. Cơ quan Công an thẩm định hệ thống PCCC và điện phục vụ PCCC ở thiết kế sau khi dự án được phê duyệt. Vì vậy luận chứng về thoát nạn hoặc chống khói cần xong trước khi nộp hồ sơ dự án."}},{"@type":"Question","name":"C/VM2 của New Zealand có bắt buộc tại Việt Nam không?","acceptedAnswer":{"@type":"Answer","text":"Không. C/VM2 là tài liệu tham khảo để tổ chức phép kiểm tra. Tám bài trên trang này đều đối chiếu cách làm của C/VM2 với QCVN 06."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://www.vnsec.com.vn/"},{"@type":"ListItem","position":2,"name":"Thiết kế theo hiệu năng (PBD)","item":"https://www.vnsec.com.vn/pbd.html"}]}]}</script>
 <!-- Google Analytics GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6KWXGHR56C"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-6KWXGHR56C');
-</script>
-<style id="ll">.lang-link{display:inline-block;border:1px solid rgba(255,255,255,.35);border-radius:3px;padding:4px 10px;font-size:11px;font-weight:700;color:rgba(255,255,255,.8);text-decoration:none}.lang-link:hover{border-color:#fff;color:#fff}</style>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6KWXGHR56C');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&amp;display=swap"/>
+<style>
+:root{--red:#C8102E;--dark:#333;--pale:#F0F0F0;--cap:#666;--black:#1A1A1A}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;color:var(--dark);background:#fff;line-height:1.65;font-size:15px}
+a{color:var(--red)}
+.site-header{background:#1a1a1a;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.site-header .logo{color:#fff;text-decoration:none;font-weight:800;font-size:1.1rem}.site-header .logo span{color:var(--red)}
+.nav-links{display:flex;gap:1.5rem;list-style:none;margin:0;padding:0}
+.nav-links a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.82rem;font-weight:500}.nav-links a:hover,.nav-links a.active{color:#fff}
+.sh-right{display:flex;align-items:center;gap:12px}
+.lang-link{display:inline-block;border:1px solid rgba(255,255,255,.35);border-radius:3px;padding:4px 10px;font-size:11px;font-weight:700;color:rgba(255,255,255,.8);text-decoration:none}.lang-link:hover{border-color:#fff;color:#fff}
+.btn-cta{background:var(--red);color:#fff;padding:.55rem 1.2rem;border-radius:6px;text-decoration:none;font-size:.82rem;font-weight:700}
+.bc-bar{background:#1a1a1a;padding:.6rem 2rem;border-top:1px solid #333}.bc{font-size:.78rem;color:rgba(255,255,255,.6)}.bc a{color:rgba(255,255,255,.6);text-decoration:none}.bc a:hover{color:#fff}
+.hero{background:var(--red);color:#fff;padding:36px 24px 30px}.hero>div{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:12.5px;font-weight:600;margin-bottom:8px;opacity:.95}
+.hero h1{font-size:clamp(21px,3.2vw,30px);font-weight:700;text-transform:uppercase;line-height:1.3;margin:0 0 12px;max-width:900px}
+.hero p{margin:0;max-width:800px;font-size:15px}
+.meta-bar{background:var(--black);color:#fff;padding:11px 24px;font-size:12.5px}.meta-bar>div{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 24px}
+main{max-width:1168px;margin:0 auto;padding:32px 24px 56px}
+main>*{max-width:820px}main>.w,main>.sl{max-width:none}
+.lead{font-size:16px;color:var(--black);border-left:4px solid var(--red);padding:12px 20px;background:var(--pale);margin:0 0 30px}
+h2{font-size:20px;font-weight:700;color:var(--black);border-bottom:2px solid var(--red);padding-bottom:8px;margin:44px 0 16px;scroll-margin-top:70px}
+h3{font-size:15.5px;font-weight:700;color:var(--black);margin:22px 0 8px}
+p{margin:0 0 12px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin-bottom:6px}
+.box{background:var(--pale);border-left:4px solid var(--red);padding:14px 18px;margin:18px 0;font-size:14px}.box b.t{display:block;color:var(--black);margin-bottom:4px}
+.tb{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--red);color:#fff;text-align:left;padding:9px 12px;font-weight:600;vertical-align:bottom}td{padding:9px 12px;border-bottom:1px solid #ddd;vertical-align:top}tbody tr:nth-child(even) td{background:var(--pale)}
+td.c,th.c{text-align:center}
+.sl{margin:22px 0 26px}.sl figcaption{font-size:14px;margin-bottom:8px;color:var(--black)}.sl-box{overflow-x:auto;border:1px solid #d9d9d9;background:#fff;-webkit-overflow-scrolling:touch}.sl-box svg{display:block;margin:0 auto;flex:none}
+.swipe{display:none;font-size:12.5px;color:var(--cap);margin:0 0 6px}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12.5px;color:var(--cap);margin-top:10px}.lgd span{display:inline-flex;align-items:center;gap:7px}.lgd i{width:16px;height:13px;border-radius:3px;display:inline-block}.lgd i.ln{height:0;width:24px;border-top:2px solid #333;border-radius:0}.lgd i.rt{border-top:2px dashed #C8102E}
+.fq{border-bottom:1px solid #ddd;padding:14px 0}.fq summary{font-weight:700;color:var(--black);cursor:pointer}.fq p{margin:10px 0 0}
+.cta{background:var(--red);color:#fff;padding:26px 28px;margin-top:40px}.cta h2{color:#fff;border:0;margin:0 0 6px;padding:0}.cta p{margin:0 0 16px}.cta a{display:inline-block;background:#fff;color:var(--red);font-weight:700;text-decoration:none;padding:10px 22px;border-radius:6px}
+.src{font-size:12.5px;color:var(--cap);border-top:1px solid #ccc;padding-top:14px;margin-top:34px}.src ul{margin:6px 0 10px}
+.rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.rel a{border:1px solid #d9d9d9;border-top:3px solid var(--red);padding:12px 14px;color:var(--black);font-weight:600;text-decoration:none;font-size:14px}.rel a:hover{background:var(--pale)}
+button,.btn{font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--red);background:#fff;color:var(--red);border-radius:6px;padding:9px 16px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-block}button.on,button.pri,.btn.pri{background:var(--red);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,.sl-box:focus-visible{outline:3px solid #1A1A1A;outline-offset:2px}
+footer.ft{background:var(--black);color:#ddd;padding:22px 24px;font-size:12px}footer.ft>div{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}footer.ft b{color:#fff;font-size:13px}footer.ft .r{text-align:right}
+@media(max-width:1130px){.swipe{display:block}}
+@media(max-width:768px){.nav-links{display:none}.site-header{padding:.8rem 1rem}.btn-cta{white-space:nowrap;padding:.5rem .8rem;font-size:.75rem}.bc-bar{padding:.6rem 1rem}main{padding:24px 16px 44px}.hero{padding:26px 16px 22px}.meta-bar{padding:10px 16px}footer.ft .r{text-align:left}}
+@media print{.site-header,.bc-bar,.cta,.rel,.swipe,button,.btn{display:none!important}.hero{padding:16px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{padding:12px 0;max-width:none}main>*{max-width:none}.sl-box{overflow:visible;border:0}.sl-box svg{width:100%;height:auto}h2{break-after:avoid}tr,.fq{break-inside:avoid}}
+
+.ans{border:2px solid var(--red);padding:18px 22px;margin:0 0 26px;background:#fff}.ans h2{margin:0 0 8px;border:0;padding:0;font-size:16px;color:var(--red)}.ans p{font-size:16px;color:var(--black);margin:0 0 10px}.ans ul{margin:0;font-size:14.5px}
+.toc{background:var(--pale);padding:14px 20px;margin:0 0 22px;font-size:14px}.toc b{color:var(--black)}.toc ol{margin:6px 0 0;columns:2;column-gap:32px}.toc li{break-inside:avoid}.toc a{color:var(--dark)}
+.ser{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;list-style:none;padding:0}.ser li{counter-increment:s;margin:0}.ser a,.ser span{display:block;height:100%;border:1px solid #d9d9d9;border-left:3px solid var(--red);padding:10px 12px;font-size:13.5px;font-weight:600;color:var(--black);text-decoration:none}.ser a:hover{background:var(--pale)}.ser a::before,.ser span::before{content:counter(s) ". ";color:var(--red)}.ser span{background:var(--black);color:#fff}.ser span::before{color:#fff}
+.stx{font-size:13.5px;margin:10px 0 0}.stx summary{cursor:pointer;color:var(--dark);font-weight:600}.stx ol{margin:8px 0 0}
+.fm{background:var(--pale);padding:14px 18px;margin:14px 0;font-size:17px;font-weight:600;color:var(--black);text-align:center;overflow-x:auto}
+@media(max-width:900px){.ser{grid-template-columns:1fr 1fr}}@media(max-width:600px){.toc ol{columns:1}.ser{grid-template-columns:1fr}}
+@media print{.toc,.ser,.stx{display:none}}
+
+.hero p{font-size:16px}.hb{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.hb a{background:#fff;color:var(--red);font-weight:700;text-decoration:none;padding:11px 22px;border-radius:6px;font-size:14.5px;border:2px solid #fff}.hb a.o{background:transparent;color:#fff}
+.meta-bar a{color:#fff;text-decoration:none;font-weight:500;font-size:13px;padding:4px 0}.meta-bar a:hover{text-decoration:underline}
+main>*{max-width:none}main>p{max-width:820px}main section>p{max-width:820px}section{scroll-margin-top:70px}section>h2{margin-top:56px}section:first-of-type>h2{margin-top:8px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start}.two .ans{margin:0;height:100%}.two .sl{margin:0}.two .sl-box svg{max-width:100%;height:auto}
+.mx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.mg{display:grid;grid-row:span 3;grid-template-rows:subgrid;gap:16px}
+.mg h3{margin:0;background:var(--black);color:#fff;font-size:14.5px;line-height:1.35;padding:12px 14px;min-height:66px;display:flex;flex-direction:column;justify-content:center}.mg h3 small{font-weight:400;font-size:12px;color:#ddd;margin-top:2px}
+.ca{display:flex;flex-direction:column;border:1px solid #d9d9d9;color:var(--dark);text-decoration:none;background:#fff}.ca:hover{border-color:var(--red)}.ca:hover b{color:var(--red)}.ca:focus-visible{outline:3px solid #1A1A1A;outline-offset:2px}
+.pic{display:block;width:100%;height:auto;border-bottom:3px solid var(--red)}.ca b{display:block;color:var(--black);font-size:15px;line-height:1.35;padding:14px 14px 6px}.ca span{font-size:13.5px;line-height:1.55;padding:0 14px 12px}.ca em{font-style:normal;font-size:12.5px;line-height:1.5;color:var(--dark);border-top:1px solid #ddd;margin:auto 14px 0;padding:10px 0 12px}
+.st1{display:flex;gap:20px;align-items:center;justify-content:space-between;border:1px solid #d9d9d9;border-left:4px solid var(--red);padding:16px 20px;margin:0 0 18px;text-decoration:none;color:var(--dark)}.st1:hover{background:var(--pale)}.st1 b{display:block;color:var(--black);font-size:15.5px}.st1 span{font-size:13.5px}.st1 i{font-style:normal;font-weight:700;color:var(--red);font-size:13.5px;white-space:nowrap}
+.nt{font-size:12.5px;color:var(--cap);margin:12px 0 0}
+.pj{display:grid;grid-template-columns:2.284fr 1.792fr;gap:20px;align-items:start}.pj figure{margin:0}.pj img{display:block;width:100%;height:auto;border:1px solid #d9d9d9}.pj figcaption{font-size:13.5px;padding:10px 0 0}.pj figcaption b{color:var(--black)}
+.std{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.std h3{margin:0 0 8px;border-bottom:1px solid #ccc;padding-bottom:6px}.std ul{padding:0;list-style:none;margin:0;font-size:13.5px}.std li{padding:4px 0}.std li b{color:var(--black)}
+.tb td:first-child{font-weight:600;color:var(--black)}
+@media(max-width:1000px){.mx{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.mg h3{min-height:0}}
+@media(max-width:640px){.mx,.std,.pj{grid-template-columns:minmax(0,1fr)}.mg{gap:12px}.st1{flex-direction:column;align-items:flex-start;gap:8px}.two .sl-box svg{max-width:none}section>h2{margin-top:40px}.mg{display:flex;flex-direction:column}.stk thead{display:none}.stk table,.stk tbody,.stk tr,.stk td{display:block}.stk tr{border:1px solid #d9d9d9;border-left:4px solid var(--red);margin-bottom:12px;padding:6px 0}.stk td{border:0;padding:6px 14px}.stk tbody tr:nth-child(even) td{background:none}.stk td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--cap)}.stk td:first-child{font-size:14.5px}}
+@media print{.hb,.meta-bar{display:none}}
+</style>
 </head>
 <body>
-
-  <!-- Header -->
-  <header class="site-header" role="banner">
-    <a href="/" class="logo">VIETSAFE<span>E&amp;C</span></a>
-    <nav aria-label="Main navigation">
-      <ul class="nav-links">
-        <li><a href="/">Trang chủ</a></li>
-        <li><a href="/#services">Dịch vụ</a></li>
-        <li><a href="/pbd.html" class="active">Thiết kế hiệu năng PBD</a></li>
-        <li><a href="/#projects">Dự án</a></li>
-        <li><a href="/#contact">Liên hệ</a></li>
-      </ul>
-    </nav>
-    
-<a href="/en/pbd.html" class="lang-link">EN</a>
-<a href="/#contact" class="btn-cta">Yêu cầu tư vấn</a>
-  </header>
-
-  <!-- Breadcrumb -->
-  <div style="background:#1a1a1a;padding:0.7rem 2rem;">
-    <nav aria-label="Breadcrumb" class="breadcrumb" style="max-width:1100px;margin:0 auto;">
-      <a href="/">Trang chủ</a> &rsaquo; <span style="color:rgba(255,255,255,0.8);">Thiết kế theo Hiệu năng PBD</span>
-    </nav>
+<header class="site-header">
+  <a href="/" class="logo">VIETSAFE<span>E&amp;C</span></a>
+  <nav><ul class="nav-links">
+    <li><a href="/">Trang chủ</a></li><li><a href="/#services">Dịch vụ</a></li><li><a href="/pbd.html" class="active">PBD</a></li><li><a href="/kien-thuc/">Kiến thức</a></li><li><a href="/#contact">Liên hệ</a></li>
+  </ul></nav>
+  <div class="sh-right">
+    <a href="/en/pbd.html" class="lang-link" hreflang="en">EN</a>
+    <a href="/#contact" class="btn-cta">Yêu cầu tư vấn</a>
   </div>
-
-  <!-- Hero -->
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-badge">Dịch vụ chuyên sâu · Specialised Service</div>
-    <h1 id="hero-title">Thiết kế theo <em>Hiệu năng</em><br/>PBD &amp; Mô phỏng PCCC</h1>
-<p class="hero-sub">Performance-Based Fire Design &amp; Fire/Evacuation Simulation</p>
-    <p class="hero-desc">Giải pháp kỹ thuật cho công trình vượt khung QCVN — chứng minh an toàn bằng mô phỏng thay vì áp dụng cứng nhắc từng điều khoản. Nền tảng pháp lý: Luật PCCC 55/2024, NĐ 105/2025.</p>
-    <div class="hero-cta-group">
-      <a href="/#contact" class="btn-primary">Yêu cầu tư vấn PBD</a>
-      <a href="#case-studies" class="btn-secondary">Xem dự án thực tế</a>
-    </div>
-  </section>
-
-  <!-- Direct answer block — GEO/AEO optimized -->
-  <section class="section" style="padding-top:3rem;padding-bottom:2rem;">
-    <div class="container">
-      <div class="answer-block" itemscope itemtype="https://schema.org/Answer">
-        <p itemprop="text"><strong>Thiết kế PCCC theo hiệu năng (Performance-Based Design — PBD)</strong> là phương pháp thiết kế dựa trên mô phỏng khoa học và phân tích định lượng, thay vì áp dụng cứng nhắc từng điều khoản tiêu chuẩn. Phương pháp này cần thiết khi công trình có chiều cao, quy mô hoặc đặc thù kiến trúc vượt phạm vi điều chỉnh của QCVN — ví dụ: nhà cao hơn 150m, nhà ga sân bay, ga metro ngầm, kho LNG, hệ lưu trữ pin (BESS). Theo Luật PCCC 55/2024 và NĐ 105/2025, chủ đầu tư có thể áp dụng giải pháp thay thế nếu lập được <strong>luận chứng kỹ thuật</strong> chứng minh mức độ an toàn tương đương, và bảo vệ hồ sơ khi có yêu cầu của cơ quan thẩm định.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Services Section -->
-  <section class="section section-alt" aria-labelledby="services-title">
-    <div class="container">
-      <p class="section-label">Năng lực chuyên sâu</p>
-      <h2 class="section-title" id="services-title">4 Dịch vụ cốt lõi</h2>
-      <p class="section-title-en">Four core PBD &amp; simulation services</p>
-      
-      <div class="services-grid">
-
-        <article class="service-card" itemscope itemtype="https://schema.org/Service">
-          <p class="service-num">PBD-01</p>
-          <h3 itemprop="name">Mô phỏng cháy &amp; khói</h3>
-          <p class="en">Fire &amp; Smoke Modeling — FDS / PyroSim</p>
-          <p itemprop="description">Mô phỏng lan truyền cháy và khói trong công trình bằng phần mềm FDS (Fire Dynamics Simulator) và PyroSim. Kết quả trực quan hóa theo thời gian thực — kiểm chứng hiệu quả hệ thống hút khói, xác định ngưỡng tầm nhìn và nhiệt độ theo kịch bản cháy thiết kế.</p>
-          <ul>
-            <li>Phần mềm: FDS, PyroSim, CFAST</li>
-            <li>Ứng dụng: atrium, tầng hầm, nhà ga sân bay, ga metro, nhà xưởng lớn</li>
-            <li>Đầu ra: báo cáo slice khói, bản đồ nhiệt, đồ thị visibility</li>
-            <li>Tiêu chuẩn: SFPE Handbook, BS 7974, NFPA 92</li>
-          </ul>
-        </article>
-
-        <article class="service-card" itemscope itemtype="https://schema.org/Service">
-          <p class="service-num">PBD-02</p>
-          <h3 itemprop="name">Mô phỏng thoát nạn</h3>
-          <p class="en">Evacuation Modeling — Pathfinder / STEPS</p>
-          <p itemprop="description">Mô phỏng di chuyển thoát nạn của người theo kịch bản cháy, tính toán ASET (Available Safe Egress Time) và RSET (Required Safe Egress Time). Đây là hai chỉ số cốt lõi để chứng minh điều kiện an toàn thoát nạn trong thiết kế theo hiệu năng.</p>
-          <ul>
-            <li>Phần mềm: Pathfinder, STEPS</li>
-            <li>Ứng dụng: nhà siêu cao tầng, sân bay, trung tâm thương mại, ga metro</li>
-            <li>Đầu ra: biểu đồ ASET/RSET, bản đồ mật độ người, video simulation</li>
-            <li>Tiêu chuẩn: NFPA 101, NFPA 130, ISO/TR 16738</li>
-          </ul>
-        </article>
-
-        <article class="service-card" itemscope itemtype="https://schema.org/Service">
-          <p class="service-num">PBD-03</p>
-          <h3 itemprop="name">Luận chứng kỹ thuật PCCC</h3>
-          <p class="en">Fire Engineering Technical Report</p>
-          <p itemprop="description">Lập hồ sơ luận chứng kỹ thuật cho công trình vượt khung QCVN hoặc cần áp dụng tiêu chuẩn quốc tế. Bao gồm so sánh tiêu chuẩn, phân tích khoảng trống (gap analysis), thuyết minh giải pháp thay thế, và chuẩn bị bảo vệ hồ sơ khi có yêu cầu của cơ quan thẩm định.</p>
-          <ul>
-            <li>NFPA 5000 / NFPA 101 cho nhà &gt;150m</li>
-            <li>BS 7974 / SFPE Handbook cho công trình đặc thù</li>
-            <li>Cơ sở pháp lý: Luật PCCC 55/2024, NĐ 105/2025</li>
-            <li>Đầu ra: báo cáo luận chứng song ngữ, hồ sơ bảo vệ</li>
-          </ul>
-        </article>
-
-        <article class="service-card" itemscope itemtype="https://schema.org/Service">
-          <p class="service-num">PBD-04</p>
-          <h3 itemprop="name">Đánh giá rủi ro cháy nổ</h3>
-          <p class="en">Fire Risk Assessment (FRA / QRA)</p>
-          <p itemprop="description">Phân tích định tính và định lượng rủi ro cháy nổ (Fire Risk Assessment và Quantitative Risk Assessment) cho công trình công nghiệp, dầu khí, BESS, LNG. Xác định xác suất sự cố, hậu quả, và đề xuất biện pháp giảm thiểu rủi ro.</p>
-          <ul>
-            <li>Tiêu chuẩn: NFPA 855 (BESS), NFPA 59A (LNG), API RP</li>
-            <li>Ứng dụng: kho LNG, trạm BESS, nhà máy lọc dầu, hóa chất</li>
-            <li>Đầu ra: ma trận rủi ro, bow-tie diagram, kế hoạch ứng phó</li>
-            <li>Tích hợp: QCVN 01/BCA, QCVN 52/BXD</li>
-          </ul>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Simulation Images Section -->
-  <section class="sim-section" aria-labelledby="sim-title">
-    <div class="container">
-      <p class="section-label" style="color:rgba(200,16,46,0.9);">Hình ảnh mô phỏng thực tế</p>
-      <h2 class="section-title" style="color:#fff;" id="sim-title">Kết quả mô phỏng từ dự án</h2>
-      <p class="section-title-en">Simulation outputs from actual projects</p>
-
-      <div class="sim-grid">
-        <figure class="sim-card">
-          <img src="/sim-phu-quoc-pathfinder.jpg" 
-               alt="Mô hình Pathfinder mô phỏng thoát nạn nhà ga sân bay Phú Quốc — Thiết lập mô hình thoát nạn trên phần mềm Pathfinder"
-               loading="lazy" width="600" height="260" />
-          <div class="sim-card-body">
-            <div class="sim-tag">Pathfinder · Thoát nạn</div>
-            <h3>Mô phỏng thoát nạn — Sân bay Quốc tế Phú Quốc</h3>
-            <p class="en">Evacuation Simulation — Phu Quoc International Airport</p>
-            <p>Thiết lập mô hình Pathfinder cho nhà ga sân bay Phú Quốc. Mô hình tính toán ASET/RSET xác nhận điều kiện an toàn thoát nạn cho hành khách và nhân viên theo các kịch bản cháy thiết kế.</p>
-          </div>
-        </figure>
-
-        <figure class="sim-card">
-          <img src="/sim-phu-quoc-fds.jpg" 
-               alt="Mô phỏng cháy khói FDS — phân tích tầm nhìn (visibility slice) tại 1500 giây — Sân bay Quốc tế Phú Quốc"
-               loading="lazy" width="600" height="260" />
-          <div class="sim-card-body">
-            <div class="sim-tag">FDS / PyroSim · Khói</div>
-            <h3>Mô phỏng cháy khói — Sân bay Quốc tế Phú Quốc</h3>
-            <p class="en">Fire &amp; Smoke Simulation — Phu Quoc International Airport</p>
-            <p>Kết quả mô phỏng FDS thể hiện phân bố tầm nhìn (Visibility Slice) tại thời điểm 1,500 giây (25 phút). Bản đồ màu chứng minh hiệu quả hệ thống hút khói trong không gian nhà ga.</p>
-          </div>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- Case Studies -->
-  <section class="section" id="case-studies" aria-labelledby="cases-title">
-    <div class="container">
-      <p class="section-label">Dự án tiêu biểu</p>
-      <h2 class="section-title" id="cases-title">Case Study — Dự án thực tế</h2>
-      <p class="section-title-en">Real-project case studies</p>
-
-      <div class="case-grid">
-
-        <article class="case-card" itemscope itemtype="https://schema.org/Project">
-          <div class="case-card-header">
-            <p class="case-tag">Mô phỏng thoát nạn &amp; cháy khói</p>
-            <h3 itemprop="name">Sân bay Quốc tế Phú Quốc</h3>
-            <p class="loc">PHÚ QUỐC · AVIATION · PATHFINDER + FDS</p>
-          </div>
-          <div class="case-card-body">
-            <p itemprop="description">Thực hiện mô phỏng thoát nạn bằng Pathfinder và mô phỏng cháy khói bằng FDS cho nhà ga hành khách sân bay Phú Quốc. Đánh giá ASET/RSET và kiểm chứng hiệu quả hệ thống hút khói không gian lớn theo NFPA 92 và BS 7974.</p>
-            <div class="case-tags">
-              <span class="tag">Pathfinder</span>
-              <span class="tag">FDS/PyroSim</span>
-              <span class="tag">ASET/RSET</span>
-              <span class="tag">NFPA 92</span>
-              <span class="tag">BS 7974</span>
-              <span class="tag">Hút khói không gian lớn</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="case-card" itemscope itemtype="https://schema.org/Project">
-          <div class="case-card-header">
-            <p class="case-tag">Luận chứng kỹ thuật &amp; mô phỏng</p>
-            <h3 itemprop="name">Mở rộng Nhà ga T2 — Sân bay Nội Bài</h3>
-            <p class="loc">HÀ NỘI · AVIATION · PBD + SIMULATION</p>
-          </div>
-          <div class="case-card-body">
-            <p itemprop="description">Lập luận chứng kỹ thuật và thực hiện mô phỏng PCCC cho dự án mở rộng Nhà ga T2 Sân bay Quốc tế Nội Bài. Áp dụng tiêu chuẩn quốc tế, phân tích khoảng trống với QCVN, và chuẩn bị hồ sơ bảo vệ khi có yêu cầu của cơ quan thẩm định.</p>
-            <div class="case-tags">
-              <span class="tag">Luận chứng kỹ thuật</span>
-              <span class="tag">NFPA 101</span>
-              <span class="tag">Gap Analysis</span>
-              <span class="tag">Fire Simulation</span>
-              <span class="tag">Nhà ga hành khách</span>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Standards & Tools -->
-  <section class="section section-alt" aria-labelledby="standards-title">
-    <div class="container">
-      <p class="section-label">Nền tảng kỹ thuật</p>
-      <h2 class="section-title" id="standards-title">Tiêu chuẩn &amp; Công cụ áp dụng</h2>
-      <p class="section-title-en">Standards &amp; tools applied</p>
-      <div class="standards-grid">
-        <div class="std-card"><p class="std-name">FDS</p><p class="std-desc">Fire Dynamics Simulator — NIST (Mô phỏng cháy khói)</p></div>
-        <div class="std-card"><p class="std-name">Pathfinder</p><p class="std-desc">Thunderhead Eng. (Mô phỏng thoát nạn)</p></div>
-        <div class="std-card"><p class="std-name">NFPA 5000</p><p class="std-desc">Building Code (nhà cao tầng, công trình đặc thù)</p></div>
-        <div class="std-card"><p class="std-name">BS 7974</p><p class="std-desc">Application of fire safety engineering (UK)</p></div>
-        <div class="std-card"><p class="std-name">SFPE Handbook</p><p class="std-desc">Society of Fire Protection Engineers</p></div>
-        <div class="std-card"><p class="std-name">ISO/TR 16738</p><p class="std-desc">Fire safety engineering — Evacuation modelling</p></div>
-        <div class="std-card"><p class="std-name">QCVN 06</p><p class="std-desc">An toàn cháy cho nhà và công trình</p></div>
-        <div class="std-card"><p class="std-name">NĐ 105/2025</p><p class="std-desc">Luật PCCC 55/2024 — Cơ chế hậu kiểm</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ Section -->
-  <section class="section" aria-labelledby="faq-title">
-    <div class="container">
-      <p class="section-label">Câu hỏi thường gặp</p>
-      <h2 class="section-title" id="faq-title">FAQ — Thiết kế theo Hiệu năng PBD</h2>
-      <p class="section-title-en">Frequently asked questions</p>
-
-      <div class="faq-list" itemscope itemtype="https://schema.org/FAQPage">
-
-        <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-          <p class="faq-q" itemprop="name">Thiết kế PCCC theo hiệu năng PBD cần những bước nào?</p>
-          <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-            <p itemprop="text">Quy trình gồm: (1) Xác định mục tiêu hiệu năng và kịch bản cháy thiết kế; (2) Mô phỏng cháy &amp; khói (FDS/PyroSim); (3) Mô phỏng thoát nạn (Pathfinder/STEPS); (4) Phân tích ASET vs RSET — xác nhận điều kiện an toàn; (5) Lập báo cáo luận chứng kỹ thuật; (6) Bảo vệ hồ sơ khi có yêu cầu của cơ quan thẩm định.</p>
-          </div>
-        </div>
-
-        <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-          <p class="faq-q" itemprop="name">Khi nào công trình bắt buộc phải dùng PBD và mô phỏng?</p>
-          <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-            <p itemprop="text">PBD và mô phỏng cần áp dụng khi: (a) công trình vượt phạm vi QCVN 06 — nhà cao hơn ~150m, sân bay, ga metro ngầm, kho LNG; (b) chủ đầu tư muốn chứng minh giải pháp thay thế hoặc vượt trội hơn quy định; (c) cần tối ưu hóa thiết kế hút khói hoặc thoát nạn mà không tăng chi phí. Theo Luật PCCC 55/2024, cơ chế hậu kiểm tạo điều kiện để PBD trở thành lựa chọn chính thống.</p>
-          </div>
-        </div>
-
-        <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-          <p class="faq-q" itemprop="name">ASET và RSET là gì? Tại sao quan trọng?</p>
-          <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-            <p itemprop="text">ASET (Available Safe Egress Time) là thời gian từ khi bắt đầu cháy đến khi điều kiện môi trường trở nên nguy hiểm — xác định từ mô phỏng khói FDS. RSET (Required Safe Egress Time) là thời gian cần thiết để tất cả người thoát khỏi vùng nguy hiểm — xác định từ mô phỏng Pathfinder. Điều kiện an toàn được chứng minh khi ASET &gt; RSET với hệ số an toàn phù hợp.</p>
-          </div>
-        </div>
-
-        <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-          <p class="faq-q" itemprop="name">Từ 1/7/2025, thủ tục PCCC thay đổi như thế nào ảnh hưởng đến PBD?</p>
-          <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-            <p itemprop="text">Luật PCCC 55/2024 (hiệu lực 1/7/2025) chuyển từ tiền kiểm sang hậu kiểm: chủ đầu tư tự chịu trách nhiệm tuân thủ, cơ quan PCCC kiểm tra hậu kiểm. Thuật ngữ "thẩm duyệt" không còn dùng — thay bằng cơ quan thẩm định có thể yêu cầu bảo vệ hồ sơ. Điều này tạo điều kiện tốt hơn cho PBD vì chủ đầu tư linh hoạt hơn trong lựa chọn giải pháp, nhưng cần chuẩn bị luận chứng kỹ thuật vững chắc để bảo vệ khi cần.</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="cta-section" aria-labelledby="cta-title">
-    <div class="container">
-      <h2 id="cta-title">Dự án của bạn cần thiết kế theo hiệu năng?</h2>
-      <p>VIETSAFE E&amp;C có đội ngũ kỹ sư có kinh nghiệm thực tế mô phỏng PCCC cho sân bay, nhà cao tầng và metro tại Việt Nam.</p>
-      <a href="/#contact" class="btn-white">Liên hệ tư vấn ngay →</a>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="site-footer" role="contentinfo">
-    <p><strong style="color:#fff;">VIETSAFE E&amp;C</strong> — Công ty Cổ Phần VIETSAFE E&amp;C</p>
-    <p style="margin-top:0.5rem;"><a href="/">Trang chủ</a> · <a href="/#services">Dịch vụ</a> · <a href="/#projects">Dự án</a> · <a href="/#contact">Liên hệ</a> · <a href="/pbd.html">Thiết kế PBD</a></p>
-    <p style="margin-top:0.5rem;">© 2025 · VIETSAFE E&amp;C JSC · <a href="mailto:info@vnsec.com.vn">info@vnsec.com.vn</a></p>
-    <p style="margin-top:0.3rem; font-size:0.75rem; color:rgba(255,255,255,0.3);">YOUR SAFETY – OUR SUCCESS</p>
-  </footer>
+</header>
+<div class="bc-bar"><nav class="bc"><a href="/">Trang chủ</a> › <span style="color:rgba(255,255,255,.85)">Thiết kế theo hiệu năng (PBD)</span></nav></div>
+<div class="hero"><div>
+  <div class="eyebrow">Dịch vụ và hướng dẫn kỹ thuật</div>
+  <h1>Thiết kế an toàn cháy theo hiệu năng (PBD)</h1>
+  <p>Khi công trình không đáp ứng được một yêu cầu của quy chuẩn, tính toán và mô phỏng cho biết con người có còn an toàn hay không.</p>
+  <div class="hb"><a href="/#contact">Yêu cầu tư vấn</a><a class="o" href="#bai-viet">Đọc tám bài hướng dẫn</a></div>
+</div></div>
+<div class="meta-bar"><div role="navigation" aria-label="Trong trang này"><a href="#pbd-la-gi">PBD là gì</a><a href="#khi-nao-can">Khi nào cần</a><a href="#bai-viet">Tám bài hướng dẫn</a><a href="#quy-trinh">Quy trình</a><a href="#dich-vu">Dịch vụ</a><a href="#case-studies">Dự án</a><a href="#hoi-dap">Hỏi đáp</a></div></div>
+<main>
+<section id="pbd-la-gi"><h2>PBD là gì?</h2>
+<div class="two"><div class="ans" id="tra-loi-nhanh"><p><strong>Thiết kế an toàn cháy theo hiệu năng (Performance-Based Design, PBD) là cách chứng minh bằng tính toán và mô phỏng rằng công trình vẫn an toàn khi không đáp ứng được một yêu cầu cụ thể của quy chuẩn.</strong> Cách này còn gọi là thiết kế theo tính năng.</p><ul><li>Căn cứ: QCVN 06:2022/BXD, điều 1.1.10 và 1.5.4.</li><li>Phép so sánh cốt lõi: thời gian còn an toàn (ASET) phải dài hơn thời gian cần để thoát (RSET), có hệ số an toàn chốt trước.</li><li>Kết quả: luận chứng kỹ thuật, là một phần của hồ sơ thiết kế PCCC.</li></ul></div><figure class="sl"><figcaption><b>Sơ đồ 1.</b> Điều kiện an toàn: mọi người ra hết trước khi điều kiện vượt ngưỡng.</figcaption><p class="swipe">Vuốt ngang để xem toàn bộ sơ đồ →</p><div class="sl-box" tabindex="0"><svg viewBox="0 0 600 262" width="600" height="262" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tl-t" font-family="Montserrat,Arial,sans-serif"><title id="tl-t">RSET gồm bốn phần và phải ngắn hơn ASET</title><rect width="600" height="262" fill="#fff"/><text x="20" y="26" font-size="14" font-weight="700" fill="#1A1A1A" text-anchor="start">RSET: thời gian cần để thoát</text><rect x="20" y="38" width="66" height="46" fill="#333"/><text x="53.0" y="65" font-size="10.5" font-weight="600" fill="#fff" text-anchor="middle">Phát hiện</text><rect x="86" y="38" width="62" height="46" fill="#666"/><text x="117.0" y="65" font-size="10.5" font-weight="600" fill="#fff" text-anchor="middle">Báo động</text><rect x="148" y="38" width="106" height="46" fill="#999999"/><text x="201.0" y="65" font-size="10.5" font-weight="600" fill="#1A1A1A" text-anchor="middle">Tiền di chuyển</text><rect x="254" y="38" width="106" height="46" fill="#D9D9D9"/><text x="307.0" y="65" font-size="10.5" font-weight="600" fill="#1A1A1A" text-anchor="middle">Di chuyển</text><rect x="360" y="38" width="170" height="46" fill="#fff" stroke="#C8102E" stroke-width="1.5" stroke-dasharray="5 4"/><text x="445.0" y="65" font-size="12" font-weight="700" fill="#C8102E" text-anchor="middle">Khoảng an toàn</text><text x="20" y="122" font-size="14" font-weight="700" fill="#1A1A1A" text-anchor="start">ASET: thời gian còn an toàn</text><rect x="20" y="134" width="510" height="46" fill="#C8102E"/><text x="190.0" y="161" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">Khói, nhiệt, tầm nhìn, khí độc còn dưới ngưỡng</text><path d="M20 206H580" stroke="#333333" stroke-width="2"/><path d="M590 206l-12 -5v10z" fill="#333333"/><path d="M20 200V212" stroke="#333333" stroke-width="1.5"/><path d="M360 86V212" stroke="#333333" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M530 182V212" stroke="#333333" stroke-width="1.5" stroke-dasharray="3 3"/><text x="20" y="230" font-size="11.5" font-weight="600" fill="#333333" text-anchor="start">Bắt đầu cháy</text><text x="360" y="230" font-size="11.5" font-weight="600" fill="#333333" text-anchor="middle">Người cuối cùng ra ngoài</text><text x="588" y="230" font-size="11.5" font-weight="600" fill="#C8102E" text-anchor="end">Vượt ngưỡng</text><text x="300" y="253" font-size="10.5" font-weight="400" fill="#666" text-anchor="middle">Thời gian, không theo tỷ lệ</text></svg></div></figure></div></section>
+<section id="khi-nao-can"><h2>Khi nào cần PBD?</h2>
+<p>Bốn tình huống thường gặp, xếp theo phạm vi và điều kiện áp dụng của QCVN 06.</p><div class="tb stk"><table><thead><tr><th scope="col">Tình huống</th><th scope="col">QCVN 06 quy định</th><th scope="col">Việc phải làm</th></tr></thead><tbody><tr><td>Một yêu cầu cụ thể không đáp ứng được, ví dụ khoảng cách thoát nạn, vùng khói, khoang cháy</td><td data-l="QCVN 06 quy định">Điều 1.1.10: có thể thay bằng yêu cầu khác theo tài liệu chuẩn, hoặc có luận chứng kỹ thuật phù hợp</td><td data-l="Việc phải làm">Chứng minh mục đích của yêu cầu đó vẫn đạt, theo nội dung ở điều 1.5.4</td></tr><tr><td>Khách sạn, chung cư, văn phòng, trường đại học hoặc nhà hỗn hợp có chiều cao PCCC trên 150 m, hoặc có từ 4 tầng hầm</td><td data-l="QCVN 06 quy định">Điều 1.1.3: ngoài việc tuân thủ quy chuẩn, phải bổ sung yêu cầu và giải pháp trên cơ sở tài liệu chuẩn</td><td data-l="Việc phải làm">Chọn tài liệu chuẩn, ví dụ <a href="/kien-thuc/nfpa-5000-nha-tren-150m.html">NFPA 5000</a>, rồi kiểm tra bằng mô phỏng</td></tr><tr><td>Cải tạo, đổi công năng mà nhà hiện hữu không đạt quy chuẩn</td><td data-l="QCVN 06 quy định">Điều 1.1.4: áp dụng điều 1.1.10</td><td data-l="Việc phải làm">Lập luận chứng cho đúng phần được cải tạo</td></tr><tr><td>Kho xăng dầu, kho khí, kho hóa chất độc hại, phần ngầm của tàu điện ngầm</td><td data-l="QCVN 06 quy định">Điều 1.1.5: quy chuẩn không áp dụng</td><td data-l="Việc phải làm">Dùng quy chuẩn, tiêu chuẩn chuyên ngành; mô phỏng để đánh giá phần rủi ro còn lại</td></tr></tbody></table></div></section>
+<section id="bai-viet"><h2>Tám bài hướng dẫn</h2>
+<p>Mỗi cột là một câu hỏi mà hồ sơ PBD phải trả lời. Mỗi bài có sơ đồ, ví dụ tính và bảng đối chiếu với QCVN 06.</p><a class="st1" href="/kien-thuc/luan-chung-ky-thuat-thiet-ke-theo-tinh-nang-pbd.html"><div><b>Đọc trước: luận chứng kỹ thuật và thiết kế theo tính năng (PBD)</b><span>Khi nào cần luận chứng, sáu câu hỏi phải trả lời và tiêu chí chịu đựng của con người.</span></div><i>Đọc bài →</i></a><div class="mx"><div class="mg"><h3>Đặt bài toán<small>Phải kiểm tra những đám cháy nào?</small></h3><a class="ca" href="/kien-thuc/10-kich-ban-chay-thiet-ke-pbd.html"><svg class="pic" viewBox="0 0 264 124" aria-hidden="true" font-family="Montserrat,Arial,sans-serif"><rect width="264" height="124" fill="#F0F0F0"/><rect x="32" y="22" width="34" height="34" rx="4" fill="#fff" stroke="#999999" stroke-width="1.5"/><text x="49" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#333333">1</text><rect x="74" y="22" width="34" height="34" rx="4" fill="#fff" stroke="#999999" stroke-width="1.5"/><text x="91" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#333333">2</text><rect x="116" y="22" width="34" height="34" rx="4" fill="#fff" stroke="#999999" stroke-width="1.5"/><text x="133" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#333333">3</text><rect x="158" y="22" width="34" height="34" rx="4" fill="#fff" stroke="#999999" stroke-width="1.5"/><text x="175" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#333333">4</text><rect x="200" y="22" width="34" height="34" rx="4" fill="#fff" stroke="#999999" stroke-width="1.5"/><text x="217" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#333333">5</text><rect x="32" y="64" width="34" height="34" rx="4" fill="#fff" stroke="#999999" stroke-width="1.5"/><text x="49" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#333333">6</text><rect x="74" y="64" width="34" height="34" rx="4" fill="#fff" stroke="#999999" stroke-width="1.5"/><text x="91" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#333333">7</text><rect x="116" y="64" width="34" height="34" rx="4" fill="#fff" stroke="#999999" stroke-width="1.5"/><text x="133" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#333333">8</text><rect x="158" y="64" width="34" height="34" rx="4" fill="#C8102E" stroke="#C8102E" stroke-width="1.5"/><text x="175" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">9</text><rect x="200" y="64" width="34" height="34" rx="4" fill="#C8102E" stroke="#C8102E" stroke-width="1.5"/><text x="217" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">10</text></svg><b>10 kịch bản cháy phải kiểm tra</b><span>Mười tình huống phải trả lời, tình huống nào cần mô phỏng, tình huống nào chỉ cần giải pháp cấu tạo.</span><em>Chỉ kịch bản 9 và 10 lấy so sánh ASET với RSET làm cách kiểm tra chính</em></a><a class="ca" href="/kien-thuc/chon-dam-chay-thiet-ke.html"><svg class="pic" viewBox="0 0 264 124" aria-hidden="true" font-family="Montserrat,Arial,sans-serif"><rect width="264" height="124" fill="#F0F0F0"/><path d="M40 16V102H248" stroke="#333333" stroke-width="2" fill="none"/><polyline points="40,102.0 45,101.9 50,101.7 55,101.3 60,100.8 65,100.1 70,99.3 75,98.3 80,97.2 85,95.9 90,94.5 95,92.9 100,91.2 105,89.3 110,87.3 115,85.1 120,82.8 125,80.3 130,77.7 135,74.9 140,72.0 145,68.9 150,65.7 155,62.3 160,58.8 165,55.1 170,51.3 175,47.3 180,43.2 185,38.9 190,34.5 195,32.0" fill="none" stroke="#999999" stroke-width="3" stroke-dasharray="6 4"/><polyline points="40,102.0 45,101.7 50,100.8 55,99.2 60,97.0 65,94.2 70,90.8 75,86.7 80,82.0 85,76.7 90,70.8 95,64.2 100,57.0 105,49.2 110,40.8 115,32.0 120,32.0 125,32.0 130,32.0 135,32.0 140,32.0 145,32.0 150,32.0 155,32.0 160,32.0 165,32.0 170,32.0 175,32.0 180,32.0 185,32.0 190,32.0 195,32.0 200,32.0 205,32.0 210,32.0 215,32.0 220,32.0 225,32.0 230,32.0 235,32.0 240,32.0 245,32.0" fill="none" stroke="#C8102E" stroke-width="3.5"/><text x="33" y="26" text-anchor="end" font-size="11" font-weight="600" fill="#333333">kW</text><text x="248" y="116" text-anchor="end" font-size="11" font-weight="600" fill="#333333">s</text></svg><b>Chọn đám cháy thiết kế</b><span>Tốc độ phát triển, công suất đỉnh và tải trọng cháy cho văn phòng, gara, kho hàng.</span><em>Đám cháy văn phòng đạt 1 MW sau 146 giây</em></a></div><div class="mg"><h3>Con người thoát ra<small>Mọi người có ra kịp không?</small></h3><a class="ca" href="/kien-thuc/tinh-thoi-gian-thoat-nan-rset.html"><svg class="pic" viewBox="0 0 264 124" aria-hidden="true" font-family="Montserrat,Arial,sans-serif"><rect width="264" height="124" fill="#F0F0F0"/><path d="M160 10V42M160 82V114" stroke="#333333" stroke-width="6"/><path d="M160 82L190 101" stroke="#999999" stroke-width="3"/><circle cx="143" cy="55" r="6" fill="#333333"/><circle cx="143" cy="71" r="6" fill="#333333"/><circle cx="126" cy="47" r="6" fill="#333333"/><circle cx="126" cy="63" r="6" fill="#333333"/><circle cx="126" cy="79" r="6" fill="#333333"/><circle cx="109" cy="55" r="6" fill="#333333"/><circle cx="109" cy="71" r="6" fill="#333333"/><circle cx="92" cy="42" r="6" fill="#333333"/><circle cx="92" cy="63" r="6" fill="#333333"/><circle cx="92" cy="84" r="6" fill="#333333"/><circle cx="70" cy="55" r="6" fill="#333333"/><circle cx="66" cy="76" r="6" fill="#333333"/><circle cx="46" cy="40" r="6" fill="#333333"/><circle cx="40" cy="66" r="6" fill="#333333"/><circle cx="50" cy="94" r="6" fill="#333333"/><circle cx="184" cy="62" r="6" fill="#C8102E"/><path d="M198.0 62.0L233.0 62.0" stroke="#C8102E" stroke-width="2.5" fill="none"/><path d="M240.0 62.0L231.0 67.0L231.0 57.0Z" fill="#C8102E"/></svg><b>Tính thời gian thoát nạn (RSET)</b><span>Bốn phần của RSET và ví dụ tính từng bước cho một gian phòng đông người.</span><em>Mỗi cánh cửa tự đóng chỉ tính tối đa 50 người mỗi phút</em></a><a class="ca" href="/kien-thuc/kiem-tra-khi-he-thong-pccc-hong.html"><svg class="pic" viewBox="0 0 264 124" aria-hidden="true" font-family="Montserrat,Arial,sans-serif"><rect width="264" height="124" fill="#F0F0F0"/><path d="M76 62h28M160 62h28" stroke="#999999" stroke-width="2"/><rect x="20" y="34" width="56" height="56" rx="6" fill="#fff" stroke="#333333" stroke-width="2"/><path d="M36 44h24v40h-24z" fill="none" stroke="#333333" stroke-width="3"/><circle cx="54" cy="65" r="2.5" fill="#333333"/><rect x="104" y="34" width="56" height="56" rx="6" fill="#fff" stroke="#C8102E" stroke-width="2" stroke-dasharray="5 4"/><g transform="translate(132 62)" fill="#999999"><path transform="rotate(0)" d="M0 0C-9-6-8-18 0-20C6-14 5-6 0 0Z"/><path transform="rotate(120)" d="M0 0C-9-6-8-18 0-20C6-14 5-6 0 0Z"/><path transform="rotate(240)" d="M0 0C-9-6-8-18 0-20C6-14 5-6 0 0Z"/><circle r="3.5" fill="#fff"/></g><path d="M112 42L152 82M152 42L112 82" stroke="#C8102E" stroke-width="5"/><rect x="188" y="34" width="56" height="56" rx="6" fill="#fff" stroke="#333333" stroke-width="2"/><path d="M216 44v12M204 56h24l-4 8h-16z" fill="#333333" stroke="#333333" stroke-width="3"/><path d="M206 70l-4 12M216 70v12M226 70l4 12" stroke="#333333" stroke-width="2.5"/></svg><b>Kiểm tra khi một hệ thống PCCC hỏng</b><span>Cho hỏng lần lượt quạt khói, cửa ngăn cháy và kiểm tra người có còn kịp thoát ra.</span><em>Áp dụng khi hệ thống hỏng có thể đe dọa hơn 150 người, hoặc hơn 50 người ở nơi ngủ</em></a></div><div class="mg"><h3>Chặn cháy lan<small>Lửa có sang nhà khác, tầng khác không?</small></h3><a class="ca" href="/kien-thuc/chay-lan-sang-cong-trinh-ben-canh.html"><svg class="pic" viewBox="0 0 264 124" aria-hidden="true" font-family="Montserrat,Arial,sans-serif"><rect width="264" height="124" fill="#F0F0F0"/><rect x="22" y="24" width="72" height="84" fill="#333333"/><rect x="190" y="38" width="56" height="70" fill="#999999"/><rect x="34" y="36" width="14" height="14" fill="#fff"/><rect x="34" y="60" width="14" height="14" fill="#fff"/><rect x="34" y="84" width="14" height="14" fill="#fff"/><rect x="70" y="36" width="14" height="14" fill="#C8102E"/><rect x="70" y="60" width="14" height="14" fill="#C8102E"/><rect x="70" y="84" width="14" height="14" fill="#C8102E"/><rect x="200" y="50" width="12" height="12" fill="#fff"/><rect x="200" y="72" width="12" height="12" fill="#fff"/><rect x="224" y="50" width="12" height="12" fill="#fff"/><rect x="224" y="72" width="12" height="12" fill="#fff"/><path d="M142 14V108" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="6 4"/><path d="M98.0 43.0L175.0 43.0" stroke="#C8102E" stroke-width="2.5" fill="none"/><path d="M182.0 43.0L173.0 48.0L173.0 38.0Z" fill="#C8102E"/><path d="M98.0 67.0L175.0 67.0" stroke="#C8102E" stroke-width="2.5" fill="none"/><path d="M182.0 67.0L173.0 72.0L173.0 62.0Z" fill="#C8102E"/><path d="M98.0 91.0L175.0 91.0" stroke="#C8102E" stroke-width="2.5" fill="none"/><path d="M182.0 91.0L173.0 96.0L173.0 86.0Z" fill="#C8102E"/><path d="M10 109H254" stroke="#1A1A1A" stroke-width="2.5"/></svg><b>Cháy lan sang công trình bên cạnh</b><span>Ngưỡng bức xạ tại ranh giới, diện tích ô cửa và khoảng cách giữa hai nhà.</span><em>Tối đa 30 kW/m² tại ranh giới, 16 kW/m² tại điểm cách ranh giới 1 m</em></a><a class="ca" href="/kien-thuc/chay-lan-theo-mat-ngoai-nha.html"><svg class="pic" viewBox="0 0 264 124" aria-hidden="true" font-family="Montserrat,Arial,sans-serif"><rect width="264" height="124" fill="#F0F0F0"/><rect x="62" y="12" width="86" height="97" fill="#fff" stroke="#333333" stroke-width="2"/><path d="M62 36H148" stroke="#333333" stroke-width="3"/><path d="M62 60H148" stroke="#333333" stroke-width="3"/><path d="M62 84H148" stroke="#333333" stroke-width="3"/><rect x="148" y="12" width="8" height="97" fill="#999999"/><rect x="145" y="19" width="14" height="10" fill="#fff" stroke="#333333"/><rect x="145" y="43" width="14" height="10" fill="#fff" stroke="#333333"/><rect x="145" y="67" width="14" height="10" fill="#fff" stroke="#333333"/><rect x="145" y="91" width="14" height="10" fill="#fff" stroke="#333333"/><path transform="translate(126 107) scale(0.6)" d="M0 0C-9 0-13-6-13-12C-13-21-3-24-3-36C5-31 13-22 13-12C13-6 9 0 0 0Z" fill="#C8102E"/><path transform="translate(126 107) scale(0.6)" d="M0 -2C-4-2-6-5-6-8C-6-13 0-15 1-20C5-16 6-12 6-8C6-5 4-2 0-2Z" fill="#fff"/><path d="M162 97C184 95 184 77 167 73" fill="none" stroke="#C8102E" stroke-width="3"/><path d="M160 72l10 -5v10z" fill="#C8102E"/><path d="M162 73C184 71 184 53 167 49" fill="none" stroke="#C8102E" stroke-width="3"/><path d="M160 48l10 -5v10z" fill="#C8102E"/><path d="M162 49C184 47 184 29 167 25" fill="none" stroke="#C8102E" stroke-width="3"/><path d="M160 24l10 -5v10z" fill="#C8102E"/><path d="M20 110H244" stroke="#1A1A1A" stroke-width="2.5"/></svg><b>Cháy lan theo mặt ngoài nhà</b><span>Ba đường lửa đi lên theo mặt đứng và chi tiết chặn cháy ở từng tầng.</span><em>Không để lửa lan quá 3,5 m theo phương đứng</em></a></div><div class="mg"><h3>Công trình đứng vững<small>Kết cấu có trụ được, lính cứu hỏa có vào được không?</small></h3><a class="ca" href="/kien-thuc/thoi-gian-chiu-lua-tuong-duong.html"><svg class="pic" viewBox="0 0 264 124" aria-hidden="true" font-family="Montserrat,Arial,sans-serif"><rect width="264" height="124" fill="#F0F0F0"/><path d="M20 110H244" stroke="#1A1A1A" stroke-width="2.5"/><path d="M40 16h108v12H40z" fill="#333333"/><path d="M82 28h24v5h-8v72h8v5H82v-5h8V33h-8z" fill="#333333"/><path transform="translate(62 109) scale(0.95)" d="M0 0C-9 0-13-6-13-12C-13-21-3-24-3-36C5-31 13-22 13-12C13-6 9 0 0 0Z" fill="#C8102E"/><path transform="translate(62 109) scale(0.95)" d="M0 -2C-4-2-6-5-6-8C-6-13 0-15 1-20C5-16 6-12 6-8C6-5 4-2 0-2Z" fill="#fff"/><path transform="translate(126 109) scale(0.95)" d="M0 0C-9 0-13-6-13-12C-13-21-3-24-3-36C5-31 13-22 13-12C13-6 9 0 0 0Z" fill="#C8102E"/><path transform="translate(126 109) scale(0.95)" d="M0 -2C-4-2-6-5-6-8C-6-13 0-15 1-20C5-16 6-12 6-8C6-5 4-2 0-2Z" fill="#fff"/><circle cx="202" cy="62" r="30" fill="#fff" stroke="#333333" stroke-width="3"/><path d="M202 62V32A30 30 0 0 1 228 77Z" fill="#C8102E"/><path d="M202 62V40M202 62L218 71" stroke="#333333" stroke-width="3" stroke-linecap="round"/></svg><b>Kết cấu cần chịu lửa bao lâu?</b><span>Đổi đám cháy thật ra số phút thử nghiệm tiêu chuẩn, đối chiếu bậc chịu lửa.</span><em>Văn phòng 600 m² trong ví dụ: 86 phút, có sprinkler còn 43 phút</em></a><a class="ca" href="/kien-thuc/tiep-can-chua-chay-cho-linh-cuu-hoa.html"><svg class="pic" viewBox="0 0 264 124" aria-hidden="true" font-family="Montserrat,Arial,sans-serif"><rect width="264" height="124" fill="#F0F0F0"/><rect x="188" y="12" width="56" height="97" fill="#999999"/><rect x="196" y="20" width="14" height="12" fill="#C8102E"/><rect x="196" y="42" width="14" height="12" fill="#fff"/><rect x="196" y="64" width="14" height="12" fill="#fff"/><rect x="196" y="86" width="14" height="12" fill="#fff"/><rect x="220" y="20" width="14" height="12" fill="#fff"/><rect x="220" y="42" width="14" height="12" fill="#fff"/><rect x="220" y="64" width="14" height="12" fill="#fff"/><rect x="220" y="86" width="14" height="12" fill="#fff"/><path d="M66 70L190 26M70 77L192 34" stroke="#333333" stroke-width="2.5"/><path d="M66.0 70.0l4 7.5" stroke="#333333" stroke-width="2"/><path d="M79.8 65.1l4 7.5" stroke="#333333" stroke-width="2"/><path d="M93.6 60.2l4 7.5" stroke="#333333" stroke-width="2"/><path d="M107.3 55.3l4 7.5" stroke="#333333" stroke-width="2"/><path d="M121.1 50.4l4 7.5" stroke="#333333" stroke-width="2"/><path d="M134.9 45.6l4 7.5" stroke="#333333" stroke-width="2"/><path d="M148.7 40.7l4 7.5" stroke="#333333" stroke-width="2"/><path d="M162.4 35.8l4 7.5" stroke="#333333" stroke-width="2"/><path d="M176.2 30.9l4 7.5" stroke="#333333" stroke-width="2"/><path d="M190.0 26.0l4 7.5" stroke="#333333" stroke-width="2"/><path d="M22 78h70v-6h22l12 16v14H22z" fill="#C8102E"/><path d="M97 77h14l8 11H97z" fill="#fff"/><circle cx="42" cy="102" r="8" fill="#1A1A1A"/><circle cx="104" cy="102" r="8" fill="#1A1A1A"/><circle cx="42" cy="102" r="3" fill="#fff"/><circle cx="104" cy="102" r="3" fill="#fff"/><path d="M10 110H254" stroke="#1A1A1A" stroke-width="2.5"/></svg><b>Tiếp cận chữa cháy cho lính cứu hỏa</b><span>Đường và bãi đỗ xe, lối vào từ trên cao, tầm với vòi, thang máy chữa cháy.</span><em>Đường xe chữa cháy rộng ít nhất 3,5 m, bãi đỗ ít nhất 6 m (QCVN 06)</em></a></div></div><p class="nt">Số liệu trên các thẻ lấy từ C/VM2 (New Zealand, 2025) và ví dụ trong bài, trừ chỗ ghi QCVN 06. C/VM2 không bắt buộc áp dụng tại Việt Nam.</p></section>
+<section id="quy-trinh"><h2>Quy trình sáu bước</h2>
+<figure class="sl"><figcaption><b>Sơ đồ 2.</b> Sáu bước lập hồ sơ PBD. Khi VIETSAFE E&amp;C thiết kế tổng thể, hai cột giữa do cùng một đơn vị thực hiện.</figcaption><p class="swipe">Vuốt ngang để xem toàn bộ sơ đồ →</p><div class="sl-box" tabindex="0"><svg viewBox="0 0 988 799" width="988" height="799" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="qt-t" font-family="Montserrat,Arial,sans-serif">
+<title id="qt-t">Quy trình sáu bước lập hồ sơ thiết kế theo hiệu năng</title>
+<defs><marker id="qtk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker><marker id="qtr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C8102E"/></marker></defs>
+<rect width="988" height="799" fill="#fff"/>
+<rect x="44" y="0" width="236" height="54" fill="#1A1A1A"/>
+<text x="162.0" y="31.5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Chủ đầu tư</text>
+<rect x="280" y="54" width="236" height="745" fill="#F7F7F7"/>
+<rect x="280" y="0" width="236" height="54" fill="#1A1A1A"/>
+<text x="398.0" y="31.5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Kiến trúc, kết cấu, cơ điện</text>
+<rect x="516" y="0" width="236" height="54" fill="#1A1A1A"/>
+<text x="634.0" y="31.5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Kỹ sư an toàn cháy</text>
+<rect x="752" y="54" width="236" height="745" fill="#F7F7F7"/>
+<rect x="752" y="0" width="236" height="54" fill="#1A1A1A"/>
+<text x="870.0" y="31.5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Cơ quan thẩm định</text>
+<rect x="0" y="0" width="44" height="54" fill="#1A1A1A"/>
+<rect x="0" y="55.0" width="44" height="117.0" fill="#C8102E"/>
+<text transform="translate(26.0 113.5) rotate(-90)" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">B1. Rà soát</text>
+<rect x="0" y="174.0" width="44" height="94.0" fill="#C8102E"/>
+<text transform="translate(26.0 221.0) rotate(-90)" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">B2. Đề cương</text>
+<line x1="44" y1="173.0" x2="988" y2="173.0" stroke="#C8102E" stroke-width="1" stroke-dasharray="2 4"/>
+<rect x="0" y="270.0" width="44" height="94.0" fill="#C8102E"/>
+<text transform="translate(19.0 317.0) rotate(-90)" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">B3. Chốt bản</text>
+<text transform="translate(33.0 317.0) rotate(-90)" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">vẽ</text>
+<line x1="44" y1="269.0" x2="988" y2="269.0" stroke="#C8102E" stroke-width="1" stroke-dasharray="2 4"/>
+<rect x="0" y="366.0" width="44" height="94.0" fill="#C8102E"/>
+<text transform="translate(26.0 413.0) rotate(-90)" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">B4. Mô phỏng</text>
+<line x1="44" y1="365.0" x2="988" y2="365.0" stroke="#C8102E" stroke-width="1" stroke-dasharray="2 4"/>
+<rect x="0" y="462.0" width="44" height="118.0" fill="#C8102E"/>
+<text transform="translate(26.0 521.0) rotate(-90)" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">B5. So sánh</text>
+<line x1="44" y1="461.0" x2="988" y2="461.0" stroke="#C8102E" stroke-width="1" stroke-dasharray="2 4"/>
+<rect x="0" y="582.0" width="44" height="214.0" fill="#C8102E"/>
+<text transform="translate(26.0 689.0) rotate(-90)" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">B6. Luận chứng</text>
+<line x1="44" y1="581.0" x2="988" y2="581.0" stroke="#C8102E" stroke-width="1" stroke-dasharray="2 4"/>
+<line x1="280" y1="54" x2="280" y2="799" stroke="#D9D9D9"/>
+<line x1="516" y1="54" x2="516" y2="799" stroke="#D9D9D9"/>
+<line x1="752" y1="54" x2="752" y2="799" stroke="#D9D9D9"/>
+<polyline points="505.0,113.0 544.0,113.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#qtk)"/>
+<polyline points="634.0,150.0 634.0,196.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#qtk)"/>
+<polyline points="527.0,221.0 269.0,221.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#qtk)"/>
+<polyline points="162.0,238.5 162.0,269.0 398.0,269.0 398.0,292.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#qtk)"/>
+<polyline points="443.0,342.0 443.0,365.0 634.0,365.0 634.0,388.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#qtk)"/>
+<polyline points="634.0,438.0 634.0,484.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#qtk)"/>
+<polyline points="544.0,521.0 505.0,521.0" fill="none" stroke="#C8102E" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#qtr)"/>
+<polyline points="353.0,496.0 353.0,342.0" fill="none" stroke="#C8102E" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#qtr)"/>
+<polyline points="634.0,558.0 634.0,616.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#qtk)"/>
+<polyline points="741.0,641.0 780.0,641.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#qtk)"/>
+<polyline points="870.0,678.0 870.0,689.0 634.0,689.0 634.0,666.0" fill="none" stroke="#C8102E" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#qtr)"/>
+<polyline points="870.0,678.0 870.0,701.0 162.0,701.0 162.0,724.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#qtk)"/>
+<rect x="291.0" y="95.5" width="214" height="35" rx="5" fill="#fff" stroke="#C8102E" stroke-width="1.4"/>
+<text x="398.0" y="117.0" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">Thiết kế theo quy chuẩn trước</text>
+<circle cx="292.0" cy="96.5" r="9.5" fill="#1A1A1A"/><text x="292.0" y="100.3" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">1</text>
+<polygon points="634.0,76.0 724.0,113.0 634.0,150.0 544.0,113.0" fill="#F0F0F0" stroke="#C8102E" stroke-width="1.5"/>
+<text x="634.0" y="109.5" text-anchor="middle" fill="#1A1A1A" font-size="11.5" font-weight="600">Có yêu cầu nào</text>
+<text x="634.0" y="124.5" text-anchor="middle" fill="#1A1A1A" font-size="11.5" font-weight="600">không đạt?</text>
+<circle cx="566.6" cy="87.4" r="9.5" fill="#1A1A1A"/><text x="566.6" y="91.2" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">2</text>
+<rect x="527.0" y="196.0" width="214" height="50" rx="5" fill="#C8102E" stroke="#C8102E" stroke-width="1.4"/>
+<text x="634.0" y="217.5" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">Đề cương: mục tiêu, kịch bản</text>
+<text x="634.0" y="232.5" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">cháy, hệ số an toàn</text>
+<circle cx="528.0" cy="197.0" r="9.5" fill="#1A1A1A"/><text x="528.0" y="200.8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">3</text>
+<rect x="55.0" y="203.5" width="214" height="35" rx="5" fill="#fff" stroke="#C8102E" stroke-width="1.4"/>
+<text x="162.0" y="225.0" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">Duyệt đề cương</text>
+<circle cx="56.0" cy="204.5" r="9.5" fill="#1A1A1A"/><text x="56.0" y="208.3" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">4</text>
+<rect x="291.0" y="292.0" width="214" height="50" rx="5" fill="#fff" stroke="#C8102E" stroke-width="1.4"/>
+<text x="398.0" y="313.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">Chốt một phiên bản bản vẽ để</text>
+<text x="398.0" y="328.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">mô phỏng</text>
+<circle cx="292.0" cy="293.0" r="9.5" fill="#1A1A1A"/><text x="292.0" y="296.8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">5</text>
+<rect x="527.0" y="388.0" width="214" height="50" rx="5" fill="#C8102E" stroke="#C8102E" stroke-width="1.4"/>
+<text x="634.0" y="409.5" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">Mô phỏng cháy, khói tìm ASET;</text>
+<text x="634.0" y="424.5" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">mô phỏng thoát nạn tìm RSET</text>
+<circle cx="528.0" cy="389.0" r="9.5" fill="#1A1A1A"/><text x="528.0" y="392.8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">6</text>
+<polygon points="634.0,484.0 724.0,521.0 634.0,558.0 544.0,521.0" fill="#F0F0F0" stroke="#C8102E" stroke-width="1.5"/>
+<text x="634.0" y="517.5" text-anchor="middle" fill="#1A1A1A" font-size="11.5" font-weight="600">ASET ≥ k × RSET</text>
+<text x="634.0" y="532.5" text-anchor="middle" fill="#1A1A1A" font-size="11.5" font-weight="600">ở mọi vùng?</text>
+<circle cx="566.6" cy="495.4" r="9.5" fill="#1A1A1A"/><text x="566.6" y="499.2" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">7</text>
+<rect x="291.0" y="496.0" width="214" height="50" rx="5" fill="#fff" stroke="#C8102E" stroke-width="1.4"/>
+<text x="398.0" y="517.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">Sửa mặt bằng, lối ra hoặc hệ</text>
+<text x="398.0" y="532.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">thống</text>
+<circle cx="292.0" cy="497.0" r="9.5" fill="#1A1A1A"/><text x="292.0" y="500.8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">8</text>
+<rect x="527.0" y="616.0" width="214" height="50" rx="5" fill="#C8102E" stroke="#C8102E" stroke-width="1.4"/>
+<text x="634.0" y="637.5" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">Viết luận chứng, đặt trong hồ</text>
+<text x="634.0" y="652.5" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">sơ thiết kế PCCC</text>
+<circle cx="528.0" cy="617.0" r="9.5" fill="#1A1A1A"/><text x="528.0" y="620.8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">9</text>
+<polygon points="870.0,604.0 960.0,641.0 870.0,678.0 780.0,641.0" fill="#F0F0F0" stroke="#C8102E" stroke-width="1.5"/>
+<text x="870.0" y="637.5" text-anchor="middle" fill="#1A1A1A" font-size="11.5" font-weight="600">Thẩm định:</text>
+<text x="870.0" y="652.5" text-anchor="middle" fill="#1A1A1A" font-size="11.5" font-weight="600">đạt yêu cầu?</text>
+<circle cx="802.6" cy="615.4" r="9.5" fill="#1A1A1A"/><text x="802.6" y="619.2" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">10</text>
+<rect x="55.0" y="724.0" width="214" height="50" rx="5" fill="#fff" stroke="#C8102E" stroke-width="1.4"/>
+<text x="162.0" y="745.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">Giữ đúng các điều kiện đã mô</text>
+<text x="162.0" y="760.5" text-anchor="middle" fill="#333333" font-size="11.5" font-weight="500">phỏng khi thi công, vận hành</text>
+<circle cx="56.0" cy="725.0" r="9.5" fill="#1A1A1A"/><text x="56.0" y="728.8" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">11</text>
+<rect x="638.0" y="153.0" width="20.3" height="13" fill="#fff" opacity=".9"/><text x="641.0" y="163.0" text-anchor="start" fill="#333333" font-size="10.5" font-weight="700">Có</text>
+<rect x="503.2" y="505.0" width="42.6" height="13" fill="#fff" opacity=".9"/><text x="524.5" y="515.0" text-anchor="middle" fill="#C8102E" font-size="10.5" font-weight="700">Không</text>
+<rect x="638.0" y="561.0" width="25.9" height="13" fill="#fff" opacity=".9"/><text x="641.0" y="571.0" text-anchor="start" fill="#333333" font-size="10.5" font-weight="700">Đạt</text>
+<rect x="746.3" y="683.0" width="51.3" height="13" fill="#fff" opacity=".9"/><text x="772.0" y="693.0" text-anchor="middle" fill="#C8102E" font-size="10.5" font-weight="700">Bổ sung</text>
+<rect x="874.0" y="681.0" width="25.9" height="13" fill="#fff" opacity=".9"/><text x="877.0" y="691.0" text-anchor="start" fill="#333333" font-size="10.5" font-weight="700">Đạt</text>
+</svg></div><div class="lgd"><span><i style="background:#fff;border:1.5px solid #C8102E"></i>Việc cần làm</span><span><i style="background:#C8102E;border:1.5px solid #C8102E"></i>Bước then chốt</span><span><i style="background:#F0F0F0;border:1.5px solid #C8102E;transform:rotate(45deg) scale(.75)"></i>Điểm kiểm tra</span><span><i class="ln"></i>Trình tự</span><span><i class="ln rt"></i>Trả lại, làm lại</span></div><details class="stx"><summary>Đọc sơ đồ bằng chữ</summary><ol><li><b>Kiến trúc, kết cấu, cơ điện:</b> Thiết kế theo quy chuẩn trước</li><li><b>Kỹ sư an toàn cháy:</b> Có yêu cầu nào không đạt?</li><li><b>Kỹ sư an toàn cháy:</b> Đề cương: mục tiêu, kịch bản cháy, hệ số an toàn</li><li><b>Chủ đầu tư:</b> Duyệt đề cương</li><li><b>Kiến trúc, kết cấu, cơ điện:</b> Chốt một phiên bản bản vẽ để mô phỏng</li><li><b>Kỹ sư an toàn cháy:</b> Mô phỏng cháy, khói tìm ASET; mô phỏng thoát nạn tìm RSET</li><li><b>Kỹ sư an toàn cháy:</b> ASET ≥ k × RSET ở mọi vùng?</li><li><b>Kiến trúc, kết cấu, cơ điện:</b> Sửa mặt bằng, lối ra hoặc hệ thống</li><li><b>Kỹ sư an toàn cháy:</b> Viết luận chứng, đặt trong hồ sơ thiết kế PCCC</li><li><b>Cơ quan thẩm định:</b> Thẩm định: đạt yêu cầu?</li><li><b>Chủ đầu tư:</b> Giữ đúng các điều kiện đã mô phỏng khi thi công, vận hành</li></ol></details></figure></section>
+<section id="dich-vu"><h2>Dịch vụ của VIETSAFE E&amp;C</h2>
+<p>Công ty Cổ Phần VIETSAFE E&amp;C tư vấn, thiết kế tổng thể. Khi mô phỏng cho thấy phải sửa mặt bằng, lối ra hoặc hệ thống, thay đổi được đưa ngay vào cùng một bộ hồ sơ.</p><div class="tb stk"><table><thead><tr><th scope="col">Dịch vụ</th><th scope="col">Trả lời câu hỏi</th><th scope="col">Công cụ, tài liệu</th><th scope="col">Sản phẩm bàn giao</th></tr></thead><tbody><tr><td>Mô phỏng cháy và khói</td><td data-l="Trả lời câu hỏi">Khói, nhiệt và tầm nhìn vượt ngưỡng sau bao lâu? Hệ thống hút khói có đủ không?</td><td data-l="Công cụ, tài liệu">FDS, PyroSim, CFAST; SFPE Handbook, BS 7974, NFPA 92</td><td data-l="Sản phẩm bàn giao">Báo cáo mô phỏng, mặt cắt khói, nhiệt độ và tầm nhìn theo thời gian</td></tr><tr><td>Mô phỏng thoát nạn</td><td data-l="Trả lời câu hỏi">Người cuối cùng ra ngoài sau bao lâu? Chỗ nào ùn?</td><td data-l="Công cụ, tài liệu">Pathfinder, STEPS; NFPA 101, NFPA 130, ISO/TR 16738</td><td data-l="Sản phẩm bàn giao">Biểu đồ ASET và RSET, bản đồ mật độ người</td></tr><tr><td>Luận chứng kỹ thuật</td><td data-l="Trả lời câu hỏi">Giải pháp thay thế có đạt mục đích của quy chuẩn không?</td><td data-l="Công cụ, tài liệu">QCVN 06 (1.1.10, 1.5.4); NFPA 5000, NFPA 101, BS 7974</td><td data-l="Sản phẩm bàn giao">Báo cáo luận chứng, bảng so sánh tiêu chuẩn, hồ sơ giải trình</td></tr><tr><td>Đánh giá rủi ro cháy nổ</td><td data-l="Trả lời câu hỏi">Sự cố nào có thể xảy ra, hậu quả đến đâu, giảm bằng cách nào?</td><td data-l="Công cụ, tài liệu">NFPA 855 (pin lưu trữ), NFPA 59A (LNG), tài liệu API</td><td data-l="Sản phẩm bàn giao">Ma trận rủi ro, sơ đồ nơ (bow-tie), kế hoạch ứng phó</td></tr></tbody></table></div></section>
+<section id="case-studies"><h2>Dự án đã mô phỏng</h2>
+<div class="pj"><figure><img src="/images/pbd/sim-pathfinder.webp" width="1030" height="451" loading="lazy" alt="Mô hình thoát nạn Pathfinder của nhà ga hành khách Sân bay Quốc tế Phú Quốc"/><figcaption><b>Sân bay Quốc tế Phú Quốc, mô phỏng thoát nạn.</b> Mô hình Pathfinder của nhà ga hành khách, dùng để tính RSET theo các kịch bản cháy thiết kế.</figcaption></figure><figure><img src="/images/pbd/sim-fds.webp" width="1181" height="659" loading="lazy" alt="Mặt cắt tầm nhìn từ mô phỏng FDS tại 1.500 giây, nhà ga Sân bay Quốc tế Phú Quốc"/><figcaption><b>Sân bay Quốc tế Phú Quốc, mô phỏng khói.</b> Tầm nhìn tại giây thứ 1.500, thang màu từ 1 đến 10 m.</figcaption></figure></div><div class="box"><b class="t">Mở rộng nhà ga T2, Sân bay Quốc tế Nội Bài</b>Lập luận chứng kỹ thuật và mô phỏng PCCC cho nhà ga hành khách: áp dụng tiêu chuẩn quốc tế, so sánh khoảng trống với QCVN và chuẩn bị hồ sơ giải trình.</div></section>
+<section id="can-cu"><h2>Căn cứ và công cụ</h2>
+<div class="std"><div><h3>Căn cứ tại Việt Nam</h3><ul><li><b>QCVN 06:2022/BXD</b>: và Sửa đổi 1:2023, an toàn cháy cho nhà và công trình</li><li><b>QCVN 10:2025/BCA</b>: trang bị phương tiện PCCC</li><li><b>Luật 55/2024/QH15</b>: PCCC và cứu nạn, cứu hộ</li><li><b>Nghị định 105/2025/NĐ-CP</b>: sửa đổi bởi Nghị định 347/2026/NĐ-CP</li></ul></div><div><h3>Tài liệu kỹ thuật an toàn cháy</h3><ul><li><b>C/VM2</b>: New Zealand, 2025: mười kịch bản cháy</li><li><b>BS 7974</b>: khung kỹ thuật an toàn cháy, Anh</li><li><b>SFPE Handbook</b>: sổ tay kỹ thuật PCCC</li><li><b>NFPA 101, NFPA 5000</b>: an toàn sinh mạng và nhà</li></ul></div><div><h3>Phần mềm</h3><ul><li><b>FDS, PyroSim</b>: mô phỏng cháy và khói</li><li><b>CFAST</b>: mô hình vùng, tính nhanh</li><li><b>Pathfinder, STEPS</b>: mô phỏng thoát nạn</li></ul></div></div></section>
+<section id="hoi-dap"><h2>Câu hỏi thường gặp</h2>
+<details class="fq"><summary>PBD có thay thế toàn bộ quy chuẩn không?</summary><p>Không. PBD chỉ áp dụng cho yêu cầu cụ thể không đáp ứng được. Các yêu cầu còn lại của quy chuẩn vẫn phải tuân thủ.</p></details><details class="fq"><summary>Thiết kế theo hiệu năng và thiết kế theo tính năng có khác nhau không?</summary><p>Không. Cả hai đều dịch từ Performance-Based Design (PBD). QCVN 06 dùng cách gọi kỹ thuật an toàn cháy (fire engineering) ở điều 1.5.4.</p></details><details class="fq"><summary>Một hồ sơ PBD gồm những bước nào?</summary><p>Sáu bước: rà soát yêu cầu không đạt; lập đề cương với mục tiêu, kịch bản cháy và hệ số an toàn; chốt bản vẽ; mô phỏng cháy, khói và thoát nạn; so sánh ASET với RSET; viết luận chứng trong hồ sơ thiết kế PCCC.</p></details><details class="fq"><summary>Cơ quan nào chấp thuận luận chứng kỹ thuật?</summary><p>Luận chứng là một nội dung của hồ sơ thiết kế về PCCC (QCVN 06, điều 1.5.4) và được xem khi thẩm định hồ sơ đó. Pháp luật không có bước cơ quan nhà nước xem trước đề cương. Với dự án thuộc diện thẩm định, cơ quan chuyên môn về xây dựng thẩm định khoảng cách PCCC, đường chữa cháy, thoát nạn, ngăn cháy và chống khói cùng báo cáo nghiên cứu khả thi. Cơ quan Công an thẩm định hệ thống PCCC và điện phục vụ PCCC ở thiết kế sau khi dự án được phê duyệt. Vì vậy luận chứng về thoát nạn hoặc chống khói cần xong trước khi nộp hồ sơ dự án. Xem <a href="/kien-thuc/thu-tuc-pccc-sau-nghi-dinh-347.html">thủ tục PCCC sau Nghị định 347</a>.</p></details><details class="fq"><summary>C/VM2 của New Zealand có bắt buộc tại Việt Nam không?</summary><p>Không. C/VM2 là tài liệu tham khảo để tổ chức phép kiểm tra. Tám bài trên trang này đều đối chiếu cách làm của C/VM2 với QCVN 06.</p></details></section>
+<div class="cta"><h2>Công trình của bạn có yêu cầu khó đáp ứng?</h2><p>Gửi mặt bằng và yêu cầu chưa đạt. VIETSAFE E&amp;C sẽ xác định có cần PBD hay chỉ cần chỉnh thiết kế.</p><a href="/#contact">Yêu cầu tư vấn</a></div>
+<div class="src"><b>Căn cứ và nguồn</b><ul><li><a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/10/92-vbhn-bxd.signed.pdf" rel="noopener" target="_blank">Văn bản hợp nhất 92/2026/VBHN-TT-BXD</a> (QCVN 06:2022/BXD và Sửa đổi 1:2023): điều 1.1.3, 1.1.4, 1.1.5, 1.1.10, 1.5.4.</li><li>Bộ Kinh doanh, Đổi mới và Việc làm New Zealand (MBIE), <a href="https://www.building.govt.nz" rel="noopener" target="_blank">C/VM2 Verification Method: Framework for Fire Safety Design</a>, bản thứ hai, hiệu lực 28/7/2025.</li></ul>Nội dung phục vụ tham khảo kỹ thuật. Khi áp dụng cho công trình cụ thể, cần đối chiếu văn bản gốc còn hiệu lực.</div>
+</main>
+<footer class="ft"><div><div><b>Công ty Cổ Phần VIETSAFE E&amp;C</b><br/>www.vnsec.com.vn · info@vnsec.com.vn</div><div class="r">YOUR SAFETY – OUR SUCCESS<br/>THÀNH CÔNG CỦA CHÚNG TÔI ĐỒNG HÀNH VỚI SỰ AN TOÀN CỦA BẠN</div></div></footer>
 <!--mt--><style>.mtn{background:#1A1A1A;color:#D9D9D9;font:400 12.5px/1.65 Montserrat,Arial,sans-serif;padding:16px 24px;text-align:left;position:relative;z-index:1}.mtn p{max-width:1120px;margin:0 auto;font-size:12.5px;color:#D9D9D9;text-align:left}.mtn b{color:#fff;font-weight:700}.mtn a{color:#fff;text-decoration:underline;white-space:nowrap}@media print{.mtn{background:#fff;color:#333;border-top:1px solid #999;padding:10px 0;break-inside:avoid}.mtn p,.mtn b,.mtn a{color:#333}}</style><aside class="mtn" aria-label="Miễn trừ trách nhiệm"><p><b>Miễn trừ trách nhiệm.</b> Thông tin và công cụ trên website chỉ để tham khảo, không thay thế văn bản pháp luật, hồ sơ thiết kế hoặc ý kiến tư vấn cho công trình cụ thể. Người dùng phải kiểm tra trước khi áp dụng. Trong phạm vi pháp luật cho phép, Công ty Cổ Phần VIETSAFE E&amp;C không chịu trách nhiệm về thiệt hại phát sinh do người dùng tự áp dụng. <a href="/mien-tru-trach-nhiem.html">Xem toàn văn</a></p></aside><!--/mt-->
 </body>
 </html>
